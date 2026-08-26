@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.DS_Store
+*.log
+test-results/
+playwright-report/
+env/goldrush-verifiers/.venv/
+__pycache__/
+*.py[cod]

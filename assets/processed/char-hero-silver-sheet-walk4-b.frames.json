@@ -1,0 +1,203 @@
+{
+  "source": "char-hero-silver-sheet-walk4-b.png",
+  "grid": {
+    "cols": 4,
+    "rows": 4
+  },
+  "cell": 512,
+  "scale": 1,
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "file": "char-hero-silver-sheet-walk4-b-r0c0.png",
+      "empty": false,
+      "bbox": [
+        135,
+        25,
+        282,
+        388
+      ]
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "file": "char-hero-silver-sheet-walk4-b-r0c1.png",
+      "empty": false,
+      "bbox": [
+        121,
+        26,
+        268,
+        389
+      ]
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "file": "char-hero-silver-sheet-walk4-b-r0c2.png",
+      "empty": false,
+      "bbox": [
+        119,
+        27,
+        266,
+        385
+      ]
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "file": "char-hero-silver-sheet-walk4-b-r0c3.png",
+      "empty": false,
+      "bbox": [
+        108,
+        27,
+        255,
+        389
+      ]
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "file": "char-hero-silver-sheet-walk4-b-r1c0.png",
+      "empty": false,
+      "bbox": [
+        112,
+        20,
+        292,
+        381
+      ]
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "file": "char-hero-silver-sheet-walk4-b-r1c1.png",
+      "empty": false,
+      "bbox": [
+        106,
+        23,
+        282,
+        378
+      ]
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "file": "char-hero-silver-sheet-walk4-b-r1c2.png",
+      "empty": false,
+      "bbox": [
+        105,
+        24,
+        273,
+        372
+      ]
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "file": "char-hero-silver-sheet-walk4-b-r1c3.png",
+      "empty": false,
+      "bbox": [
+        108,
+        26,
+        275,
+        373
+      ]
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "file": "char-hero-silver-sheet-walk4-b-r2c0.png",
+      "empty": false,
+      "bbox": [
+        95,
+        15,
+        304,
+        357
+      ]
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "file": "char-hero-silver-sheet-walk4-b-r2c1.png",
+      "empty": false,
+      "bbox": [
+        77,
+        15,
+        282,
+        360
+      ]
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "file": "char-hero-silver-sheet-walk4-b-r2c2.png",
+      "empty": false,
+      "bbox": [
+        71,
+        16,
+        278,
+        361
+      ]
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "file": "char-hero-silver-sheet-walk4-b-r2c3.png",
+      "empty": false,
+      "bbox": [
+        66,
+        17,
+        286,
+        360
+      ]
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "file": "char-hero-silver-sheet-walk4-b-r3c0.png",
+      "empty": false,
+      "bbox": [
+        112,
+        0,
+        284,
+        367
+      ]
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "file": "char-hero-silver-sheet-walk4-b-r3c1.png",
+      "empty": false,
+      "bbox": [
+        101,
+        0,
+        272,
+        372
+      ]
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "file": "char-hero-silver-sheet-walk4-b-r3c2.png",
+      "empty": false,
+      "bbox": [
+        105,
+        0,
+        269,
+        374
+      ]
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "file": "char-hero-silver-sheet-walk4-b-r3c3.png",
+      "empty": false,
+      "bbox": [
+        107,
+        0,
+        274,
+        371
+      ]
+    }
+  ]
+}

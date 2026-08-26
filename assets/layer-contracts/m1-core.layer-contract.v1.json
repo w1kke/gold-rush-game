@@ -1,0 +1,19 @@
+{
+  "$schema": "gold-rush layer contract v1",
+  "batch": "batch-001",
+  "notes": "Processed files (alpha-extracted from #8a8a8a unless fullBleed) land in assets/processed/ and are wired by filename to the slot named here. src/assets/slots.ts must mirror these slot ids.",
+  "slots": [
+    { "file": "hero-homesteader.png", "slot": "char.hero", "size": [1024, 1024], "usage": "hero billboard sprite; replaces capsule+hat placeholder", "fullBleed": false },
+    { "file": "enemy-claim-jumper.png", "slot": "char.claim_jumper", "size": [1024, 1024], "usage": "enemy billboard sprite; replaces poncho-cone placeholder", "fullBleed": false },
+    { "file": "node-gold-seam.png", "slot": "node.gold_seam", "size": [1024, 1024], "usage": "gold seam billboard/decal; replaces nugget-cluster placeholder", "fullBleed": false },
+    { "file": "bld-sentry-beacon.png", "slot": "bld.sentry_beacon", "size": [1024, 1024], "usage": "sentry beacon billboard sprite; replaces tripod placeholder", "fullBleed": false },
+    { "file": "bld-palisade.png", "slot": "bld.portrait.palisade", "size": [1024, 1024], "usage": "fixed local palisade sign panel and build-menu portrait (run-001 batch-005B); consumed by W1-05 shell visuals", "fullBleed": false },
+    { "file": "bld-sluice-works.png", "slot": "bld.portrait.sluice", "size": [1024, 1024], "usage": "fixed local Sluice Works sign panel and build-menu portrait (run-001 batch-005B); consumed by W1-05 shell visuals", "fullBleed": false },
+    { "file": "bld-stockpile-yard.png", "slot": "bld.portrait.stockpile", "size": [1024, 1024], "usage": "fixed local Stockpile Yard sign panel and build-menu portrait (run-001 batch-005B); consumed by W1-05 shell visuals", "fullBleed": false },
+    { "file": "bld-signal-turret.png", "slot": "bld.portrait.turret", "size": [1024, 1024], "usage": "fixed local Signal Turret sign panel and build-menu portrait (run-001 batch-005B, 1 canon retry: no-barrel resonator mast per brief 9.2); consumed by W1-05 shell visuals", "fullBleed": false },
+    { "file": "terrain-bank-tile.png", "slot": "terrain.bank", "variants": ["terrain-bank-tile.png", "terrain-bank-tile-b.png", "terrain-bank-tile-c.png"], "size": [1024, 1024], "usage": "ground texture variants, per-cell sampled; replaces procedural parchment-sand", "fullBleed": true },
+    { "file": "terrain-river-tile.png", "slot": "terrain.river", "size": [1024, 1024], "usage": "river texture, UV-scrolled; replaces teal plane", "fullBleed": true },
+    { "file": "vfx-death-poof-sheet.png", "slot": "vfx.death_poof", "grid": "3x2", "size": [512, 512], "usage": "one-shot enemy-death dust-poof clip, 6 frames (batch-005 Part B, key ff00ff); DORMANT - CombatVfx procedural puff stays until a wiring slice; slots.ts mirror deferred until consumption (bld.portrait precedent); canon 9.2 bloodless", "fullBleed": false },
+    { "file": "vfx-levelup-flourish-sheet.png", "slot": "vfx.levelup_flourish", "grid": "3x2", "size": [512, 512], "usage": "one-shot level-up prosperity flourish clip, 6 frames (batch-005 Part B, key ff00ff); DORMANT - see vfx.death_poof", "fullBleed": false }
+  ]
+}

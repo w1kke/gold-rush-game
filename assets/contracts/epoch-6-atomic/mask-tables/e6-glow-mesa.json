@@ -1,0 +1,181 @@
+{
+  "maskTruth": {
+    "source": "assets/contracts/epoch-6-atomic/contracts.json; specs/epoch-saga/e6-atomic-bundle.md §B",
+    "tileId": "e6-glow-mesa",
+    "size": 128,
+    "dimensions": {
+      "width": 128,
+      "height": 128
+    },
+    "river": false,
+    "ford": false,
+    "buildZones": [
+      {
+        "id": "base-flat",
+        "bank": "south",
+        "minX": -52,
+        "maxX": 52,
+        "minZ": -54,
+        "maxZ": -10
+      },
+      {
+        "id": "decay-clock-site",
+        "bank": "south",
+        "minX": -46,
+        "maxX": -34,
+        "minZ": -48,
+        "maxZ": -38
+      },
+      {
+        "id": "warehouse-approach",
+        "bank": "north",
+        "minX": -50,
+        "maxX": -18,
+        "minZ": 40,
+        "maxZ": 54
+      },
+      {
+        "id": "calculating-house-site",
+        "bank": "north",
+        "minX": -16,
+        "maxX": -4,
+        "minZ": 12,
+        "maxZ": 22
+      },
+      {
+        "id": "reactor-dome-site",
+        "bank": "north",
+        "minX": 4,
+        "maxX": 16,
+        "minZ": 12,
+        "maxZ": 22
+      }
+    ],
+    "fixtureZones": [
+      {
+        "id": "calculating-house-site",
+        "minX": -16,
+        "maxX": -4,
+        "minZ": 12,
+        "maxZ": 22
+      },
+      {
+        "id": "reactor-dome-site",
+        "minX": 4,
+        "maxX": 16,
+        "minZ": 12,
+        "maxZ": 22
+      }
+    ],
+    "stakeMarkers": [
+      {
+        "id": "isotope-kitchen",
+        "x": 0,
+        "z": -32,
+        "heroStart": true
+      }
+    ],
+    "waterSources": [],
+    "harvestAnchors": [
+      {
+        "x": -24,
+        "z": 18
+      },
+      {
+        "x": -14,
+        "z": 34
+      },
+      {
+        "x": 4,
+        "z": 38
+      },
+      {
+        "x": 24,
+        "z": 30
+      },
+      {
+        "x": 26,
+        "z": 10
+      },
+      {
+        "x": 4,
+        "z": 2
+      }
+    ],
+    "heightfield": {
+      "id": "glow-mesa-two-level",
+      "mode": "visual"
+    },
+    "elevationZones": [
+      {
+        "id": "base-flat-h1",
+        "height": 1,
+        "minX": -52,
+        "maxX": 52,
+        "minZ": -54,
+        "maxZ": -10
+      },
+      {
+        "id": "mesa-top-h5",
+        "height": 5,
+        "minX": -30,
+        "maxX": 30,
+        "minZ": 0,
+        "maxZ": 40
+      }
+    ],
+    "decayFields": [
+      {
+        "id": "decay-field-east",
+        "minX": 18,
+        "maxX": 34,
+        "minZ": -46,
+        "maxZ": -30
+      },
+      {
+        "id": "decay-field-southeast",
+        "minX": 32,
+        "maxX": 50,
+        "minZ": -28,
+        "maxZ": -12
+      }
+    ],
+    "herdPaths": [
+      {
+        "id": "warehouse-herd-path",
+        "minX": -46,
+        "maxX": -28,
+        "minZ": 28,
+        "maxZ": 52
+      },
+      {
+        "id": "west-scarp-herd-path",
+        "minX": -52,
+        "maxX": -30,
+        "minZ": 4,
+        "maxZ": 28
+      },
+      {
+        "id": "east-scarp-herd-path",
+        "minX": 30,
+        "maxX": 52,
+        "minZ": 4,
+        "maxZ": 28
+      }
+    ],
+    "lanes": {
+      "spawnEdges": [
+        "north",
+        "west",
+        "east"
+      ],
+      "territoryRingBiasWaves": 0,
+      "territoryRingLaneBias": 0
+    },
+    "spawnGates": []
+  },
+  "waterAgreement": {
+    "river": false,
+    "waterSources": []
+  }
+}

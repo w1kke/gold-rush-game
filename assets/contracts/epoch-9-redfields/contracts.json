@@ -1,0 +1,669 @@
+{
+  "version": 1,
+  "epochId": "epoch-9-redfields",
+  "contracts": [
+    {
+      "id": "e9-dome-basin",
+      "name": "The Dome Basin",
+      "tileParams": {
+        "tileId": "e9-dome-basin",
+        "biome": "redfields-dome-basin",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          { "id": "old-digger-renovation", "bank": "north", "minX": -42, "maxX": -34, "minZ": 45, "maxZ": 51 },
+          {
+            "id": "rim-dome-pad-west",
+            "bank": "north",
+            "minX": -42,
+            "maxX": -28,
+            "minZ": -8,
+            "maxZ": 6
+          },
+          {
+            "id": "rim-dome-pad-east",
+            "bank": "north",
+            "minX": 28,
+            "maxX": 42,
+            "minZ": -6,
+            "maxZ": 8
+          },
+          {
+            "id": "weather-spire-footing",
+            "bank": "south",
+            "minX": -42,
+            "maxX": -30,
+            "minZ": -30,
+            "maxZ": -18
+          },
+          {
+            "id": "seed-rows-footing",
+            "bank": "south",
+            "minX": 18,
+            "maxX": 44,
+            "minZ": -32,
+            "maxZ": -18
+          },
+          {
+            "id": "ark-yards",
+            "bank": "south",
+            "minX": -48,
+            "maxX": -20,
+            "minZ": -52,
+            "maxZ": -36
+          }
+        ],
+        "stakeMarkers": [
+          {
+            "id": "canal-stage-c1",
+            "x": -28,
+            "z": 34,
+            "heroStart": false
+          },
+          {
+            "id": "canal-stage-c2",
+            "x": -12,
+            "z": 10,
+            "heroStart": false
+          },
+          {
+            "id": "canal-stage-c3",
+            "x": 4,
+            "z": -24,
+            "heroStart": false
+          }
+        ],
+        "rails": [
+          {
+            "style": "feeder-canal",
+            "points": [
+              {
+                "x": -38,
+                "z": 48
+              },
+              {
+                "x": -28,
+                "z": 34
+              },
+              {
+                "x": -18,
+                "z": 20
+              },
+              {
+                "x": -12,
+                "z": 10
+              },
+              {
+                "x": -4,
+                "z": -6
+              },
+              {
+                "x": 4,
+                "z": -24
+              }
+            ]
+          }
+        ],
+        "waterSources": [],
+        "harvestAnchors": [
+          {
+            "x": 22,
+            "z": -28
+          },
+          {
+            "x": 28,
+            "z": -22
+          },
+          {
+            "x": 34,
+            "z": -28
+          },
+          {
+            "x": 40,
+            "z": -22
+          }
+        ],
+        "heightfield": {
+          "id": "dome-basin-scarp-depression",
+          "mode": "visual"
+        },
+        "lanes": {
+          "spawnEdges": [
+            "north",
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0,
+          "patrolRoutes": [
+            {
+              "id": "dust-devil-wander",
+              "points": [
+                {
+                  "x": -48,
+                  "z": 18
+                },
+                {
+                  "x": -30,
+                  "z": 4
+                },
+                {
+                  "x": -16,
+                  "z": -16
+                },
+                {
+                  "x": 8,
+                  "z": -6
+                },
+                {
+                  "x": 32,
+                  "z": 14
+                },
+                {
+                  "x": 48,
+                  "z": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "twist": {
+        "enemyRoster": [
+          { "id": "feral_terraformer", "label": "Faithful Terraformer" },
+          { "id": "claim_jump_prospect_drone", "label": "Claim-Jump Prospect Drone" }
+        ]
+      },
+      "boardRow": {
+        "name": "The Dome Basin",
+        "ledgerBlurb": "Cut the feeder canal, hold its three gates, and raise a town around the dry basin.",
+        "tags": [
+          "redfields",
+          "basin",
+          "canal"
+        ],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": [
+          "Work the ice quarry above the basin.",
+          "Defend stage-gates C1, C2, and C3 along the feeder canal.",
+          "Build at the rim domes, weather spire, seed rows, and Ark yards while watching the dust-devil lane."
+        ],
+        "rules": [
+          "The north ice-quarry scarp stands at height four above a central basin floor at height minus two.",
+          "The feeder canal begins dry; C1, C2, and C3 mark its stage gates.",
+          "Dust devils follow a telegraphed wander lane."
+        ],
+        "geographyLine": "A height-four ice-quarry scarp feeds a dry canal through three stage gates into a height-minus-two basin ringed by domes, rows, the weather spire, and Ark yards."
+      }
+    },
+    {
+      "id": "e9-seed-run",
+      "name": "The Seed Run",
+      "description": "Engine dependency: profile-persistent planted-waypoint consumer not yet implemented. Teaching intent: spend escort strength now to create permanent shelter for future runs.",
+      "tileParams": {
+        "tileId": "e9-seed-run",
+        "biome": "redfields-seed-route",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "south-caravan-yard",
+            "bank": "south",
+            "minX": -36,
+            "maxX": 36,
+            "minZ": -54,
+            "maxZ": -42
+          },
+          {
+            "id": "west-green-waypoint",
+            "bank": "south",
+            "minX": -44,
+            "maxX": -24,
+            "minZ": -30,
+            "maxZ": -12
+          },
+          {
+            "id": "center-green-waypoint",
+            "bank": "north",
+            "minX": -10,
+            "maxX": 10,
+            "minZ": -6,
+            "maxZ": 12
+          },
+          {
+            "id": "east-green-waypoint",
+            "bank": "north",
+            "minX": 24,
+            "maxX": 44,
+            "minZ": 18,
+            "maxZ": 36
+          },
+          {
+            "id": "north-basin-approach",
+            "bank": "north",
+            "minX": -30,
+            "maxX": 30,
+            "minZ": 42,
+            "maxZ": 54
+          }
+        ],
+        "stakeMarkers": [
+          {
+            "id": "plant-west-waypoint",
+            "x": -34,
+            "z": -21,
+            "heroStart": false
+          },
+          {
+            "id": "plant-center-waypoint",
+            "x": 0,
+            "z": 3,
+            "heroStart": false
+          },
+          {
+            "id": "plant-east-waypoint",
+            "x": 34,
+            "z": 27,
+            "heroStart": false
+          }
+        ],
+        "waterSources": [],
+        "harvestAnchors": [
+          { "x": -14, "z": -48 },
+          { "x": -8, "z": -3 },
+          { "x": 8, "z": -3 },
+          { "x": 0, "z": 9 },
+          { "x": 0, "z": 46 }
+        ],
+        "heightfield": {
+          "id": "seed-run-dead-fields",
+          "mode": "visual"
+        },
+        "objectiveMetadata": {
+          "description": "Escort the seed-vault caravan to the basin and choose which vaults to plant along the route.",
+          "teachingIntent": "Investment across runs: present generosity becomes future shelter."
+        },
+        "engineDependencies": [
+          { "dep": "persistent-planting-consumer", "status": "missing", "description": "Needs the profile-persistent planted-waypoint and objective consumers declared by this contract." }
+        ],
+        "lanes": {
+          "spawnEdges": [
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0,
+          "patrolRoutes": []
+        }
+      },
+      "twist": {
+        "enemyRoster": [
+          { "id": "claim_jump_prospect_drone", "label": "Claim-Jump Prospect Drone" },
+          { "id": "feral_terraformer", "label": "Faithful Terraformer" }
+        ],
+        "persistentPlanting": {
+          "description": "Each seed vault planted en route becomes a permanent green waypoint for future runs on this map."
+        }
+      },
+      "boardRow": {
+        "name": "The Seed Run",
+        "ledgerBlurb": "Escort the seed-vault caravan north over three planting grounds; the crossing is the claim.",
+        "tags": [
+          "redfields",
+          "escort",
+          "persistence"
+        ],
+        "unlock": "secured:e9-dome-basin"
+      },
+      "briefing": {
+        "goals": [
+          "Escort the seed-vault caravan from the south yard to the north basin; the crossing is the contract.",
+          "Choose which vaults to plant at the west, center, and east waypoint stakes."
+        ],
+        "rules": [
+          "The caravan rolls on its own and halts forty seconds at each waypoint ground.",
+          "Planting a vault spends a quarter of the caravan's guard and shelters that ground for every run after.",
+          "Outlaws that reach the caravan chew its guard down; waves enter from the west and east."
+        ],
+        "geographyLine": "A seed-vault caravan crosses south to north over three planting grounds to the basin approach. Lose the caravan and the claim cannot be secured."
+      }
+    },
+    {
+      "id": "e9-devils-alley",
+      "name": "Devil's Alley",
+      "description": "Engine dependency: scheduled moving-column pickup-and-relocation consumer not yet implemented. Teaching intent: anchor what matters and adapt when the wind replans the rest.",
+      "tileParams": {
+        "tileId": "e9-devils-alley",
+        "biome": "redfields-dust-devil-corridor",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "south-anchor-yard",
+            "bank": "south",
+            "minX": -30,
+            "maxX": 30,
+            "minZ": -54,
+            "maxZ": -42
+          },
+          {
+            "id": "west-anchor-bay",
+            "bank": "south",
+            "minX": -50,
+            "maxX": -30,
+            "minZ": -18,
+            "maxZ": -2
+          },
+          {
+            "id": "center-anchor-bay",
+            "bank": "north",
+            "minX": -10,
+            "maxX": 10,
+            "minZ": -8,
+            "maxZ": 8
+          },
+          {
+            "id": "east-anchor-bay",
+            "bank": "north",
+            "minX": 30,
+            "maxX": 50,
+            "minZ": 2,
+            "maxZ": 18
+          },
+          {
+            "id": "north-anchor-yard",
+            "bank": "north",
+            "minX": -30,
+            "maxX": 30,
+            "minZ": 42,
+            "maxZ": 54
+          }
+        ],
+        "stakeMarkers": [
+          {
+            "id": "anchor-west",
+            "x": -40,
+            "z": -10,
+            "heroStart": false
+          },
+          {
+            "id": "anchor-center",
+            "x": 0,
+            "z": 0,
+            "heroStart": false
+          },
+          {
+            "id": "anchor-east",
+            "x": 40,
+            "z": 10,
+            "heroStart": false
+          }
+        ],
+        "waterSources": [],
+        "harvestAnchors": [
+          { "x": -14, "z": 12 },
+          { "x": 14, "z": 12 },
+          { "x": -14, "z": -12 },
+          { "x": 14, "z": -12 }
+        ],
+        "heightfield": {
+          "id": "devils-alley-corridor",
+          "mode": "visual"
+        },
+        "objectiveMetadata": {
+          "description": "Hold the alley while scheduled dust devils pick up and relocate unanchored buildings.",
+          "teachingIntent": "Attachment versus adaptation, with relocation played for laughs."
+        },
+        "engineDependencies": [
+          { "dep": "scheduled-relocation-consumer", "status": "missing", "description": "Needs the scheduled moving-column relocation and objective consumers declared by this contract." }
+        ],
+        "lanes": {
+          "spawnEdges": [
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0,
+          "patrolRoutes": [
+            {
+              "id": "south-devil-sweep",
+              "points": [
+                {
+                  "x": -52,
+                  "z": -26
+                },
+                {
+                  "x": 52,
+                  "z": -26
+                }
+              ]
+            },
+            {
+              "id": "center-devil-sweep",
+              "points": [
+                {
+                  "x": 52,
+                  "z": 0
+                },
+                {
+                  "x": -52,
+                  "z": 0
+                }
+              ]
+            },
+            {
+              "id": "north-devil-sweep",
+              "points": [
+                {
+                  "x": -52,
+                  "z": 26
+                },
+                {
+                  "x": 52,
+                  "z": 26
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "twist": {
+        "enemyRoster": [
+          { "id": "claim_jump_prospect_drone", "label": "Claim-Jump Prospect Drone" }
+        ],
+        "scheduledRelocation": {
+          "description": "Dust devils cross on schedules and relocate unanchored buildings instead of destroying them."
+        }
+      },
+      "boardRow": {
+        "name": "Devil's Alley",
+        "ledgerBlurb": "Three crosswind corridors cut between south and north yards through sheltered anchor bays.",
+        "tags": [
+          "redfields",
+          "dust-devil",
+          "adaptation"
+        ],
+        "unlock": "secured:e9-seed-run"
+      },
+      "briefing": {
+        "goals": [
+          "Cross the alley between the south and north anchor yards.",
+          "Build around the west, center, and east anchor bays."
+        ],
+        "rules": [
+          "Three broad crosswind corridors divide the alley.",
+          "Five surveyed build grounds span the anchor yards and bays.",
+          "Waves enter from the west and east."
+        ],
+        "geographyLine": "Three broad crosswind corridors cut an alley between south and north anchor yards, with protected bays set west, center, and east."
+      }
+    },
+    {
+      "id": "e9-old-canal",
+      "name": "The Old Canal",
+      "description": "Engine dependency: profile-persistent segment-choice and derived water-flow consumers not yet implemented. Teaching intent: edit inherited work segment by segment instead of erasing it wholesale.",
+      "tileParams": {
+        "tileId": "e9-old-canal",
+        "biome": "redfields-old-digger-canal",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "south-survey-yard",
+            "bank": "south",
+            "minX": -30,
+            "maxX": 30,
+            "minZ": -54,
+            "maxZ": -42
+          },
+          {
+            "id": "old-canal-segment-a",
+            "bank": "south",
+            "minX": -42,
+            "maxX": -18,
+            "minZ": -32,
+            "maxZ": -14
+          },
+          {
+            "id": "old-canal-segment-b",
+            "bank": "north",
+            "minX": -10,
+            "maxX": 14,
+            "minZ": -8,
+            "maxZ": 8
+          },
+          {
+            "id": "old-canal-segment-c",
+            "bank": "north",
+            "minX": 20,
+            "maxX": 44,
+            "minZ": 14,
+            "maxZ": 32
+          },
+          {
+            "id": "north-outflow-yard",
+            "bank": "north",
+            "minX": -30,
+            "maxX": 30,
+            "minZ": 42,
+            "maxZ": 54
+          }
+        ],
+        "stakeMarkers": [
+          {
+            "id": "decide-segment-a",
+            "x": -30,
+            "z": -23,
+            "heroStart": false
+          },
+          {
+            "id": "decide-segment-b",
+            "x": 2,
+            "z": 0,
+            "heroStart": false
+          },
+          {
+            "id": "decide-segment-c",
+            "x": 32,
+            "z": 23,
+            "heroStart": false
+          }
+        ],
+        "waterSources": [],
+        "harvestAnchors": [
+          { "x": -6, "z": 16 },
+          { "x": 6, "z": 16 },
+          { "x": 0, "z": -11 },
+          { "x": -12, "z": 20 },
+          { "x": 12, "z": 20 }
+        ],
+        "heightfield": {
+          "id": "old-canal-wrong-survey",
+          "mode": "visual"
+        },
+        "objectiveMetadata": {
+          "description": "Choose whether to re-dig or demolish each inherited canal segment, changing its eventual flow forever.",
+          "teachingIntent": "Inheritance is edited, not erased."
+        },
+        "engineDependencies": [
+          { "dep": "persistent-canal-choice-consumer", "status": "missing", "description": "SATISFIED 2026-08-21 by A10 (src/systems/CanalChoiceSystem.ts, live in both engines): the profile-persistent segment choice, the derived flow and the objective latch all exist. The row survives because the schema has no status but 'missing' and DECLARED_INERT_PATHS obliges a non-empty list while twist.persistentCanalChoices is declared - see F-A10-2." }
+        ],
+        "lanes": {
+          "spawnEdges": [
+            "north",
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0,
+          "patrolRoutes": []
+        }
+      },
+      "twist": {
+        "enemyRoster": [
+          { "id": "feral_terraformer", "label": "Faithful Terraformer" },
+          { "id": "claim_jump_prospect_drone", "label": "Claim-Jump Prospect Drone" }
+        ],
+        "persistentCanalChoices": {
+          "description": "Each canal segment permanently remembers re-dig or demolish, and the final water route follows the combined choices."
+        }
+      },
+      "boardRow": {
+        "name": "The Old Canal",
+        "ledgerBlurb": "A crooked old canal crosses three marked grounds between a survey yard and northern outflow.",
+        "tags": [
+          "redfields",
+          "canal",
+          "inheritance"
+        ],
+        "unlock": "secured:e9-devils-alley"
+      },
+      "briefing": {
+        "goals": [
+          "Cross the three inherited canal grounds.",
+          "Build between the south survey yard and northern outflow."
+        ],
+        "rules": [
+          "Three decision stakes mark the crooked canal line.",
+          "Five surveyed build grounds span the route.",
+          "Waves enter from the north, west, and east."
+        ],
+        "geographyLine": "A crooked old Digger canal crosses three decision grounds between a south survey yard and the northern outflow."
+      }
+    }
+  ]
+}

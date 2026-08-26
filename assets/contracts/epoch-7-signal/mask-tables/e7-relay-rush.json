@@ -1,0 +1,45 @@
+{
+  "maskTruth": {
+    "source": "assets/contracts/epoch-7-signal/contracts.json; lore/STORYBOOK.md E7 contracts",
+    "tileId": "e7-relay-valley",
+    "size": 128,
+    "dimensions": { "width": 128, "height": 128 },
+    "river": false,
+    "ford": false,
+    "buildZones": [
+      { "id": "relay-site-r1", "bank": "north", "minX": -50, "maxX": -40, "minZ": 36, "maxZ": 46 },
+      { "id": "relay-site-r2", "bank": "north", "minX": -30, "maxX": -20, "minZ": 36, "maxZ": 46 },
+      { "id": "relay-site-r3", "bank": "north", "minX": 20, "maxX": 30, "minZ": 36, "maxZ": 46 },
+      { "id": "relay-site-r4", "bank": "north", "minX": 40, "maxX": 50, "minZ": 36, "maxZ": 46 }
+    ],
+    "stakeMarkers": [
+      { "id": "relay-ridge-command-stake", "x": -25, "z": 41, "heroStart": true }
+    ],
+    "waterSources": [],
+    "harvestAnchors": [
+      { "x": -45, "z": 32 },
+      { "x": -25, "z": 32 },
+      { "x": 25, "z": 32 },
+      { "x": 45, "z": 32 }
+    ],
+    "heightfield": { "id": "relay-valley-ridgelines", "mode": "visual" },
+    "interferenceFrontZones": [
+      {
+        "id": "scheduled-static-corridor",
+        "description": "A wall of static crosses this corridor on a schedule and mutes everything it swallows.",
+        "minX": -54,
+        "maxX": 54,
+        "minZ": -54,
+        "maxZ": 54
+      }
+    ],
+    "lanes": {
+      "spawnEdges": ["north", "west", "east"],
+      "territoryRingBiasWaves": 0,
+      "territoryRingLaneBias": 0,
+      "patrolRoutes": []
+    },
+    "spawnGates": []
+  },
+  "waterAgreement": { "river": false, "waterSources": [] }
+}

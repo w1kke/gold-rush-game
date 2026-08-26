@@ -1,0 +1,107 @@
+{
+  "source": "char-hero-sheet-rotation2-f.png",
+  "grid": {
+    "cols": 4,
+    "rows": 2
+  },
+  "cell": 512,
+  "scale": 0.7644,
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "file": "char-hero-sheet-rotation2-f-r0c0.png",
+      "empty": false,
+      "bbox": [
+        62,
+        51,
+        276,
+        530
+      ]
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "file": "char-hero-sheet-rotation2-f-r0c1.png",
+      "empty": false,
+      "bbox": [
+        48,
+        52,
+        256,
+        529
+      ]
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "file": "char-hero-sheet-rotation2-f-r0c2.png",
+      "empty": false,
+      "bbox": [
+        33,
+        53,
+        285,
+        511
+      ]
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "file": "char-hero-sheet-rotation2-f-r0c3.png",
+      "empty": false,
+      "bbox": [
+        33,
+        52,
+        240,
+        519
+      ]
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "file": "char-hero-sheet-rotation2-f-r1c0.png",
+      "empty": false,
+      "bbox": [
+        54,
+        0,
+        263,
+        504
+      ]
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "file": "char-hero-sheet-rotation2-f-r1c1.png",
+      "empty": false,
+      "bbox": [
+        46,
+        0,
+        253,
+        482
+      ]
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "file": "char-hero-sheet-rotation2-f-r1c2.png",
+      "empty": false,
+      "bbox": [
+        110,
+        0,
+        228,
+        481
+      ]
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "file": "char-hero-sheet-rotation2-f-r1c3.png",
+      "empty": false,
+      "bbox": [
+        78,
+        0,
+        195,
+        483
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "era": 3,
+  "name": "the Honest Hypot",
+  "engineHash": "8a0559cd93fed554fcf07ea16eafb183ff2dcffefc79c6f12f020733685f074d",
+  "declaredAt": "2026-08-25",
+  "note": "Engine-era declarations and tape stamps became enforceable; simulation behaviour did not change.",
+  "history": [
+    {
+      "era": 1,
+      "name": "the Unmarked Trail",
+      "declaredAt": null,
+      "note": "Pre-hypot history, before tapes carried a content-derived engine identity."
+    },
+    {
+      "era": 2,
+      "name": "the Brief Hypot",
+      "declaredAt": "2026-08-24",
+      "note": "The brief post-cure window after engine hashes arrived and before named engine eras."
+    }
+  ]
+}

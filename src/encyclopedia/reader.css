@@ -1,0 +1,1085 @@
+.claim-ledger {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background:
+    radial-gradient(ellipse at center, rgba(35, 22, 12, 0.34) 0 30%, rgba(20, 14, 10, 0.9) 100%),
+    var(--gr-era-backdrop, none) center / cover no-repeat,
+    rgba(34, 21, 12, 0.92);
+  color: #2e1b0e;
+}
+
+.claim-ledger__shell {
+  width: min(1080px, 100%);
+  max-height: min(820px, calc(100vh - 36px));
+  overflow: auto;
+  border: 2px solid rgba(77, 49, 25, 0.82);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 232, 0.98), rgba(232, 213, 168, 0.97)),
+    repeating-linear-gradient(90deg, rgba(46, 27, 14, 0.045) 0 2px, transparent 2px 10px);
+  box-shadow: 0 24px 60px rgba(18, 11, 7, 0.46), inset 0 0 0 1px rgba(255, 255, 255, 0.56);
+}
+
+.claim-ledger__header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid rgba(77, 49, 25, 0.28);
+  background: rgba(255, 248, 232, 0.96);
+}
+
+.claim-ledger__eyebrow,
+.claim-ledger-card__category {
+  margin: 0 0 4px;
+  color: #4d726e;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.claim-ledger__header h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  line-height: 1.05;
+}
+
+.claim-ledger__close {
+  min-width: 74px;
+  border: 1px solid rgba(46, 27, 14, 0.5);
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: #5b8a8a;
+  color: #fff8e8;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.claim-ledger__views,
+.county-standings__contracts,
+.county-standings__parties,
+.county-standings__seasons {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.county-standings__parties,
+.county-standings__seasons {
+  margin-top: 12px;
+}
+
+.county-standings__contracts {
+  padding-bottom: 6px;
+  scrollbar-color: #79552f transparent;
+  scrollbar-width: thin;
+}
+
+.county-standings__contracts::-webkit-scrollbar {
+  height: 6px;
+}
+
+.county-standings__contracts::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #79552f;
+}
+
+.county-standings__contracts-hint {
+  display: none;
+}
+
+.claim-ledger__views {
+  padding: 14px 20px 0;
+}
+
+.claim-ledger__views button,
+.county-standings__contracts button,
+.county-standings__parties button,
+.county-standings__seasons button {
+  flex: 0 0 auto;
+  border: 1px solid rgba(76, 48, 23, 0.44);
+  border-radius: 6px;
+  padding: 8px 11px;
+  background: rgba(255, 252, 240, 0.72);
+  color: #2e1b0e;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.claim-ledger__views button[aria-pressed='true'],
+.county-standings__contracts button[aria-pressed='true'],
+.county-standings__parties button[aria-pressed='true'],
+.county-standings__seasons button[aria-pressed='true'] {
+  border-color: #5b8a8a;
+  background: #5b8a8a;
+  color: #fff8e8;
+}
+
+.county-standings__parties-hint,
+.county-standings__seasons-hint,
+.county-standings__message {
+  margin: 6px 0 0;
+  color: #684728;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.county-standings__local {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid rgba(91, 138, 138, 0.58);
+  border-radius: 8px;
+  background: rgba(91, 138, 138, 0.09);
+}
+
+.county-standings__local-heading,
+.county-standings__board-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.county-standings__local-heading h4,
+.county-standings__board-label {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.county-standings__local-heading h4 {
+  font-size: 1rem;
+}
+
+.county-standings__local-heading .county-standings__difficulty,
+.county-standings__board-label .county-standings__difficulty {
+  margin: 0;
+}
+
+.county-standings__local-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.county-standings__local-claim {
+  display: grid;
+  gap: 3px;
+  padding: 9px 10px;
+  border-left: 3px solid #5b8a8a;
+  background: rgba(255, 252, 240, 0.72);
+}
+
+.county-standings__local-claim span,
+.county-standings__local-claim time,
+.county-standings__local-empty,
+.county-standings__provenance {
+  color: #684728;
+  font-size: 0.76rem;
+}
+
+.county-standings__local-empty {
+  margin: 0;
+  font-style: italic;
+}
+
+.county-standings__board-label {
+  margin-top: 18px;
+  text-transform: uppercase;
+}
+
+.county-standings__provenance {
+  margin: 4px 0 0;
+}
+
+.county-standings__message:empty {
+  display: none;
+}
+
+.county-standings__message {
+  max-width: 680px;
+  margin-top: 12px;
+  color: #7a3a1c;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.claim-ledger__board-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
+  align-items: start;
+  gap: 16px;
+  padding: 20px;
+}
+
+.claim-ledger__board-layout > .county-standings {
+  min-width: 0;
+  padding: 0;
+}
+
+.front-desk {
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid rgba(76, 48, 23, 0.48);
+  border-top: 5px double #8b7d3c;
+  border-radius: 8px;
+  background: rgba(255, 252, 240, 0.78);
+  box-shadow: 0 5px 14px rgba(46, 27, 14, 0.12);
+}
+
+.front-desk h3 {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+  text-transform: uppercase;
+}
+
+.front-desk__paths {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 10px;
+}
+
+.front-desk__paths section {
+  align-self: start;
+  min-width: 0;
+  padding-left: 9px;
+  border-left: 3px solid #5b8a8a;
+}
+
+.front-desk__paths h4 {
+  margin: 0 0 5px;
+  color: #315f5f;
+  font-size: 0.75rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.front-desk__paths p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.front-desk__paths a {
+  color: #315f5f;
+  font-weight: 800;
+}
+
+.front-desk__repositories {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px !important;
+  overflow-wrap: anywhere;
+}
+
+.front-desk__repositories strong {
+  text-transform: uppercase;
+}
+
+@media (min-width: 561px) {
+  .claim-ledger__board-layout--field-book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .claim-ledger__board-layout--field-book > .front-desk {
+    order: -1;
+  }
+
+  .claim-ledger__board-layout--field-book .front-desk__repositories {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: 12px;
+  }
+
+  .claim-ledger__board-layout--field-book .front-desk__repositories strong {
+    grid-column: 1 / -1;
+  }
+}
+
+.claim-ledger__board-layout .county-standings__contracts-hint {
+  display: block;
+  margin: 3px 0 0;
+  color: #684728;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.county-standings {
+  padding: 20px;
+}
+
+.assay-ledger {
+  padding: 20px;
+}
+
+.assay-ledger h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+
+.assay-ledger__intro,
+.assay-ledger__honesty {
+  max-width: 680px;
+  color: #684728;
+  line-height: 1.45;
+}
+
+.assay-ledger__honesty {
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.assay-ledger__figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.assay-ledger__figure {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid rgba(76, 48, 23, 0.36);
+  border-radius: 8px;
+  background: rgba(255, 252, 240, 0.78);
+}
+
+.assay-ledger__figure span {
+  color: #684728;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.assay-ledger__figure strong {
+  color: #315f5f;
+  font-size: 1.2rem;
+}
+
+.assay-ledger__quiet {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #684728;
+  font-style: italic;
+}
+
+.county-standings h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+}
+
+.county-standings__epoch {
+  margin: 5px 0 16px;
+  color: #684728;
+  font-weight: 800;
+}
+
+.county-standings__board {
+  margin-top: 8px;
+  overflow-x: auto;
+  border: 1px solid rgba(76, 48, 23, 0.36);
+  border-radius: 8px;
+  background: rgba(255, 252, 240, 0.78);
+}
+
+.county-standings__filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 12px;
+  color: #684728;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.county-standings__filter select {
+  padding: 5px 8px;
+  border: 1px solid rgba(76, 48, 23, 0.42);
+  border-radius: 6px;
+  color: #2e1b0e;
+  background: #fff8e8;
+  font: inherit;
+}
+
+.county-standings__difficulty {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  padding: 2px 6px;
+  border: 1px solid rgba(91, 138, 138, 0.58);
+  border-radius: 999px;
+  color: #315f5f;
+  background: rgba(91, 138, 138, 0.12);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.county-standings__riders {
+  display: block;
+  margin-top: 3px;
+  color: #684728;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: normal;
+}
+
+.county-standings__riders > span,
+.county-standings__stack {
+  display: block;
+  max-width: min(220px, 45vw);
+  overflow: hidden;
+  color: #684728;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.county-standings__riders > span + span {
+  margin-top: 4px;
+}
+
+.county-standings__riders .county-standings__stack {
+  color: #315f5f;
+  font-size: 0.68rem;
+}
+
+.county-standings__source {
+  display: block;
+  width: fit-content;
+  margin-top: 2px;
+  color: #315f5f;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.county-standings__watch {
+  border: 1px solid rgba(76, 48, 23, 0.44);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: #f4d9a2;
+  color: #2e1b0e;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.county-standings__no-reel {
+  color: #8b7355;
+  font-size: 0.74rem;
+  font-style: italic;
+}
+
+.county-standings tr[data-refused='true'] > * {
+  background: rgba(122, 58, 28, 0.08);
+}
+
+.county-standings table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.county-standings th,
+.county-standings td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(76, 48, 23, 0.2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.county-standings th:nth-child(2) {
+  width: 100%;
+  text-align: left;
+}
+
+.county-standings tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.county-standings__result {
+  min-width: 180px;
+  white-space: normal !important;
+}
+
+.county-standings__when-missing {
+  color: #8b7355;
+}
+
+.county-standings__empty {
+  margin: 0;
+  padding: 28px 18px;
+  color: #684728;
+  text-align: center;
+  font-style: italic;
+}
+
+.field-book__intro {
+  max-width: 680px;
+  margin: 0;
+  color: #684728;
+  line-height: 1.45;
+}
+
+.field-book__board {
+  max-height: 560px;
+}
+
+.field-book__aggregate-wrap,
+.field-book__contract-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.field-book__aggregate {
+  width: max-content;
+  min-width: 100%;
+}
+
+.field-book__aggregate th,
+.field-book__aggregate td {
+  text-align: left;
+  vertical-align: top;
+}
+
+.field-book__aggregate small {
+  display: block;
+  margin-top: 4px;
+  color: #684728;
+  font-size: 0.68rem;
+}
+
+.field-book__aggregate caption {
+  padding: 9px 12px;
+  color: #684728;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+.field-book__matrix {
+  width: max-content;
+  min-width: 100%;
+}
+
+.field-book__matrix caption {
+  padding: 9px 12px;
+  color: #684728;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+.field-book__swipe {
+  display: none;
+}
+
+.field-book__matrix th,
+.field-book__matrix td,
+.field-book__matrix th:nth-child(2) {
+  width: auto;
+  min-width: 190px;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.field-book__matrix th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 160px;
+  background: #f5e9ca;
+}
+
+.field-book__row > th,
+.field-book__row > td {
+  cursor: pointer;
+}
+
+.field-book__row--expanded > * {
+  background: rgba(91, 138, 138, 0.1);
+}
+
+.field-book__row button {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+}
+
+.field-book__info-link {
+  display: inline-block;
+  margin: 0 0 0 5px;
+}
+
+.field-book__row td > strong,
+.field-book__row td > span,
+.field-book__row td > time {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.field-book__row td > span,
+.field-book__row td > time {
+  color: #684728;
+  font-size: 0.76rem;
+}
+
+.field-book__row .county-standings__difficulty {
+  color: #315f5f;
+}
+
+.field-book__blank {
+  color: rgba(104, 71, 40, 0.55);
+  text-align: center !important;
+}
+
+.field-book__assay,
+.field-book__assay-absent {
+  margin: 0.55rem 0 0;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(76, 48, 23, 0.18);
+}
+
+.field-book__assay div {
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  gap: 0.4rem;
+}
+
+.field-book__assay dt,
+.field-book__assay dd {
+  margin: 0;
+}
+
+.field-book__assay dt {
+  font-weight: 700;
+}
+
+.field-book__assay small,
+.field-book__assay-absent {
+  color: #684728;
+}
+
+.field-book__details > td {
+  padding: 14px;
+  background: rgba(91, 138, 138, 0.08);
+}
+
+.field-book__details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.field-book__details article {
+  padding: 10px;
+  border: 1px solid rgba(76, 48, 23, 0.24);
+  border-radius: 6px;
+  background: rgba(255, 252, 240, 0.72);
+}
+
+.field-book__details h4 {
+  margin: 0 0 8px;
+}
+
+.field-book__details dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 9px;
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.field-book__details dt {
+  color: #684728;
+  font-weight: 800;
+}
+
+.field-book__details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.seasons {
+  padding: 20px;
+}
+
+.seasons > h3,
+.season-page h3,
+.season-page h4,
+.season-page h5 {
+  margin: 0;
+}
+
+.seasons__intro,
+.seasons__prompt {
+  color: #684728;
+  line-height: 1.45;
+}
+
+.seasons__list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.seasons__list button {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  border: 1px solid rgba(76, 48, 23, 0.44);
+  border-left: 5px solid #8b7d3c;
+  border-radius: 6px;
+  padding: 12px;
+  background: rgba(255, 252, 240, 0.72);
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.seasons__list button[aria-pressed='true'] {
+  border-color: #5b8a8a;
+  border-left-color: #5b8a8a;
+  background: rgba(91, 138, 138, 0.1);
+}
+
+.seasons__list button span {
+  color: #684728;
+}
+
+.season-page {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.season-page > section {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(76, 48, 23, 0.28);
+  border-radius: 6px;
+  background: rgba(255, 252, 240, 0.72);
+}
+
+.season-page > section > p {
+  margin: 8px 0 0;
+  color: #684728;
+  line-height: 1.45;
+}
+
+.season-commentary__block {
+  margin-top: 12px;
+}
+
+.season-commentary__block p,
+.season-lessons {
+  color: #684728;
+  line-height: 1.45;
+}
+
+.season-commentary__block p {
+  margin: 5px 0;
+}
+
+.season-citation {
+  display: block;
+  color: #5b6868;
+  font-size: 0.72rem;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.season-chronicle-results {
+  max-width: 100%;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.season-chronicle-results table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.season-chronicle-results th,
+.season-chronicle-results td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(76, 48, 23, 0.2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.season-lessons {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.season-lessons li + li {
+  margin-top: 8px;
+}
+
+.season-results + .season-results {
+  margin-top: 18px;
+}
+
+.season-results h5 {
+  margin: 12px 0 8px;
+  font-size: 1rem;
+}
+
+.season-results .field-book__row > * {
+  cursor: default;
+}
+
+.seasons__empty {
+  margin: 0;
+  padding: 18px 8px;
+  color: #684728;
+  text-align: center;
+  font-style: italic;
+}
+
+.claim-ledger__shelves {
+  display: grid;
+  gap: 18px;
+  padding: 18px 20px 22px;
+}
+
+.claim-ledger__shelf h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.claim-ledger__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+  gap: 12px;
+}
+
+.claim-ledger-card {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 12px;
+  min-height: 166px;
+  padding: 12px;
+  border: 1px solid rgba(76, 48, 23, 0.36);
+  border-radius: 8px;
+  background: rgba(255, 252, 240, 0.78);
+  outline: none;
+}
+
+.claim-ledger-card--selected {
+  border-color: #5b8a8a;
+  box-shadow: 0 0 0 3px rgba(91, 138, 138, 0.22);
+}
+
+.claim-ledger-card__portrait {
+  width: 82px;
+  height: 104px;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(68, 42, 22, 0.55);
+  border-radius: 6px;
+  background: #e8d5a8;
+}
+
+.claim-ledger-card__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.claim-ledger-card__silhouette {
+  width: 42px;
+  height: 66px;
+  border-radius: 50% 50% 44% 44%;
+  background: linear-gradient(180deg, rgba(46, 27, 14, 0.42), rgba(46, 27, 14, 0.24));
+  filter: blur(0.2px);
+}
+
+.claim-ledger-card__body {
+  min-width: 0;
+}
+
+.claim-ledger-card h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+.claim-ledger-card__facts {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.claim-ledger-card[data-ledger-entry='assay_office_records'] {
+  grid-column: 1 / -1;
+}
+
+.claim-ledger-card[data-ledger-entry='assay_office_records'] .claim-ledger-card__facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding-left: 0;
+}
+
+.claim-ledger-card[data-ledger-entry='assay_office_records'] .claim-ledger-card__facts ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.claim-ledger-card__lore,
+.claim-ledger-card__quote,
+.claim-ledger-card__locked-copy {
+  margin: 9px 0 0;
+  color: #684728;
+  font-size: 0.84rem;
+  line-height: 1.32;
+}
+
+.claim-ledger-card__quote {
+  padding-left: 10px;
+  border-left: 3px solid rgba(91, 138, 138, 0.42);
+  color: #4d3320;
+  font-style: italic;
+}
+
+.claim-ledger-card--locked {
+  color: rgba(46, 27, 14, 0.68);
+  background: rgba(231, 222, 202, 0.62);
+}
+
+@media (max-width: 560px) {
+  .claim-ledger {
+    padding: 10px;
+  }
+
+  .claim-ledger__shell {
+    max-height: calc(100vh - 20px);
+  }
+
+  .claim-ledger__header,
+  .claim-ledger__views,
+  .county-standings,
+  .assay-ledger,
+  .seasons,
+  .claim-ledger__shelves {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .claim-ledger__views {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .claim-ledger__board-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .front-desk {
+    order: -1;
+  }
+
+  .county-standings th,
+  .county-standings td {
+    padding: 8px 6px;
+    font-size: 0.82rem;
+  }
+
+  .county-standings__result {
+    min-width: 118px;
+    font-size: 0.76rem !important;
+  }
+
+  .county-standings__local-list {
+    grid-template-columns: 1fr;
+  }
+
+  .field-book__matrix th,
+  .field-book__matrix td,
+  .field-book__matrix th:nth-child(2) {
+    min-width: 156px;
+  }
+
+  .field-book__matrix th:first-child {
+    min-width: 120px;
+  }
+
+  .field-book__swipe {
+    display: block;
+    margin: 8px 10px;
+    color: #684728;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-align: right;
+  }
+
+  /* Four party chips do not fit a 390px row; wrapping keeps every posse size one tap away
+     instead of hiding sizes 3 and 4 behind a horizontal scroll the board does not advertise. */
+  .county-standings__parties,
+  .county-standings__seasons {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .county-standings__parties button,
+  .county-standings__seasons button {
+    padding: 7px 9px;
+    font-size: 0.82rem;
+  }
+
+  .claim-ledger__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .claim-ledger-card {
+    grid-template-columns: 68px minmax(0, 1fr);
+    min-height: 148px;
+  }
+
+  .claim-ledger-card__portrait {
+    width: 68px;
+    height: 88px;
+  }
+
+  .claim-ledger-card[data-ledger-entry='assay_office_records'] .claim-ledger-card__facts {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,707 @@
+{
+  "schema": "goldrush.nullfloor.v1",
+  "eraStamp": "2e9a92199",
+  "policy": "idle",
+  "floors": {
+    "the-claim": {
+      "e1-the-claim-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 81767,
+        "gold": 0,
+        "kills": 36,
+        "eventLogHash": "fnv1a32:e9c32234"
+      },
+      "e1-the-claim-02": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 139533,
+        "gold": 0,
+        "kills": 84,
+        "eventLogHash": "fnv1a32:fd85ecc2"
+      },
+      "e1-the-claim-03": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 78933,
+        "gold": 0,
+        "kills": 34,
+        "eventLogHash": "fnv1a32:666a579e"
+      },
+      "e1-the-claim-04": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 73100,
+        "gold": 0,
+        "kills": 30,
+        "eventLogHash": "fnv1a32:2b73dd33"
+      },
+      "e1-the-claim-05": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 78400,
+        "gold": 0,
+        "kills": 34,
+        "eventLogHash": "fnv1a32:4ab976b9"
+      }
+    },
+    "e1-dry-gulch": {
+      "e1-dry-gulch-01": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 143300,
+        "gold": 0,
+        "kills": 40,
+        "eventLogHash": "fnv1a32:79712a38"
+      },
+      "e1-dry-gulch-02": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 130933,
+        "gold": 0,
+        "kills": 33,
+        "eventLogHash": "fnv1a32:587f6342"
+      },
+      "e1-dry-gulch-03": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 127200,
+        "gold": 0,
+        "kills": 35,
+        "eventLogHash": "fnv1a32:5fd69696"
+      }
+    },
+    "e1-night-shift": {
+      "e1-night-shift-01": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 147933,
+        "gold": 0,
+        "kills": 86,
+        "eventLogHash": "fnv1a32:3bcb3c2d"
+      },
+      "e1-night-shift-02": {
+        "secured": false,
+        "waves": 5,
+        "timeMs": 165600,
+        "gold": 0,
+        "kills": 93,
+        "eventLogHash": "fnv1a32:7c419d6e"
+      },
+      "e1-night-shift-03": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 141033,
+        "gold": 0,
+        "kills": 82,
+        "eventLogHash": "fnv1a32:3178e4e1"
+      }
+    },
+    "e1-twin-banks": {
+      "e1-twin-banks-01": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 91600,
+        "gold": 0,
+        "kills": 33,
+        "eventLogHash": "fnv1a32:01e5173c"
+      },
+      "e1-twin-banks-02": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 105167,
+        "gold": 0,
+        "kills": 43,
+        "eventLogHash": "fnv1a32:7390fe5f"
+      },
+      "e1-twin-banks-03": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 104933,
+        "gold": 0,
+        "kills": 50,
+        "eventLogHash": "fnv1a32:23ea0d35"
+      },
+      "e1-twin-banks-04": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 72367,
+        "gold": 0,
+        "kills": 28,
+        "eventLogHash": "fnv1a32:2d3f4acb"
+      },
+      "e1-twin-banks-05": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 76133,
+        "gold": 0,
+        "kills": 29,
+        "eventLogHash": "fnv1a32:9518716f"
+      }
+    },
+    "e1-baron": {
+      "e1-baron-01": {
+        "secured": false,
+        "waves": 5,
+        "timeMs": 137067,
+        "gold": 0,
+        "kills": 71,
+        "eventLogHash": "fnv1a32:b128731a"
+      },
+      "e1-baron-02": {
+        "secured": false,
+        "waves": 7,
+        "timeMs": 194900,
+        "gold": 0,
+        "kills": 154,
+        "eventLogHash": "fnv1a32:7fc3d2bf"
+      },
+      "e1-baron-03": {
+        "secured": false,
+        "waves": 7,
+        "timeMs": 191433,
+        "gold": 0,
+        "kills": 146,
+        "eventLogHash": "fnv1a32:62015a77"
+      },
+      "e1-baron-04": {
+        "secured": false,
+        "waves": 5,
+        "timeMs": 136433,
+        "gold": 0,
+        "kills": 72,
+        "eventLogHash": "fnv1a32:a7121025"
+      },
+      "e1-baron-05": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 111133,
+        "gold": 0,
+        "kills": 55,
+        "eventLogHash": "fnv1a32:def0379e"
+      }
+    },
+    "e2-hill-mine": {
+      "e2-hill-mine-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 82767,
+        "gold": 0,
+        "kills": 24,
+        "eventLogHash": "fnv1a32:4b3cd37b"
+      },
+      "e2-hill-mine-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 74467,
+        "gold": 0,
+        "kills": 18,
+        "eventLogHash": "fnv1a32:6a1b7941"
+      }
+    },
+    "e2-trestle": {
+      "e2-trestle-01": {
+        "secured": false,
+        "waves": 1,
+        "timeMs": 65500,
+        "gold": 0,
+        "kills": 22,
+        "eventLogHash": "fnv1a32:0b42abb2"
+      },
+      "e2-trestle-02": {
+        "secured": false,
+        "waves": 1,
+        "timeMs": 57933,
+        "gold": 0,
+        "kills": 17,
+        "eventLogHash": "fnv1a32:79415769"
+      }
+    },
+    "e2-pressure-garden": {
+      "e2-pressure-garden-01": {
+        "secured": false,
+        "waves": 1,
+        "timeMs": 57100,
+        "gold": 0,
+        "kills": 12,
+        "eventLogHash": "fnv1a32:a3bc4be8"
+      },
+      "e2-pressure-garden-02": {
+        "secured": false,
+        "waves": 1,
+        "timeMs": 59800,
+        "gold": 0,
+        "kills": 15,
+        "eventLogHash": "fnv1a32:4a160301"
+      }
+    },
+    "e2-incline": {
+      "e2-incline-01": {
+        "secured": false,
+        "waves": 1,
+        "timeMs": 73900,
+        "gold": 0,
+        "kills": 17,
+        "eventLogHash": "fnv1a32:b1746dec"
+      },
+      "e2-incline-02": {
+        "secured": false,
+        "waves": 1,
+        "timeMs": 65933,
+        "gold": 0,
+        "kills": 15,
+        "eventLogHash": "fnv1a32:d00617e9"
+      }
+    },
+    "e3-blackout-ridge": {
+      "e3-blackout-ridge-01": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 134833,
+        "gold": 0,
+        "kills": 52,
+        "eventLogHash": "fnv1a32:928c3618"
+      },
+      "e3-blackout-ridge-02": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 104367,
+        "gold": 0,
+        "kills": 39,
+        "eventLogHash": "fnv1a32:b00aec89"
+      }
+    },
+    "e3-moth-season": {
+      "e3-moth-season-01": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 122500,
+        "gold": 0,
+        "kills": 55,
+        "eventLogHash": "fnv1a32:7f1ac8a2"
+      },
+      "e3-moth-season-02": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 121433,
+        "gold": 0,
+        "kills": 51,
+        "eventLogHash": "fnv1a32:b3f6d88a"
+      }
+    },
+    "e3-canyon-works": {
+      "e3-canyon-works-01": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 98267,
+        "gold": 0,
+        "kills": 35,
+        "eventLogHash": "fnv1a32:ac7eaf69"
+      },
+      "e3-canyon-works-02": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 97933,
+        "gold": 0,
+        "kills": 27,
+        "eventLogHash": "fnv1a32:57229b1b"
+      }
+    },
+    "e3-fairground": {
+      "e3-fairground-01": {
+        "secured": false,
+        "waves": 1,
+        "timeMs": 48800,
+        "gold": 0,
+        "kills": 12,
+        "eventLogHash": "fnv1a32:647fa993"
+      },
+      "e3-fairground-02": {
+        "secured": false,
+        "waves": 1,
+        "timeMs": 47633,
+        "gold": 0,
+        "kills": 10,
+        "eventLogHash": "fnv1a32:4bbf4662"
+      }
+    },
+    "e5-deepwater-claim": {
+      "e5-deepwater-claim-01": {
+        "secured": false,
+        "waves": 18,
+        "timeMs": 416000,
+        "gold": 0,
+        "kills": 0,
+        "eventLogHash": "fnv1a32:9c344f09"
+      },
+      "e5-deepwater-claim-02": {
+        "secured": false,
+        "waves": 18,
+        "timeMs": 416000,
+        "gold": 0,
+        "kills": 0,
+        "eventLogHash": "fnv1a32:dee7a8dc"
+      }
+    },
+    "e5-regatta": {
+      "e5-regatta-01": {
+        "secured": false,
+        "waves": 14,
+        "timeMs": 320000,
+        "gold": 0,
+        "kills": 39,
+        "eventLogHash": "fnv1a32:80b36bec"
+      },
+      "e5-regatta-02": {
+        "secured": false,
+        "waves": 14,
+        "timeMs": 320000,
+        "gold": 0,
+        "kills": 39,
+        "eventLogHash": "fnv1a32:3dfe7f19"
+      }
+    },
+    "e5-flotilla": {
+      "e5-flotilla-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 46800,
+        "gold": 0,
+        "kills": 0,
+        "eventLogHash": "fnv1a32:68d87963"
+      },
+      "e5-flotilla-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 46800,
+        "gold": 0,
+        "kills": 0,
+        "eventLogHash": "fnv1a32:008f54ba"
+      }
+    },
+    "e5-stillwater": {
+      "e5-stillwater-01": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 106067,
+        "gold": 0,
+        "kills": 42,
+        "eventLogHash": "fnv1a32:e323e4fa"
+      },
+      "e5-stillwater-02": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 90933,
+        "gold": 0,
+        "kills": 33,
+        "eventLogHash": "fnv1a32:73a5d2f7"
+      }
+    },
+    "e6-glow-mesa": {
+      "e6-glow-mesa-01": {
+        "secured": false,
+        "waves": 15,
+        "timeMs": 467633,
+        "gold": 0,
+        "kills": 290,
+        "eventLogHash": "fnv1a32:0ae65b8e"
+      },
+      "e6-glow-mesa-02": {
+        "secured": false,
+        "waves": 14,
+        "timeMs": 436800,
+        "gold": 0,
+        "kills": 287,
+        "eventLogHash": "fnv1a32:004ae8d7"
+      }
+    },
+    "e6-half-life-hollow": {
+      "e6-half-life-hollow-01": {
+        "secured": false,
+        "waves": 17,
+        "timeMs": 521800,
+        "gold": 0,
+        "kills": 449,
+        "eventLogHash": "fnv1a32:5e7517ff"
+      },
+      "e6-half-life-hollow-02": {
+        "secured": false,
+        "waves": 20,
+        "timeMs": 608033,
+        "gold": 0,
+        "kills": 485,
+        "eventLogHash": "fnv1a32:1b1e7157"
+      }
+    },
+    "e6-picnic": {
+      "e6-picnic-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 73033,
+        "gold": 0,
+        "kills": 25,
+        "eventLogHash": "fnv1a32:c26f77d5"
+      },
+      "e6-picnic-02": {
+        "secured": false,
+        "waves": 1,
+        "timeMs": 47333,
+        "gold": 0,
+        "kills": 15,
+        "eventLogHash": "fnv1a32:a649be29"
+      }
+    },
+    "e4-dust-flats": {
+      "e4-dust-flats-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 76567,
+        "gold": 0,
+        "kills": 33,
+        "eventLogHash": "fnv1a32:5d4aeff2"
+      },
+      "e4-dust-flats-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 76667,
+        "gold": 0,
+        "kills": 33,
+        "eventLogHash": "fnv1a32:00aae546"
+      }
+    },
+    "e4-boneyard": {
+      "e4-boneyard-01": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 130567,
+        "gold": 0,
+        "kills": 41,
+        "eventLogHash": "fnv1a32:717f1001"
+      },
+      "e4-boneyard-02": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 123667,
+        "gold": 0,
+        "kills": 38,
+        "eventLogHash": "fnv1a32:07d13678"
+      }
+    },
+    "e4-long-road": {
+      "e4-long-road-01": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 128767,
+        "gold": 0,
+        "kills": 41,
+        "eventLogHash": "fnv1a32:2b27b21d"
+      },
+      "e4-long-road-02": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 135167,
+        "gold": 0,
+        "kills": 48,
+        "eventLogHash": "fnv1a32:37ab9177"
+      }
+    },
+    "e4-gusher-county": {
+      "e4-gusher-county-01": {
+        "secured": false,
+        "waves": 5,
+        "timeMs": 155733,
+        "gold": 0,
+        "kills": 93,
+        "eventLogHash": "fnv1a32:95f5777c"
+      },
+      "e4-gusher-county-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 76233,
+        "gold": 0,
+        "kills": 29,
+        "eventLogHash": "fnv1a32:a9b7d153"
+      }
+    },
+    "e7-relay-valley": {
+      "e7-relay-valley-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 79300,
+        "gold": 0,
+        "kills": 33,
+        "eventLogHash": "fnv1a32:1c8a5f74"
+      },
+      "e7-relay-valley-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 79500,
+        "gold": 0,
+        "kills": 33,
+        "eventLogHash": "fnv1a32:2aa1c47d"
+      }
+    },
+    "e7-dead-band": {
+      "e7-dead-band-01": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 128100,
+        "gold": 0,
+        "kills": 67,
+        "eventLogHash": "fnv1a32:8659e124"
+      },
+      "e7-dead-band-02": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 110567,
+        "gold": 0,
+        "kills": 55,
+        "eventLogHash": "fnv1a32:7ba6b083"
+      }
+    },
+    "e7-echo-canyon": {
+      "e7-echo-canyon-01": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 135433,
+        "gold": 0,
+        "kills": 44,
+        "eventLogHash": "fnv1a32:1cf3c0e1"
+      },
+      "e7-echo-canyon-02": {
+        "secured": false,
+        "waves": 4,
+        "timeMs": 130633,
+        "gold": 0,
+        "kills": 40,
+        "eventLogHash": "fnv1a32:d80bdd95"
+      }
+    },
+    "e7-relay-rush": {
+      "e7-relay-rush-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 81333,
+        "gold": 0,
+        "kills": 35,
+        "eventLogHash": "fnv1a32:ebf7134e"
+      },
+      "e7-relay-rush-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 79833,
+        "gold": 0,
+        "kills": 34,
+        "eventLogHash": "fnv1a32:862ecace"
+      }
+    },
+    "e8-mare-claim": {
+      "e8-mare-claim-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 81233,
+        "gold": 0,
+        "kills": 32,
+        "eventLogHash": "fnv1a32:ee2f7c14"
+      },
+      "e8-mare-claim-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 81433,
+        "gold": 0,
+        "kills": 32,
+        "eventLogHash": "fnv1a32:99623cc8"
+      }
+    },
+    "e8-eclipse": {
+      "e8-eclipse-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 81800,
+        "gold": 0,
+        "kills": 32,
+        "eventLogHash": "fnv1a32:fac5d558"
+      },
+      "e8-eclipse-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 78767,
+        "gold": 0,
+        "kills": 31,
+        "eventLogHash": "fnv1a32:dcd53d40"
+      }
+    },
+    "e8-far-side": {
+      "e8-far-side-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 79400,
+        "gold": 0,
+        "kills": 30,
+        "eventLogHash": "fnv1a32:3fe83eca"
+      },
+      "e8-far-side-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 77867,
+        "gold": 0,
+        "kills": 28,
+        "eventLogHash": "fnv1a32:94eac90f"
+      }
+    },
+    "e8-low-orbit": {
+      "e8-low-orbit-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 78333,
+        "gold": 0,
+        "kills": 33,
+        "eventLogHash": "fnv1a32:d7423597"
+      },
+      "e8-low-orbit-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 79867,
+        "gold": 0,
+        "kills": 35,
+        "eventLogHash": "fnv1a32:006e19c8"
+      }
+    },
+    "e9-devils-alley": {
+      "e9-devils-alley-01": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 109433,
+        "gold": 0,
+        "kills": 55,
+        "eventLogHash": "fnv1a32:1a15181a"
+      },
+      "e9-devils-alley-02": {
+        "secured": false,
+        "waves": 3,
+        "timeMs": 109633,
+        "gold": 0,
+        "kills": 53,
+        "eventLogHash": "fnv1a32:aa33adf0"
+      }
+    },
+    "e9-dome-basin": {
+      "e9-dome-basin-01": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 82600,
+        "gold": 0,
+        "kills": 34,
+        "eventLogHash": "fnv1a32:85282db9"
+      },
+      "e9-dome-basin-02": {
+        "secured": false,
+        "waves": 2,
+        "timeMs": 79567,
+        "gold": 0,
+        "kills": 31,
+        "eventLogHash": "fnv1a32:bc51140e"
+      }
+    }
+  }
+}

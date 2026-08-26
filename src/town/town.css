@@ -1,0 +1,1553 @@
+.town-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  color: #fff8e8;
+  font-family: Wellfleet, Georgia, "Iowan Old Style", serif;
+  pointer-events: none;
+}
+
+.town-ui__bar {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+
+.town-ui__title {
+  display: grid;
+  gap: 2px;
+  max-width: min(56vw, 360px);
+  padding: 8px 10px;
+  border: 2px solid rgba(46, 27, 14, 0.78);
+  border-radius: 8px;
+  color: #2e1b0e;
+  background: rgba(245, 230, 200, 0.92);
+  box-shadow: 0 4px 0 rgba(46, 27, 14, 0.55);
+}
+
+.town-ui__title strong {
+  font-size: 0.94rem;
+  line-height: 1;
+}
+
+.town-ui__title span {
+  color: rgba(46, 27, 14, 0.72);
+  font-size: 0.72rem;
+  line-height: 1.1;
+}
+
+.town-ui__exit {
+  min-height: 44px;
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  padding: 9px 13px;
+  color: #2e1b0e;
+  background: #ffe4a0;
+  box-shadow: 0 4px 0 rgba(46, 27, 14, 0.62);
+  font: 900 0.9rem/1 Wellfleet, Georgia, serif;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.town-ui__exit:hover,
+.town-ui__exit:focus-visible {
+  outline: 3px solid rgba(91, 138, 138, 0.72);
+  outline-offset: 3px;
+}
+
+.town-ui__settings {
+  position: relative;
+  pointer-events: auto;
+}
+
+.town-ui__settings > summary {
+  display: block;
+  list-style: none;
+}
+
+.town-ui__settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+.town-ui__settings-panel {
+  position: fixed;
+  top: calc(max(14px, env(safe-area-inset-top)) + 54px);
+  right: max(14px, env(safe-area-inset-right));
+  display: grid;
+  gap: 12px;
+  width: min(320px, calc(100vw - 28px));
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  padding: 14px;
+  color: #2e1b0e;
+  background: rgba(245, 230, 200, 0.98);
+  box-shadow: 0 6px 0 rgba(46, 27, 14, 0.62), 0 18px 32px rgba(46, 27, 14, 0.3);
+}
+
+.town-ui__settings-panel h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.town-ui__settings-panel label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 10px;
+  font-weight: 900;
+}
+
+.town-ui__settings-panel input[type='range'] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: #5b8a8a;
+}
+
+.town-ui__settings-panel input[type='checkbox'] {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: #5b8a8a;
+}
+
+.town-ui__prompt-stack {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 88px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  width: min(520px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.town-ui__prompt {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 9px 13px;
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  color: #2e1b0e;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 232, 0.92), rgba(245, 230, 200, 0.98)),
+    #f5e6c8;
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 125, 60, 0.36),
+    0 4px 0 rgba(46, 27, 14, 0.62),
+    0 12px 20px rgba(46, 27, 14, 0.22);
+  font: 900 0.88rem/1.15 Wellfleet, Georgia, serif;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.town-ui__prompt[hidden] {
+  display: none;
+}
+
+.town-ui__bark {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: min(420px, 100%);
+  border: 2px solid rgba(46, 27, 14, 0.88);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #2e1b0e;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 232, 0.97), rgba(245, 230, 200, 0.98)),
+    #f5e6c8;
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 125, 60, 0.34),
+    0 5px 0 rgba(46, 27, 14, 0.58),
+    0 14px 24px rgba(46, 27, 14, 0.24);
+  pointer-events: none;
+}
+
+.town-ui__bark:has(.town-ui__bark-action) {
+  pointer-events: auto;
+}
+
+.town-ui__bark[hidden] {
+  display: none;
+}
+
+.town-ui__bark-portrait {
+  width: 54px;
+  height: 54px;
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  background: #e8d5a8;
+  object-fit: cover;
+}
+
+.town-ui__bark-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.town-ui__bark-copy strong {
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.town-ui__bark-copy span {
+  color: #5b8a8a;
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.town-ui__bark-copy p {
+  margin: 3px 0 0;
+  color: rgba(46, 27, 14, 0.86);
+  font-size: 0.8rem;
+  font-weight: 900;
+  line-height: 1.18;
+}
+
+.town-ui__bark-action {
+  justify-self: start;
+  min-height: 34px;
+  margin-top: 4px;
+  border: 2px solid #2e1b0e;
+  border-radius: 7px;
+  padding: 6px 10px;
+  color: #fff8e8;
+  background: #5b8a8a;
+  font: 900 0.78rem/1 Wellfleet, Georgia, serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.town-ui__prompt-button {
+  margin-left: 10px;
+  border: 2px solid #2e1b0e;
+  border-radius: 7px;
+  padding: 5px 9px;
+  color: #fff8e8;
+  background: #5b8a8a;
+  font: 900 0.78rem/1 Wellfleet, Georgia, serif;
+  cursor: pointer;
+}
+
+[data-testid='raise-stamp-mill-site'] {
+  min-height: 44px;
+}
+
+.town-ui__board {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  pointer-events: auto;
+}
+
+.town-ui__board[hidden] {
+  display: none;
+}
+
+.town-ui__surface {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(46, 27, 14, 0.42);
+  pointer-events: none;
+}
+
+.town-ui__era-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #2e1b0e center / cover no-repeat;
+  pointer-events: none;
+}
+
+.town-ui__era-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(ellipse at center, rgba(35, 22, 12, 0.2) 0 30%, rgba(20, 14, 10, 0.82) 100%);
+}
+
+.town-ui__surface[hidden] {
+  display: none;
+}
+
+.town-ui__surface-shell {
+  /* above the absolutely-positioned era backdrop, or the panel chrome (header,
+     era tabs, branch labels) paints underneath the plate (owner, 2026-07-13) */
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(1180px, calc(100vw - 28px));
+  max-height: min(760px, calc(100vh - 28px));
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  color: #2e1b0e;
+  background: rgba(245, 230, 200, 0.97);
+  pointer-events: auto;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 232, 0.68),
+    0 7px 0 rgba(46, 27, 14, 0.68),
+    0 22px 48px rgba(46, 27, 14, 0.42);
+  overflow: hidden;
+}
+
+.town-ui__surface-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px 12px;
+  border-bottom: 2px solid rgba(46, 27, 14, 0.58);
+  background: rgba(255, 248, 232, 0.64);
+}
+
+.town-ui__surface-header h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.05;
+}
+
+.town-ui__surface-body {
+  min-height: 0;
+  padding: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.town-ui__wardrobe-shell {
+  width: min(760px, calc(100vw - 28px));
+}
+
+.town-ui__wardrobe-copy {
+  margin: 0 0 14px;
+}
+
+.town-ui__wardrobe-racks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.town-ui__wardrobe-rack {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border: 3px double rgba(46, 27, 14, 0.72);
+  border-radius: 8px;
+  background:
+    linear-gradient(rgba(255, 248, 232, 0.8), rgba(232, 213, 168, 0.74)),
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(139, 125, 60, 0.09) 18px 20px);
+  box-shadow: inset 0 0 0 2px rgba(139, 125, 60, 0.2);
+}
+
+.town-ui__wardrobe-rack label {
+  display: grid;
+  gap: 8px;
+  font-weight: 900;
+}
+
+.town-ui__wardrobe-rack select {
+  width: 100%;
+  min-height: 48px;
+  border: 2px solid #2e1b0e;
+  border-radius: 7px;
+  padding: 8px;
+  color: #2e1b0e;
+  background: #fff8e8;
+  font: 900 0.9rem/1.2 Wellfleet, Georgia, serif;
+}
+
+.town-ui__wardrobe-preview {
+  display: grid;
+  grid-template-rows: minmax(0, 176px) auto;
+  min-width: 0;
+  margin: 0;
+  border: 3px double #8b7d3c;
+  border-radius: 6px;
+  color: #2e1b0e;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 248, 232, 0.96), rgba(232, 213, 168, 0.72)),
+    #f5e6c8;
+  overflow: hidden;
+}
+
+.town-ui__wardrobe-preview img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 4px rgba(46, 27, 14, 0.28));
+}
+
+.town-ui__wardrobe-preview figcaption {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-top: 2px solid rgba(46, 27, 14, 0.52);
+  background: rgba(255, 248, 232, 0.82);
+  text-align: center;
+}
+
+.town-ui__wardrobe-preview figcaption span {
+  color: #315f61;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.town-ui__wardrobe-preview[data-preview-state='at-tailors'] figcaption span {
+  color: #a0522d;
+}
+
+.town-ui__epoch-door {
+  margin: 16px auto 2px;
+  padding: 18px;
+  border: 2px solid #5b8a8a;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 232, 0.96), rgba(196, 136, 58, 0.24)),
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(139, 125, 60, 0.1) 18px 20px);
+  box-shadow: inset 0 0 0 2px rgba(139, 125, 60, 0.22), 0 8px 20px rgba(46, 27, 14, 0.18);
+  text-align: center;
+}
+
+.town-ui__epoch-door h3,
+.town-ui__epoch-door p {
+  margin: 4px 0 10px;
+}
+
+.town-ui__epoch-door button {
+  min-width: min(100%, 320px);
+  min-height: 48px;
+  border: 2px solid #2e1b0e;
+  border-radius: 7px;
+  color: #fff8e8;
+  background: #5b8a8a;
+  box-shadow: 0 4px 0 rgba(46, 27, 14, 0.62);
+  font: 900 1rem/1 Wellfleet, Georgia, serif;
+  cursor: pointer;
+}
+
+.town-ui__epoch-door button:focus-visible {
+  outline: 3px solid #ffe4a0;
+  outline-offset: 3px;
+}
+
+.town-ui__board-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #2e1b0e center / cover no-repeat;
+}
+
+.town-ui__board-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(46, 27, 14, 0.42), rgba(46, 27, 14, 0.12) 44%, rgba(46, 27, 14, 0.48)),
+    linear-gradient(0deg, rgba(46, 27, 14, 0.62), rgba(46, 27, 14, 0.12) 42%, rgba(46, 27, 14, 0.36));
+}
+
+.town-ui__board-shell {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: min(1040px, calc(100vw - 28px));
+  max-height: min(760px, calc(100vh - 28px));
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  color: #2e1b0e;
+  background: rgba(245, 230, 200, 0.94);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 232, 0.68),
+    0 7px 0 rgba(46, 27, 14, 0.68),
+    0 22px 48px rgba(46, 27, 14, 0.42);
+  overflow: hidden;
+}
+
+.town-ui__board-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px 12px;
+  border-bottom: 2px solid rgba(46, 27, 14, 0.58);
+  background: rgba(255, 248, 232, 0.64);
+}
+
+.town-ui__board-host {
+  flex: 0 0 auto;
+  width: 62px;
+  height: 62px;
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  background: #e8d5a8;
+  object-fit: cover;
+  object-position: 52% 42%;
+}
+
+.town-ui__board-eyebrow {
+  margin: 0 0 4px;
+  color: #5b8a8a;
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.town-ui__board-header h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.05;
+}
+
+.town-ui__board-close,
+.town-ui__contract-action {
+  min-height: 44px;
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  font: 900 0.9rem/1 Wellfleet, Georgia, serif;
+  cursor: pointer;
+}
+
+.town-ui__board-close {
+  padding: 9px 13px;
+  color: #2e1b0e;
+  background: #ffe4a0;
+  box-shadow: 0 4px 0 rgba(46, 27, 14, 0.5);
+}
+
+.town-ui__contracts {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 14px;
+  min-height: 0;
+  padding: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.town-ui__board-sections {
+  display: grid;
+  align-self: start;
+  gap: 18px;
+  min-width: 0;
+}
+
+.town-ui__book-chapter {
+  align-self: start;
+  min-width: 0;
+  border: 2px solid rgba(46, 27, 14, 0.82);
+  border-top: 6px solid var(--town-era-accent, #ffe4a0);
+  border-radius: 8px;
+  background: rgba(245, 230, 200, 0.88);
+  overflow: hidden;
+}
+
+.town-ui__chapter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 2px solid rgba(46, 27, 14, 0.42);
+  background: color-mix(in srgb, var(--town-era-accent, #ffe4a0) 28%, #fff8e8);
+}
+
+.town-ui__chapter-header h3,
+.town-ui__chapter-header p {
+  margin: 0;
+}
+
+.town-ui__chapter-header h3 {
+  font-size: 1.4rem;
+  line-height: 1.05;
+}
+
+.town-ui__chapter-header > span {
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.town-ui__chapter-contracts {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.town-ui__training-ground {
+  display: grid;
+  gap: 10px;
+  border-top: 4px double rgba(91, 138, 138, 0.82);
+  padding-top: 14px;
+}
+
+.town-ui__training-ground-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.town-ui__training-ground-header h3,
+.town-ui__training-ground-header span {
+  margin: 0;
+}
+
+.town-ui__training-ground-header h3 {
+  color: #355f5f;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+}
+
+.town-ui__training-ground-header span {
+  color: rgba(46, 27, 14, 0.7);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.town-ui__contract.town-ui__training-card {
+  border: 3px solid #5b8a8a;
+  background:
+    linear-gradient(135deg, rgba(236, 238, 207, 0.98), rgba(206, 222, 194, 0.98)),
+    #e4e3c2;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 248, 232, 0.68),
+    0 3px 0 rgba(53, 95, 95, 0.6);
+}
+
+.town-ui__training-card .town-ui__contract-tag {
+  background: #8b7d3c;
+}
+
+.town-ui__training-card .town-ui__contract-state {
+  background: #d7e5c6;
+}
+
+.town-ui__training-card .town-ui__contract-action {
+  background: #8b7d3c;
+}
+
+.town-ui__catalog-arrow {
+  width: 50px;
+  min-height: 72px;
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  color: #2e1b0e;
+  background: rgba(255, 228, 160, 0.92);
+  box-shadow: 0 4px 0 rgba(46, 27, 14, 0.5);
+  font: 900 2rem/1 Wellfleet, Georgia, serif;
+  cursor: pointer;
+}
+
+.town-ui__catalog-arrow:disabled {
+  opacity: 0.38;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.town-ui__contract {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+  gap: 14px;
+  min-height: 0;
+  border: 2px solid rgba(46, 27, 14, 0.82);
+  border-radius: 8px;
+  padding: 14px;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 232, 0.96), rgba(232, 213, 168, 0.98)),
+    #f5e6c8;
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 125, 60, 0.3),
+    0 2px 0 rgba(46, 27, 14, 0.46);
+}
+
+.town-ui__contract--locked {
+  background:
+    linear-gradient(135deg, rgba(232, 213, 168, 0.9), rgba(174, 144, 93, 0.72)),
+    #e8d5a8;
+}
+
+.town-ui__contract-art {
+  position: relative;
+  min-height: 190px;
+  margin: 0;
+  border: 2px solid rgba(46, 27, 14, 0.74);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 24% 22%, rgba(255, 228, 160, 0.35), transparent 34%),
+    linear-gradient(135deg, #f5e6c8, #b98249 52%, #5b8a8a);
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 232, 0.54);
+  overflow: hidden;
+}
+
+.town-ui__contract-art::before,
+.town-ui__contract-art::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.town-ui__contract-art::before {
+  background:
+    linear-gradient(90deg, rgba(46, 27, 14, 0.18), transparent 36%, rgba(46, 27, 14, 0.22)),
+    repeating-linear-gradient(135deg, rgba(46, 27, 14, 0.08) 0 1px, transparent 1px 8px);
+  mix-blend-mode: multiply;
+}
+
+.town-ui__contract-art::after {
+  box-shadow: inset 0 -56px 76px rgba(46, 27, 14, 0.34);
+}
+
+/* Interim map renders wear parchment until their engraved plate arrives (one book, owner 2026-07-20). */
+.town-ui__contract-art-image--interim {
+  filter: sepia(0.55) saturate(0.72) contrast(0.94) brightness(1.04);
+}
+.town-ui__contract-art-image--interim + .town-ui__contract-art-inset,
+figure:has(> .town-ui__contract-art-image--interim)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(112, 84, 48, 0) 55%, rgba(92, 66, 34, 0.28) 100%);
+  mix-blend-mode: multiply;
+}
+
+.town-ui__contract-art-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) sepia(0.08);
+}
+
+.town-ui__contract-art-inset {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  width: min(27%, 132px);
+  max-height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 8px rgba(46, 27, 14, 0.46));
+}
+
+.town-ui__contract-art--dusk-lantern {
+  background:
+    radial-gradient(circle at 72% 46%, rgba(255, 228, 160, 0.52), transparent 18%),
+    linear-gradient(135deg, #2e3142, #5b6572 52%, #2e1b0e);
+}
+
+.town-ui__contract-art--dusk-lantern .town-ui__contract-art-image,
+.town-ui__contract-art--kit-the-baron .town-ui__contract-art-image {
+  object-fit: contain;
+  padding: 14px;
+}
+
+.town-ui__contract-art--kit-the-baron {
+  background:
+    radial-gradient(circle at 48% 46%, rgba(255, 228, 160, 0.38), transparent 32%),
+    linear-gradient(135deg, #7f2633, #b98249 48%, #2e1b0e);
+}
+
+.town-ui__contract-art--steam-terraces {
+  background:
+    linear-gradient(180deg, rgba(255, 248, 232, 0.34), transparent 42%),
+    repeating-linear-gradient(168deg, rgba(46, 27, 14, 0.28) 0 4px, transparent 4px 24px),
+    repeating-linear-gradient(0deg, #8b7d3c 0 24px, #5b8a8a 24px 31px, #b98249 31px 54px);
+}
+
+.town-ui__contract--locked .town-ui__contract-art {
+  filter: grayscale(0.65) sepia(0.2);
+}
+
+.town-ui__contract--locked .town-ui__contract-art::before {
+  background:
+    linear-gradient(90deg, rgba(46, 27, 14, 0.32), rgba(255, 248, 232, 0.12), rgba(46, 27, 14, 0.38)),
+    repeating-linear-gradient(135deg, rgba(46, 27, 14, 0.16) 0 2px, transparent 2px 10px);
+}
+
+.town-ui__contract-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.town-ui__contract-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.town-ui__contract-tag,
+.town-ui__contract-state {
+  border: 1px solid rgba(46, 27, 14, 0.52);
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.town-ui__contract-tag {
+  color: #fff8e8;
+  background: #5b8a8a;
+}
+
+.town-ui__contract-state {
+  color: #2e1b0e;
+  background: #ffe4a0;
+}
+
+.town-ui__contract h3,
+.town-ui__contract p {
+  margin: 0;
+}
+
+.town-ui__contract h3 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.town-ui__contract p {
+  color: rgba(46, 27, 14, 0.78);
+  font-size: 0.94rem;
+  line-height: 1.34;
+}
+
+.town-ui__contract-flavor {
+  max-width: 68ch;
+  color: rgba(46, 27, 14, 0.84) !important;
+  font-size: 1rem !important;
+  font-weight: 800;
+}
+
+.town-ui__contract-briefing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.town-ui__contract-briefing section {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid rgba(46, 27, 14, 0.22);
+  border-radius: 8px;
+  padding: 10px;
+  background: rgba(255, 248, 232, 0.4);
+}
+
+.town-ui__contract-briefing-label {
+  color: #5b8a8a !important;
+  font-size: 0.66rem !important;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.town-ui__contract-briefing-geography {
+  grid-column: 1 / -1;
+  color: rgba(46, 27, 14, 0.78) !important;
+  font-size: 0.86rem !important;
+  font-weight: 900;
+}
+
+.town-ui__contract-briefing ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 1rem;
+  color: rgba(46, 27, 14, 0.84);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.28;
+}
+
+.town-ui__contract-best {
+  min-height: 1.4em;
+  font-weight: 900;
+}
+
+.town-ui__contract-best:not(.town-ui__contract-medal) {
+  margin-top: 4px;
+}
+
+.town-ui__contract-stakes,
+.town-ui__contract-medal,
+.town-ui__contract-lock,
+.town-ui__contract-teaser {
+  align-self: stretch;
+  padding: 6px 8px;
+  border: 1px solid rgba(127, 38, 51, 0.42);
+  border-radius: 6px;
+  background: rgba(127, 38, 51, 0.1);
+}
+
+.town-ui__contract-medal {
+  min-height: auto;
+  color: #7f2633;
+}
+
+.town-ui__contract-lock {
+  color: #7f2633 !important;
+  background: rgba(127, 38, 51, 0.12);
+  font-size: 1.35rem !important;
+  font-weight: 900;
+}
+
+.town-ui__contract-teaser {
+  border-color: rgba(91, 138, 138, 0.42);
+  color: rgba(46, 27, 14, 0.76) !important;
+  background: rgba(91, 138, 138, 0.11);
+  font-weight: 900;
+}
+
+.town-ui__contract-action {
+  width: 100%;
+  margin-top: auto;
+  padding: 9px 10px;
+  color: #fff8e8;
+  background: #5b8a8a;
+  box-shadow: 0 4px 0 rgba(46, 27, 14, 0.55);
+}
+
+.town-ui__contract-action[data-first-claim-launch="true"] {
+  animation: town-first-claim-button 1.55s ease-in-out infinite;
+}
+
+.town-ui__first-claim-tooltip {
+  align-self: center;
+  width: max-content;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid rgba(46, 27, 14, 0.36);
+  border-radius: 6px;
+  color: #2e1b0e !important;
+  background: rgba(255, 228, 160, 0.78);
+  font-size: 0.78rem !important;
+  font-weight: 900;
+  line-height: 1.1 !important;
+}
+
+.town-ui__contract-action:disabled {
+  color: rgba(46, 27, 14, 0.76);
+  background: #d6b478;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@keyframes town-first-claim-button {
+  0%,
+  100% {
+    box-shadow: 0 4px 0 rgba(46, 27, 14, 0.55), 0 0 0 rgba(255, 228, 160, 0);
+  }
+  50% {
+    box-shadow: 0 5px 0 rgba(46, 27, 14, 0.5), 0 0 18px rgba(255, 228, 160, 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .town-ui__contract-action[data-first-claim-launch="true"] {
+    animation: none;
+  }
+}
+
+.town-ui__catalog-nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 16px 14px;
+  overflow: hidden;
+}
+
+.town-ui__ride-card {
+  margin: 0 16px 16px;
+  border: 2px solid rgba(46, 27, 14, 0.82);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 232, 0.96), rgba(214, 180, 120, 0.9)),
+    #f5e6c8;
+  box-shadow: inset 0 0 0 1px rgba(139, 125, 60, 0.32);
+}
+
+.town-ui__ride-toggle {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  color: #2e1b0e;
+  font: 900 0.86rem/1 Wellfleet, Georgia, serif;
+  cursor: pointer;
+  list-style: none;
+}
+
+.town-ui__ride-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.town-ui__ride-toggle:focus-visible {
+  outline: 3px solid rgba(91, 138, 138, 0.72);
+  outline-offset: -3px;
+}
+
+.town-ui__ride-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto minmax(180px, 0.75fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 12px;
+}
+
+.town-ui__ride-card h3,
+.town-ui__ride-card p {
+  margin: 0;
+}
+
+.town-ui__ride-card h3 {
+  color: #2e1b0e;
+  font-size: 1.18rem;
+  line-height: 1.05;
+}
+
+.town-ui__ride-card p {
+  color: rgba(46, 27, 14, 0.78);
+  font-size: 0.82rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.town-ui__ride-actions,
+.town-ui__ride-join {
+  display: grid;
+  gap: 8px;
+}
+
+.town-ui__ride-agent {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 6px;
+}
+
+.town-ui__ride-agent-command {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.town-ui__ride-agent-command textarea {
+  min-width: 0;
+  resize: none;
+  border: 2px solid rgba(46, 27, 14, 0.58);
+  border-radius: 8px;
+  padding: 8px;
+  color: #2e1b0e;
+  background: rgba(255, 248, 232, 0.88);
+  font: 700 0.76rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.town-ui__ride-code {
+  min-width: 0;
+  border: 2px dashed rgba(46, 27, 14, 0.58);
+  border-radius: 8px;
+  padding: 10px;
+  color: #2e1b0e;
+  background: rgba(255, 248, 232, 0.68);
+  font: 900 0.92rem/1.15 Wellfleet, Georgia, serif;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.town-ui__ride-code--empty {
+  color: rgba(46, 27, 14, 0.58);
+}
+
+.town-ui__ride-status {
+  grid-column: 1 / -1;
+  min-height: 1.2em;
+}
+
+.town-ui__catalog-count {
+  min-width: 52px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.town-ui__catalog-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.town-ui__chapter-tabs {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+
+.town-ui__chapter-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  border: 2px solid rgba(46, 27, 14, 0.72);
+  border-radius: 7px;
+  padding: 7px 10px;
+  color: #2e1b0e;
+  background: rgba(255, 248, 232, 0.68);
+  font: 900 0.78rem/1 Wellfleet, Georgia, serif;
+  cursor: pointer;
+}
+
+.town-ui__chapter-tab[aria-current="page"] {
+  color: #fff8e8;
+  background: #5b8a8a;
+}
+
+.town-ui__chapter-tab:hover,
+.town-ui__chapter-tab:focus-visible {
+  outline: 3px solid rgba(91, 138, 138, 0.72);
+  outline-offset: 2px;
+}
+
+.town-ui__catalog-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.town-ui__catalog-dot::after {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #2e1b0e;
+  border-radius: 999px;
+  background: rgba(255, 248, 232, 0.72);
+  content: "";
+}
+
+.town-ui__catalog-dot[aria-current="page"]::after {
+  background: #5b8a8a;
+}
+
+.town-ui__catalog-dot--muted::after {
+  border-color: rgba(46, 27, 14, 0.45);
+  background: rgba(255, 248, 232, 0.3);
+  opacity: 0.58;
+}
+
+.town-ui__catalog-dot--muted[aria-current="page"]::after {
+  background: rgba(91, 138, 138, 0.5);
+}
+
+.town-ui__board-close:hover,
+.town-ui__board-close:focus-visible,
+.town-ui__catalog-arrow:hover,
+.town-ui__catalog-arrow:focus-visible,
+.town-ui__catalog-dot:hover,
+.town-ui__catalog-dot:focus-visible,
+.town-ui__contract-action:hover,
+.town-ui__contract-action:focus-visible {
+  outline: 3px solid rgba(91, 138, 138, 0.72);
+  outline-offset: 3px;
+}
+
+.town-ui__catalog-dot:hover,
+.town-ui__catalog-dot:focus-visible {
+  outline: 0;
+}
+
+.town-ui__catalog-dot:hover::after,
+.town-ui__catalog-dot:focus-visible::after {
+  outline: 3px solid rgba(91, 138, 138, 0.72);
+  outline-offset: 3px;
+}
+
+.town-ui__name-card {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: rgba(46, 27, 14, 0.28);
+  pointer-events: none;
+}
+
+.town-ui__name-card[hidden] {
+  display: none;
+}
+
+.town-ui__name-panel {
+  width: min(430px, calc(100vw - 28px));
+  padding: 16px;
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  color: #2e1b0e;
+  background:
+    linear-gradient(135deg, rgba(255, 248, 232, 0.96), rgba(245, 230, 200, 0.99)),
+    #f5e6c8;
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 125, 60, 0.36),
+    0 6px 0 rgba(46, 27, 14, 0.62),
+    0 18px 34px rgba(46, 27, 14, 0.28);
+  pointer-events: auto;
+}
+
+.town-ui__name-eyebrow,
+.town-ui__name-rule,
+.town-ui__name-error,
+.town-ui__name-beat {
+  margin: 0;
+}
+
+.town-ui__name-eyebrow {
+  color: #5b8a8a;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.town-ui__name-panel h2 {
+  margin: 6px 0 12px;
+  font-size: 1.45rem;
+  line-height: 1.08;
+}
+
+.town-ui__name-input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 2px solid #2e1b0e;
+  border-radius: 7px;
+  padding: 9px 10px;
+  color: #2e1b0e;
+  background: #fff8e8;
+  font: 900 16px/1.2 Wellfleet, Georgia, serif;
+}
+
+.town-ui__name-input:focus-visible,
+.town-ui__name-submit:focus-visible,
+.town-ui__prompt-button:focus-visible {
+  outline: 3px solid rgba(91, 138, 138, 0.72);
+  outline-offset: 3px;
+}
+
+.town-ui__name-rule {
+  margin-top: 7px;
+  color: rgba(46, 27, 14, 0.72);
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.town-ui__name-error {
+  min-height: 1.2em;
+  margin-top: 8px;
+  color: #a0522d;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.town-ui__name-beat {
+  margin-top: 8px;
+  color: #5b8a8a;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.town-ui__name-submit {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  border: 2px solid #2e1b0e;
+  border-radius: 8px;
+  color: #fff8e8;
+  background: #5b8a8a;
+  box-shadow: 0 4px 0 rgba(46, 27, 14, 0.62);
+  font: 900 0.95rem/1 Wellfleet, Georgia, serif;
+  cursor: pointer;
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .town-ui__prompt-stack {
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 154px);
+  }
+}
+
+@media (max-width: 430px) {
+  .town-ui__board,
+  .town-ui__surface {
+    align-items: stretch;
+  }
+
+  .town-ui__board-shell,
+  .town-ui__surface-shell {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+  }
+
+  .town-ui__board-header,
+  .town-ui__surface-header {
+    align-items: center;
+    padding: 8px 10px;
+  }
+
+  .town-ui__board-host {
+    width: 52px;
+    height: 52px;
+  }
+
+  .town-ui__board-eyebrow {
+    margin-bottom: 2px;
+    font-size: 0.68rem;
+  }
+
+  .town-ui__board-header h2 {
+    font-size: 1.34rem;
+    line-height: 1;
+  }
+
+  .town-ui__board-close {
+    min-height: 48px;
+    padding: 7px 10px;
+  }
+
+  .town-ui__wardrobe-racks {
+    grid-template-columns: 1fr;
+  }
+
+  .town-ui__wardrobe-rack {
+    padding: 12px;
+  }
+
+  .town-ui__wardrobe-preview {
+    grid-template-rows: minmax(0, 138px) auto;
+  }
+
+  .town-ui__contracts {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .town-ui__chapter-header {
+    padding: 8px 10px;
+  }
+
+  .town-ui__chapter-header h3 {
+    font-size: 1.22rem;
+  }
+
+  .town-ui__chapter-contracts {
+    padding: 8px;
+  }
+
+  .town-ui__board-sections {
+    gap: 12px;
+  }
+
+  .town-ui__training-ground {
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .town-ui__training-ground-header {
+    align-items: start;
+    flex-direction: column-reverse;
+    gap: 3px;
+  }
+
+  .town-ui__chapter-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .town-ui__catalog-arrow {
+    position: absolute;
+    z-index: 1;
+    top: 68px;
+    width: 42px;
+    min-height: 62px;
+    font-size: 1.55rem;
+  }
+
+  .town-ui__catalog-arrow--prev {
+    left: 12px;
+  }
+
+  .town-ui__catalog-arrow--next {
+    right: 12px;
+  }
+
+  .town-ui__contract {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(120px, 18vh) auto;
+    gap: 8px;
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .town-ui__contract.town-ui__training-card {
+    grid-template-rows: 120px auto;
+    gap: 6px;
+  }
+
+  .town-ui__contract-art {
+    min-height: 120px;
+  }
+
+  .town-ui__contract-copy {
+    gap: 8px;
+  }
+
+  .town-ui__contract-topline {
+    min-height: 24px;
+  }
+
+  .town-ui__contract h3 {
+    font-size: 1.26rem;
+    line-height: 1.08;
+  }
+
+  .town-ui__contract p {
+    font-size: 0.82rem;
+  }
+
+  .town-ui__contract-flavor {
+    font-size: 0.82rem !important;
+    line-height: 1.22 !important;
+  }
+
+  .town-ui__contract-briefing {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .town-ui__contract-briefing section {
+    gap: 4px;
+    padding: 7px;
+  }
+
+  .town-ui__contract-briefing ul {
+    font-size: 0.76rem;
+    gap: 3px;
+    line-height: 1.2;
+  }
+
+  .town-ui__contract-stakes,
+  .town-ui__contract-medal,
+  .town-ui__contract-lock,
+  .town-ui__contract-teaser {
+    padding: 5px 7px;
+  }
+
+  .town-ui__contract-action {
+    padding: 7px 10px;
+  }
+
+  .town-ui__catalog-nav {
+    gap: 8px;
+    padding: 0 8px 8px;
+  }
+
+  .town-ui__ride-card {
+    margin: 0 8px 8px;
+  }
+
+  .town-ui__ride-body {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 0 8px 8px;
+  }
+
+  .town-ui__ride-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .town-ui__ride-agent-command {
+    grid-template-columns: 1fr;
+  }
+
+  .town-ui__ride-card h3 {
+    font-size: 1rem;
+  }
+
+  .town-ui__ride-code {
+    padding: 8px;
+    font-size: 0.78rem;
+  }
+
+  .town-ui__catalog-count {
+    min-width: 42px;
+  }
+
+  .town-ui__catalog-dots {
+    gap: 0;
+  }
+
+  .town-ui__catalog-dot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .town-ui__catalog-dot::after {
+    width: 14px;
+    height: 14px;
+  }
+
+  .town-ui__title span {
+    display: none;
+  }
+
+  .town-ui__exit {
+    padding-inline: 11px;
+  }
+}

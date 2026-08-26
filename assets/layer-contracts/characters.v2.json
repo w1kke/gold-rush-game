@@ -1,0 +1,553 @@
+{
+  "version": 2,
+  "notes": "s15 batch-004: front/back orientations + action clips. Cell semantics are BINDING per assets/requests/batch-004.md. hero.side uses the files form: indexes 0-3 = original side sheet (idle/walk-L/walk-R/hit), 4-9 = side-actions sheet (pan-swirl/pan-tip/build-raised/build-struck/brace-aim/true-idle). DEVIATION (logged reviews/s15-batch-004-processing.md): side idle stays index 0, not true-idle 9 — walk frames are old-sheet, and idle<->walk is the highest-frequency seam; cross-sheet style/scale continuity wins. Unwired clips (pan/build/aim on hero, grab/flee-2f on jumper) are contract-ready for code that requests them; unknown clips fall back to walk->idle in SpriteAnimator.",
+  "slots": [
+    {
+      "slot": "char.hero",
+      "fallback": {
+        "file": "hero-homesteader-f.png"
+      },
+      "rotations": {
+        "version": 1,
+        "notes": "s21 batch-005R pilot (assets/requests/batch-005-rotation.md). SpriteAnimator reads this block for 8-way hero locomotion. Mirror table is BINDING and encodes the s9e deviation: the sheet's pure-side pair faces LEFT -> stored as 'w', 'e' mirrors from it (flipX); 'se'/'ne' face as specced, 'sw'/'nw' mirror from them. Future explicit direction blocks override this mirror table. Idle cells exist for s/n only; other directions use the SpriteAnimator runtime-orientation idle fallback. s21 scale finding: bbox-height spread 14.6% (>8% target) attributed to stride-pose variance, one shared extractor scale held (scale=1); resolver-lane gameplay-zoom gate MUST watch the W (378->340) and NE (354->398) walk pairs for scale pulsing -> regenerate sheet if it breathes. s37 run-001 (batch-005R2): sw/e/nw now EXPLICIT from char-hero-sheet-rotation2 (Robin call: no mirrors for the asymmetric hero) -> mirror table retired to {} (SpriteAnimator prefers explicit blocks; behavior-identical, honesty win). rotation2 reprocessed with extractor --scale 0.66 so cross-sheet figure heights match the s21 sheet: SW 379 vs S 380, E 377 vs W 377; NW ~331 sits inside the NE-pair gait regime (352-397) - watch at gameplay zoom. e idle (r1c2) and w idle (r1c3) cells are wired but RUNTIME-DORMANT: idleDirectionFor + the SpriteAnimator idle remap hard-snap idle to s/n, so the W-idle-fallback retirement promised in batch-005R2 needs a resolver rider (src change, separate task) before it is real.",
+        "mirrors": {},
+        "directions": {
+          "s": {
+            "frames": { "files": ["char-hero-sheet-rotation-f-r0c0.png", "char-hero-sheet-rotation-f-r0c1.png", "char-hero-sheet-rotation-f-r2c2.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 }, "idle": { "frames": [2], "fps": 1 } }
+          },
+          "se": {
+            "frames": { "files": ["char-hero-sheet-rotation-f-r0c2.png", "char-hero-sheet-rotation-f-r0c3.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 } }
+          },
+          "w": {
+            "frames": { "files": ["char-hero-sheet-rotation-f-r1c0.png", "char-hero-sheet-rotation-f-r1c1.png", "char-hero-sheet-rotation2-f-r1c3.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 }, "idle": { "frames": [2], "fps": 1 } }
+          },
+          "ne": {
+            "frames": { "files": ["char-hero-sheet-rotation-f-r1c2.png", "char-hero-sheet-rotation-f-r1c3.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 } }
+          },
+          "n": {
+            "frames": { "files": ["char-hero-sheet-rotation-f-r2c0.png", "char-hero-sheet-rotation-f-r2c1.png", "char-hero-sheet-rotation-f-r2c3.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 }, "idle": { "frames": [2], "fps": 1 } }
+          },
+          "sw": {
+            "frames": { "files": ["char-hero-sheet-rotation2-f-r0c0.png", "char-hero-sheet-rotation2-f-r0c1.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 } }
+          },
+          "e": {
+            "frames": { "files": ["char-hero-sheet-rotation2-f-r0c2.png", "char-hero-sheet-rotation2-f-r0c3.png", "char-hero-sheet-rotation2-f-r1c2.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 }, "idle": { "frames": [2], "fps": 1 } }
+          },
+          "nw": {
+            "frames": { "files": ["char-hero-sheet-rotation2-f-r1c0.png", "char-hero-sheet-rotation2-f-r1c1.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 } }
+          }
+        }
+      },
+      "walk4": {
+        "version": 1,
+        "status": "ACTIVE",
+        "notes": "s64 art-run-004 (assets/requests/codex-art-run-004.md): 4-phase gait walk cycles for 8-way locomotion — the roundness fix for the active 2-frame @4fps rotation walk (owner note s9at 'walks not round'). Columns = gait phases contact/down/passing/up (frame order 0..3); rows = directions. Sheet-a rows s/se/e/ne, sheet-b rows n/nw/w/sw; all 8 directions EXPLICIT (no mirrors, 32 cells). Extracted @scale=1 (auto-fit capped), output heights 336-372px land in the rotation2 output band (316-379, avg 349.6) so no cross-sheet size-pop vs the active rotation. ACTIVE: SpriteAnimator folds this block into rotation directions for the walk clip and keeps existing rotation idle cells where present. Contract fps stays 8; Balance.anim.walkFps is the runtime stride knob.",
+        "mirrors": {},
+        "directions": {
+          "s":  { "frames": { "files": ["char-hero-sheet-walk4-a-f-r0c0.png", "char-hero-sheet-walk4-a-f-r0c1.png", "char-hero-sheet-walk4-a-f-r0c2.png", "char-hero-sheet-walk4-a-f-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "se": { "frames": { "files": ["char-hero-sheet-walk4-a-f-r1c0.png", "char-hero-sheet-walk4-a-f-r1c1.png", "char-hero-sheet-walk4-a-f-r1c2.png", "char-hero-sheet-walk4-a-f-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "e":  { "frames": { "files": ["char-hero-sheet-walk4-a-f-r2c0.png", "char-hero-sheet-walk4-a-f-r2c1.png", "char-hero-sheet-walk4-a-f-r2c2.png", "char-hero-sheet-walk4-a-f-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "ne": { "frames": { "files": ["char-hero-sheet-walk4-a-f-r3c0.png", "char-hero-sheet-walk4-a-f-r3c1.png", "char-hero-sheet-walk4-a-f-r3c2.png", "char-hero-sheet-walk4-a-f-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "n":  { "frames": { "files": ["char-hero-sheet-walk4-b-f-r0c0.png", "char-hero-sheet-walk4-b-f-r0c1.png", "char-hero-sheet-walk4-b-f-r0c2.png", "char-hero-sheet-walk4-b-f-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "nw": { "frames": { "files": ["char-hero-sheet-walk4-b-f-r1c0.png", "char-hero-sheet-walk4-b-f-r1c1.png", "char-hero-sheet-walk4-b-f-r1c2.png", "char-hero-sheet-walk4-b-f-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "w":  { "frames": { "files": ["char-hero-sheet-walk4-b-f-r2c0.png", "char-hero-sheet-walk4-b-f-r2c1.png", "char-hero-sheet-walk4-b-f-r2c2.png", "char-hero-sheet-walk4-b-f-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "sw": { "frames": { "files": ["char-hero-sheet-walk4-b-f-r3c0.png", "char-hero-sheet-walk4-b-f-r3c1.png", "char-hero-sheet-walk4-b-f-r3c2.png", "char-hero-sheet-walk4-b-f-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } }
+        }
+      },
+      "walk8": {
+        "version": 1,
+        "status": "ACTIVE",
+        "enabled": true,
+        "frameCount": 8,
+        "fps": 16,
+        "cadenceReferenceFrames": 4,
+        "grid": { "file": "char-hero-sheet-walk8.png", "cols": 8, "rows": 4, "rowDirections": ["s", "w", "e", "n"] },
+        "directions": {
+          "sw": { "frames": { "files": ["char-hero-sheet-walkdiag8-r0c0.png", "char-hero-sheet-walkdiag8-r0c1.png", "char-hero-sheet-walkdiag8-r0c2.png", "char-hero-sheet-walkdiag8-r0c3.png", "char-hero-sheet-walkdiag8-r0c4.png", "char-hero-sheet-walkdiag8-r0c5.png", "char-hero-sheet-walkdiag8-r0c6.png", "char-hero-sheet-walkdiag8-r0c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "se": { "frames": { "files": ["char-hero-sheet-walkdiag8-r1c0.png", "char-hero-sheet-walkdiag8-r1c1.png", "char-hero-sheet-walkdiag8-r1c2.png", "char-hero-sheet-walkdiag8-r1c3.png", "char-hero-sheet-walkdiag8-r1c4.png", "char-hero-sheet-walkdiag8-r1c5.png", "char-hero-sheet-walkdiag8-r1c6.png", "char-hero-sheet-walkdiag8-r1c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "nw": { "frames": { "files": ["char-hero-sheet-walkdiag8-r2c0.png", "char-hero-sheet-walkdiag8-r2c1.png", "char-hero-sheet-walkdiag8-r2c2.png", "char-hero-sheet-walkdiag8-r2c3.png", "char-hero-sheet-walkdiag8-r2c4.png", "char-hero-sheet-walkdiag8-r2c5.png", "char-hero-sheet-walkdiag8-r2c6.png", "char-hero-sheet-walkdiag8-r2c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "ne": { "frames": { "files": ["char-hero-sheet-walkdiag8-r3c0.png", "char-hero-sheet-walkdiag8-r3c1.png", "char-hero-sheet-walkdiag8-r3c2.png", "char-hero-sheet-walkdiag8-r3c3.png", "char-hero-sheet-walkdiag8-r3c4.png", "char-hero-sheet-walkdiag8-r3c5.png", "char-hero-sheet-walkdiag8-r3c6.png", "char-hero-sheet-walkdiag8-r3c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } }
+        },
+        "aliases": { "se": "e", "ne": "e", "sw": "w", "nw": "w" },
+        "notes": "Activated 2026-07-12 after owner approval. V3 female video-source rows are down/left/right/up with 8 frames; diagonals alias to side rows until an 8-direction sheet exists."
+      },
+      "orientations": {
+        "side": {
+          "frames": {
+            "files": [
+              "char-hero-sheet-side-f-r0c0.png",
+              "char-hero-sheet-side-f-r0c1.png",
+              "char-hero-sheet-side-f-r1c0.png",
+              "char-hero-sheet-side-f-r1c1.png",
+              "char-hero-sheet-side-actions-f-r0c0.png",
+              "char-hero-sheet-side-actions-f-r0c1.png",
+              "char-hero-sheet-side-actions-f-r0c2.png",
+              "char-hero-sheet-side-actions-f-r1c0.png",
+              "char-hero-sheet-side-actions-f-r1c1.png",
+              "char-hero-sheet-side-actions-f-r1c2.png"
+            ]
+          },
+          "clips": {
+            "idle": { "frames": [0], "fps": 1 },
+            "walk": { "frames": [1, 2], "fps": 4 },
+            "hit": { "frames": [3], "fps": 1 },
+            "pan": { "frames": [4, 5], "fps": 3 },
+            "build": { "frames": [6, 7], "fps": 3 },
+            "aim": { "frames": [8], "fps": 1 }
+          }
+        },
+        "front": {
+          "frames": {
+            "grid": {
+              "file": "char-hero-sheet-front-f.png",
+              "cols": 3,
+              "rows": 2,
+              "order": [
+                "char-hero-sheet-front-f-r0c0.png",
+                "char-hero-sheet-front-f-r0c1.png",
+                "char-hero-sheet-front-f-r0c2.png",
+                "char-hero-sheet-front-f-r1c0.png",
+                "char-hero-sheet-front-f-r1c1.png",
+                "char-hero-sheet-front-f-r1c2.png"
+              ]
+            }
+          },
+          "clips": {
+            "idle": { "frames": [0], "fps": 1 },
+            "walk": { "frames": [1, 2], "fps": 4 },
+            "hit": { "frames": [3], "fps": 1 },
+            "pan": { "frames": [4], "fps": 1 },
+            "aim": { "frames": [5], "fps": 1 }
+          }
+        },
+        "back": {
+          "frames": {
+            "grid": {
+              "file": "char-hero-sheet-back-f.png",
+              "cols": 3,
+              "rows": 2,
+              "order": [
+                "char-hero-sheet-back-f-r0c0.png",
+                "char-hero-sheet-back-f-r0c1.png",
+                "char-hero-sheet-back-f-r0c2.png",
+                "char-hero-sheet-back-f-r1c0.png",
+                "char-hero-sheet-back-f-r1c1.png",
+                "char-hero-sheet-back-f-r1c2.png"
+              ]
+            }
+          },
+          "clips": {
+            "idle": { "frames": [0], "fps": 1 },
+            "walk": { "frames": [1, 2], "fps": 4 },
+            "build": { "frames": [3, 4], "fps": 3 },
+            "hit": { "frames": [5], "fps": 1 }
+          }
+        }
+      }
+    },
+    {
+      "slot": "char.bandit_base",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "walk8": {
+        "version": 1,
+        "status": "ACTIVE",
+        "enabled": true,
+        "frameCount": 8,
+        "fps": 16,
+        "cadenceReferenceFrames": 4,
+        "grid": { "file": "char-bandit-base-sheet-walk8.png", "cols": 8, "rows": 4, "rowDirections": ["s", "w", "e", "n"] },
+        "directions": {
+          "sw": { "frames": { "files": ["char-bandit-base-sheet-walkdiag8-r0c0.png", "char-bandit-base-sheet-walkdiag8-r0c1.png", "char-bandit-base-sheet-walkdiag8-r0c2.png", "char-bandit-base-sheet-walkdiag8-r0c3.png", "char-bandit-base-sheet-walkdiag8-r0c4.png", "char-bandit-base-sheet-walkdiag8-r0c5.png", "char-bandit-base-sheet-walkdiag8-r0c6.png", "char-bandit-base-sheet-walkdiag8-r0c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "se": { "frames": { "files": ["char-bandit-base-sheet-walkdiag8-r1c0.png", "char-bandit-base-sheet-walkdiag8-r1c1.png", "char-bandit-base-sheet-walkdiag8-r1c2.png", "char-bandit-base-sheet-walkdiag8-r1c3.png", "char-bandit-base-sheet-walkdiag8-r1c4.png", "char-bandit-base-sheet-walkdiag8-r1c5.png", "char-bandit-base-sheet-walkdiag8-r1c6.png", "char-bandit-base-sheet-walkdiag8-r1c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "nw": { "frames": { "files": ["char-bandit-base-sheet-walkdiag8-r2c0.png", "char-bandit-base-sheet-walkdiag8-r2c1.png", "char-bandit-base-sheet-walkdiag8-r2c2.png", "char-bandit-base-sheet-walkdiag8-r2c3.png", "char-bandit-base-sheet-walkdiag8-r2c4.png", "char-bandit-base-sheet-walkdiag8-r2c5.png", "char-bandit-base-sheet-walkdiag8-r2c6.png", "char-bandit-base-sheet-walkdiag8-r2c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "ne": { "frames": { "files": ["char-bandit-base-sheet-walkdiag8-r3c0.png", "char-bandit-base-sheet-walkdiag8-r3c1.png", "char-bandit-base-sheet-walkdiag8-r3c2.png", "char-bandit-base-sheet-walkdiag8-r3c3.png", "char-bandit-base-sheet-walkdiag8-r3c4.png", "char-bandit-base-sheet-walkdiag8-r3c5.png", "char-bandit-base-sheet-walkdiag8-r3c6.png", "char-bandit-base-sheet-walkdiag8-r3c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } }
+        },
+        "aliases": {}
+      }
+    },
+    {
+      "slot": "char.bandit_thief",
+      "fallback": { "file": "char-bandit-thief-sheet-walk8-r0c0.png" },
+      "walk8": {
+        "version": 1,
+        "status": "ACTIVE",
+        "enabled": true,
+        "frameCount": 8,
+        "fps": 16,
+        "cadenceReferenceFrames": 4,
+        "grid": { "file": "char-bandit-thief-sheet-walk8.png", "cols": 8, "rows": 4, "rowDirections": ["s", "w", "e", "n"] },
+        "directions": {
+          "sw": { "frames": { "files": ["char-bandit-thief-sheet-walkdiag8-r0c0.png", "char-bandit-thief-sheet-walkdiag8-r0c1.png", "char-bandit-thief-sheet-walkdiag8-r0c2.png", "char-bandit-thief-sheet-walkdiag8-r0c3.png", "char-bandit-thief-sheet-walkdiag8-r0c4.png", "char-bandit-thief-sheet-walkdiag8-r0c5.png", "char-bandit-thief-sheet-walkdiag8-r0c6.png", "char-bandit-thief-sheet-walkdiag8-r0c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "se": { "frames": { "files": ["char-bandit-thief-sheet-walkdiag8-r1c0.png", "char-bandit-thief-sheet-walkdiag8-r1c1.png", "char-bandit-thief-sheet-walkdiag8-r1c2.png", "char-bandit-thief-sheet-walkdiag8-r1c3.png", "char-bandit-thief-sheet-walkdiag8-r1c4.png", "char-bandit-thief-sheet-walkdiag8-r1c5.png", "char-bandit-thief-sheet-walkdiag8-r1c6.png", "char-bandit-thief-sheet-walkdiag8-r1c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "nw": { "frames": { "files": ["char-bandit-thief-sheet-walkdiag8-r2c0.png", "char-bandit-thief-sheet-walkdiag8-r2c1.png", "char-bandit-thief-sheet-walkdiag8-r2c2.png", "char-bandit-thief-sheet-walkdiag8-r2c3.png", "char-bandit-thief-sheet-walkdiag8-r2c4.png", "char-bandit-thief-sheet-walkdiag8-r2c5.png", "char-bandit-thief-sheet-walkdiag8-r2c6.png", "char-bandit-thief-sheet-walkdiag8-r2c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "ne": { "frames": { "files": ["char-bandit-thief-sheet-walkdiag8-r3c0.png", "char-bandit-thief-sheet-walkdiag8-r3c1.png", "char-bandit-thief-sheet-walkdiag8-r3c2.png", "char-bandit-thief-sheet-walkdiag8-r3c3.png", "char-bandit-thief-sheet-walkdiag8-r3c4.png", "char-bandit-thief-sheet-walkdiag8-r3c5.png", "char-bandit-thief-sheet-walkdiag8-r3c6.png", "char-bandit-thief-sheet-walkdiag8-r3c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } }
+        },
+        "aliases": {}
+      }
+    },
+    {
+      "slot": "char.e2.rail_tough",
+      "fallback": { "file": "char-railtough-sheet-walk4-a-r0c0.png" },
+      "walk4": {
+        "version": 1, "status": "ACTIVE", "enabled": true,
+        "notes": "wire-e2-enemy-walk4: candidate A selected for consistent Rail Tough identity, clean company-coat silhouette, distinct four-phase gait, and no text, firearms, gore, mirrors, or repeated frames.",
+        "directions": {
+          "s": { "frames": { "files": ["char-railtough-sheet-walk4-a-r0c0.png", "char-railtough-sheet-walk4-a-r0c1.png", "char-railtough-sheet-walk4-a-r0c2.png", "char-railtough-sheet-walk4-a-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "w": { "frames": { "files": ["char-railtough-sheet-walk4-a-r1c0.png", "char-railtough-sheet-walk4-a-r1c1.png", "char-railtough-sheet-walk4-a-r1c2.png", "char-railtough-sheet-walk4-a-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "e": { "frames": { "files": ["char-railtough-sheet-walk4-a-r2c0.png", "char-railtough-sheet-walk4-a-r2c1.png", "char-railtough-sheet-walk4-a-r2c2.png", "char-railtough-sheet-walk4-a-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "n": { "frames": { "files": ["char-railtough-sheet-walk4-a-r3c0.png", "char-railtough-sheet-walk4-a-r3c1.png", "char-railtough-sheet-walk4-a-r3c2.png", "char-railtough-sheet-walk4-a-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "sw": { "frames": { "files": ["char-railtough-sheet-walkdiag4-a-r0c0.png", "char-railtough-sheet-walkdiag4-a-r0c1.png", "char-railtough-sheet-walkdiag4-a-r0c2.png", "char-railtough-sheet-walkdiag4-a-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "se": { "frames": { "files": ["char-railtough-sheet-walkdiag4-a-r1c0.png", "char-railtough-sheet-walkdiag4-a-r1c1.png", "char-railtough-sheet-walkdiag4-a-r1c2.png", "char-railtough-sheet-walkdiag4-a-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "nw": { "frames": { "files": ["char-railtough-sheet-walkdiag4-a-r2c0.png", "char-railtough-sheet-walkdiag4-a-r2c1.png", "char-railtough-sheet-walkdiag4-a-r2c2.png", "char-railtough-sheet-walkdiag4-a-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "ne": { "frames": { "files": ["char-railtough-sheet-walkdiag4-a-r3c0.png", "char-railtough-sheet-walkdiag4-a-r3c1.png", "char-railtough-sheet-walkdiag4-a-r3c2.png", "char-railtough-sheet-walkdiag4-a-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } }
+        },
+        "mirrors": {}, "aliases": {}
+      }
+    },
+    {
+      "slot": "char.e2.steam_wrecker",
+      "fallback": { "file": "char-steamwrecker-sheet-walk4-a-r0c0.png" },
+      "walk4": {
+        "version": 1, "status": "ACTIVE", "enabled": true,
+        "notes": "wire-e2-enemy-walk4: candidate A selected for consistent machine identity, stable amber eye and wrench-arm silhouette, distinct four-phase gait, and no text, firearms, gore, mirrors, or repeated frames.",
+        "directions": {
+          "s": { "frames": { "files": ["char-steamwrecker-sheet-walk4-a-r0c0.png", "char-steamwrecker-sheet-walk4-a-r0c1.png", "char-steamwrecker-sheet-walk4-a-r0c2.png", "char-steamwrecker-sheet-walk4-a-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "w": { "frames": { "files": ["char-steamwrecker-sheet-walk4-a-r1c0.png", "char-steamwrecker-sheet-walk4-a-r1c1.png", "char-steamwrecker-sheet-walk4-a-r1c2.png", "char-steamwrecker-sheet-walk4-a-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "e": { "frames": { "files": ["char-steamwrecker-sheet-walk4-a-r2c0.png", "char-steamwrecker-sheet-walk4-a-r2c1.png", "char-steamwrecker-sheet-walk4-a-r2c2.png", "char-steamwrecker-sheet-walk4-a-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "n": { "frames": { "files": ["char-steamwrecker-sheet-walk4-a-r3c0.png", "char-steamwrecker-sheet-walk4-a-r3c1.png", "char-steamwrecker-sheet-walk4-a-r3c2.png", "char-steamwrecker-sheet-walk4-a-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } }
+        },
+        "mirrors": {}, "aliases": { "se": "e", "ne": "e", "sw": "w", "nw": "w" }
+      }
+    },
+    {
+      "slot": "char.e2.coal_thief",
+      "fallback": { "file": "char-coalthief-sheet-walk4-a-r0c0.png" },
+      "walk4": {
+        "version": 1, "status": "ACTIVE", "enabled": true,
+        "notes": "wire-e2-enemy-walk4: candidate A selected for consistent Coal Thief identity, stable left-shoulder sack and low silhouette, distinct four-phase gait, and no text, firearms, gore, mirrors, or repeated frames.",
+        "directions": {
+          "s": { "frames": { "files": ["char-coalthief-sheet-walk4-a-r0c0.png", "char-coalthief-sheet-walk4-a-r0c1.png", "char-coalthief-sheet-walk4-a-r0c2.png", "char-coalthief-sheet-walk4-a-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "w": { "frames": { "files": ["char-coalthief-sheet-walk4-a-r1c0.png", "char-coalthief-sheet-walk4-a-r1c1.png", "char-coalthief-sheet-walk4-a-r1c2.png", "char-coalthief-sheet-walk4-a-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "e": { "frames": { "files": ["char-coalthief-sheet-walk4-a-r2c0.png", "char-coalthief-sheet-walk4-a-r2c1.png", "char-coalthief-sheet-walk4-a-r2c2.png", "char-coalthief-sheet-walk4-a-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "n": { "frames": { "files": ["char-coalthief-sheet-walk4-a-r3c0.png", "char-coalthief-sheet-walk4-a-r3c1.png", "char-coalthief-sheet-walk4-a-r3c2.png", "char-coalthief-sheet-walk4-a-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } }
+        },
+        "mirrors": {}, "aliases": { "se": "e", "ne": "e", "sw": "w", "nw": "w" }
+      }
+    },
+    {
+      "slot": "char.e6.feral_toaster",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "frames": { "files": ["char-e6-feral_toaster-sheet-walk8-r0c0.png", "char-e6-feral_toaster-sheet-walk8-r0c1.png", "char-e6-feral_toaster-sheet-walk8-r0c2.png", "char-e6-feral_toaster-sheet-walk8-r0c3.png", "char-e6-feral_toaster-sheet-walk8-r1c0.png", "char-e6-feral_toaster-sheet-walk8-r1c1.png", "char-e6-feral_toaster-sheet-walk8-r1c2.png", "char-e6-feral_toaster-sheet-walk8-r1c3.png"] },
+      "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 8 } }
+    },
+    {
+      "slot": "char.e6.lawn_shepherd",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "frames": { "files": ["char-e6-lawn_shepherd-sheet-walk8-r0c0.png", "char-e6-lawn_shepherd-sheet-walk8-r0c1.png", "char-e6-lawn_shepherd-sheet-walk8-r0c2.png", "char-e6-lawn_shepherd-sheet-walk8-r0c3.png", "char-e6-lawn_shepherd-sheet-walk8-r1c0.png", "char-e6-lawn_shepherd-sheet-walk8-r1c1.png", "char-e6-lawn_shepherd-sheet-walk8-r1c2.png", "char-e6-lawn_shepherd-sheet-walk8-r1c3.png"] },
+      "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 8 } }
+    },
+    {
+      "slot": "char.e6.glowjack",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "frames": { "files": ["char-e6-glowjack-sheet-walk8-r0c0.png", "char-e6-glowjack-sheet-walk8-r0c1.png", "char-e6-glowjack-sheet-walk8-r0c2.png", "char-e6-glowjack-sheet-walk8-r0c3.png", "char-e6-glowjack-sheet-walk8-r1c0.png", "char-e6-glowjack-sheet-walk8-r1c1.png", "char-e6-glowjack-sheet-walk8-r1c2.png", "char-e6-glowjack-sheet-walk8-r1c3.png"] },
+      "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 8 } }
+    },
+    {
+      "slot": "char.e7.rogue_automaton",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "frames": { "files": ["char-e7-rogue_automaton-sheet-walk8-r0c0.png", "char-e7-rogue_automaton-sheet-walk8-r0c1.png", "char-e7-rogue_automaton-sheet-walk8-r0c2.png", "char-e7-rogue_automaton-sheet-walk8-r0c3.png", "char-e7-rogue_automaton-sheet-walk8-r1c0.png", "char-e7-rogue_automaton-sheet-walk8-r1c1.png", "char-e7-rogue_automaton-sheet-walk8-r1c2.png", "char-e7-rogue_automaton-sheet-walk8-r1c3.png"] },
+      "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 8 } }
+    },
+    {
+      "slot": "char.e7.data_rustler",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "frames": { "files": ["char-e7-data_rustler-sheet-walk8-r0c0.png", "char-e7-data_rustler-sheet-walk8-r0c1.png", "char-e7-data_rustler-sheet-walk8-r0c2.png", "char-e7-data_rustler-sheet-walk8-r0c3.png", "char-e7-data_rustler-sheet-walk8-r1c0.png", "char-e7-data_rustler-sheet-walk8-r1c1.png", "char-e7-data_rustler-sheet-walk8-r1c2.png", "char-e7-data_rustler-sheet-walk8-r1c3.png"] },
+      "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 8 } }
+    },
+    {
+      "slot": "char.e8.scrap_corsair",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "frames": { "files": ["char-e8-scrap_corsair-sheet-walk8-r0c0.png", "char-e8-scrap_corsair-sheet-walk8-r0c1.png", "char-e8-scrap_corsair-sheet-walk8-r0c2.png", "char-e8-scrap_corsair-sheet-walk8-r0c3.png", "char-e8-scrap_corsair-sheet-walk8-r1c0.png", "char-e8-scrap_corsair-sheet-walk8-r1c1.png", "char-e8-scrap_corsair-sheet-walk8-r1c2.png", "char-e8-scrap_corsair-sheet-walk8-r1c3.png"] },
+      "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 8 } }
+    },
+    {
+      "slot": "char.e8.sun_glare_shambler",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "frames": { "files": ["char-e8-sun_glare_shambler-sheet-walk8-r0c0.png", "char-e8-sun_glare_shambler-sheet-walk8-r0c1.png", "char-e8-sun_glare_shambler-sheet-walk8-r0c2.png", "char-e8-sun_glare_shambler-sheet-walk8-r0c3.png", "char-e8-sun_glare_shambler-sheet-walk8-r1c0.png", "char-e8-sun_glare_shambler-sheet-walk8-r1c1.png", "char-e8-sun_glare_shambler-sheet-walk8-r1c2.png", "char-e8-sun_glare_shambler-sheet-walk8-r1c3.png"] },
+      "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 8 } }
+    },
+    {
+      "slot": "char.e9.feral_terraformer",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "frames": { "files": ["char-e9-feral_terraformer-sheet-walk8-r0c0.png", "char-e9-feral_terraformer-sheet-walk8-r0c1.png", "char-e9-feral_terraformer-sheet-walk8-r0c2.png", "char-e9-feral_terraformer-sheet-walk8-r0c3.png", "char-e9-feral_terraformer-sheet-walk8-r1c0.png", "char-e9-feral_terraformer-sheet-walk8-r1c1.png", "char-e9-feral_terraformer-sheet-walk8-r1c2.png", "char-e9-feral_terraformer-sheet-walk8-r1c3.png"] },
+      "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 8 } }
+    },
+    {
+      "slot": "char.e9.claim_jump_prospect_drone",
+      "fallback": { "file": "char-bandit-base-sheet-walk8-r0c0.png" },
+      "frames": { "files": ["char-e9-claim_jump_prospect_drone-sheet-walk8-r0c0.png", "char-e9-claim_jump_prospect_drone-sheet-walk8-r0c1.png", "char-e9-claim_jump_prospect_drone-sheet-walk8-r0c2.png", "char-e9-claim_jump_prospect_drone-sheet-walk8-r0c3.png", "char-e9-claim_jump_prospect_drone-sheet-walk8-r1c0.png", "char-e9-claim_jump_prospect_drone-sheet-walk8-r1c1.png", "char-e9-claim_jump_prospect_drone-sheet-walk8-r1c2.png", "char-e9-claim_jump_prospect_drone-sheet-walk8-r1c3.png"] },
+      "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 8 } }
+    },
+    {
+      "slot": "char.claim_jumper",
+      "fallback": {
+        "file": "enemy-claim-jumper.png"
+      },
+      "rotations": {
+        "version": 1,
+        "notes": "s37 run-001 (batch-005R3): full 4x3 walk rotation, cells wired in SPEC ORDER. The LEDGER note 'cells 5-8 reversed, swap in contract map' was STALE - it described the REJECTED first pass; the accepted retry sheet is in spec order (run-001 retry QA + s37 pixel inspection: r1c0/r1c1 face RIGHT = e, r1c2/r1c3 face LEFT = w). RUNTIME-DORMANT until enemy code sends 8-way directions (M2-04); Enemy currently passes coarse side/front/back, which never resolves a rotation direction, and cell textures load lazily so dormancy costs nothing. Both pure side profiles explicit (Robin no-mirror call); the sheet has no sw/nw cells so those mirror from se/ne. n walk is a single cell (r2c2; 1-frame clip per VP-02 precedent); s idle is the crouch cell r2c3. run-001 QA note: ne pair angle slightly shallow, usable. SCALE DEBT (blocks ACTIVATION, not wiring): figures 296-331px vs side-sheet walk 409-439px; source cells are 313x418 so native size caps there and upscaling is refused (linework quality). Before M2-04 activation either regenerate the sheet at 2-row cell height (rotation2 pattern) or add runtime scale compensation.",
+        "mirrors": { "sw": "se", "nw": "ne" },
+        "directions": {
+          "s": {
+            "frames": { "files": ["char-jumper-sheet-rotation-r0c0.png", "char-jumper-sheet-rotation-r0c1.png", "char-jumper-sheet-rotation-r2c3.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 }, "idle": { "frames": [2], "fps": 1 } }
+          },
+          "se": {
+            "frames": { "files": ["char-jumper-sheet-rotation-r0c2.png", "char-jumper-sheet-rotation-r0c3.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 } }
+          },
+          "e": {
+            "frames": { "files": ["char-jumper-sheet-rotation-r1c0.png", "char-jumper-sheet-rotation-r1c1.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 } }
+          },
+          "w": {
+            "frames": { "files": ["char-jumper-sheet-rotation-r1c2.png", "char-jumper-sheet-rotation-r1c3.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 } }
+          },
+          "ne": {
+            "frames": { "files": ["char-jumper-sheet-rotation-r2c0.png", "char-jumper-sheet-rotation-r2c1.png"] },
+            "clips": { "walk": { "frames": [0, 1], "fps": 4 } }
+          },
+          "n": {
+            "frames": { "files": ["char-jumper-sheet-rotation-r2c2.png"] },
+            "clips": { "walk": { "frames": [0], "fps": 4 } }
+          }
+        }
+      },
+      "walk4": {
+        "version": 1,
+        "status": "ACTIVE",
+        "notes": "s64 art-run-004: 4-phase gait walk cycles for the claim jumper, 8-way, all directions EXPLICIT (no mirrors, 32 cells). Columns = contact/down/passing/up; sheet-a rows s/se/e/ne, sheet-b rows n/nw/w/sw. Extracted @scale=1; output heights 277-349px (a avg 329, b avg 293) sit in the jumper-rotation walking band (298-332, back rows shorter) so no size-pop vs the active rotation. This block ALSO resolves the jumper SCALE DEBT flagged in the rotations note (rotation figures 296-331 vs side-sheet 409-439): walk4 heights match the rotation band. ACTIVE: SpriteAnimator folds these cells into rotation directions for the walk clip, preferring the explicit sw/nw cells over rotation mirrors. No weapons in any cell (canon brief §9). Contract fps stays 8; Balance.anim.walkFps is the runtime stride knob.",
+        "mirrors": {},
+        "directions": {
+          "s":  { "frames": { "files": ["char-jumper-sheet-walk4-a-r0c0.png", "char-jumper-sheet-walk4-a-r0c1.png", "char-jumper-sheet-walk4-a-r0c2.png", "char-jumper-sheet-walk4-a-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "se": { "frames": { "files": ["char-jumper-sheet-walk4-a-r1c0.png", "char-jumper-sheet-walk4-a-r1c1.png", "char-jumper-sheet-walk4-a-r1c2.png", "char-jumper-sheet-walk4-a-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "e":  { "frames": { "files": ["char-jumper-sheet-walk4-a-r2c0.png", "char-jumper-sheet-walk4-a-r2c1.png", "char-jumper-sheet-walk4-a-r2c2.png", "char-jumper-sheet-walk4-a-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "ne": { "frames": { "files": ["char-jumper-sheet-walk4-a-r3c0.png", "char-jumper-sheet-walk4-a-r3c1.png", "char-jumper-sheet-walk4-a-r3c2.png", "char-jumper-sheet-walk4-a-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "n":  { "frames": { "files": ["char-jumper-sheet-walk4-b-r0c0.png", "char-jumper-sheet-walk4-b-r0c1.png", "char-jumper-sheet-walk4-b-r0c2.png", "char-jumper-sheet-walk4-b-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "nw": { "frames": { "files": ["char-jumper-sheet-walk4-b-r1c0.png", "char-jumper-sheet-walk4-b-r1c1.png", "char-jumper-sheet-walk4-b-r1c2.png", "char-jumper-sheet-walk4-b-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "w":  { "frames": { "files": ["char-jumper-sheet-walk4-b-r2c0.png", "char-jumper-sheet-walk4-b-r2c1.png", "char-jumper-sheet-walk4-b-r2c2.png", "char-jumper-sheet-walk4-b-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "sw": { "frames": { "files": ["char-jumper-sheet-walk4-b-r3c0.png", "char-jumper-sheet-walk4-b-r3c1.png", "char-jumper-sheet-walk4-b-r3c2.png", "char-jumper-sheet-walk4-b-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } }
+        }
+      },
+      "walk8": {
+        "version": 1,
+        "status": "ACTIVE",
+        "enabled": true,
+        "frameCount": 8,
+        "fps": 16,
+        "cadenceReferenceFrames": 4,
+        "grid": { "file": "char-jumper-sheet-walk8.png", "cols": 8, "rows": 4, "rowDirections": ["s", "w", "e", "n"] },
+        "aliases": { "se": "e", "ne": "e", "sw": "w", "nw": "w" },
+        "notes": "066 walk8 engine: video-source Claim Jumper sheet selected when all processed walk8 cells exist, otherwise walk4 remains the fallback. Rows are down/left/right/up; diagonals alias to side rows because this production sheet is 4-direction. 8 frames run over the same cycle duration as walk4 via cadenceReferenceFrames=4."
+      },
+      "orientations": {
+        "side": {
+          "frames": {
+            "grid": {
+              "file": "char-jumper-sheet-side.png",
+              "cols": 2,
+              "rows": 2,
+              "order": [
+                "char-jumper-sheet-side-r0c0.png",
+                "char-jumper-sheet-side-r0c1.png",
+                "char-jumper-sheet-side-r1c0.png",
+                "char-jumper-sheet-side-r1c1.png"
+              ]
+            }
+          },
+          "clips": {
+            "idle": { "frames": [0], "fps": 1 },
+            "walk": { "frames": [1, 2], "fps": 4 },
+            "flee": { "frames": [3], "fps": 1 }
+          }
+        },
+        "front": {
+          "frames": {
+            "grid": {
+              "file": "char-jumper-sheet-front.png",
+              "cols": 3,
+              "rows": 2,
+              "order": [
+                "char-jumper-sheet-front-r0c0.png",
+                "char-jumper-sheet-front-r0c1.png",
+                "char-jumper-sheet-front-r0c2.png",
+                "char-jumper-sheet-front-r1c0.png",
+                "char-jumper-sheet-front-r1c1.png",
+                "char-jumper-sheet-front-r1c2.png"
+              ]
+            }
+          },
+          "clips": {
+            "idle": { "frames": [0], "fps": 1 },
+            "walk": { "frames": [1, 2], "fps": 4 },
+            "hit": { "frames": [3], "fps": 1 },
+            "grab": { "frames": [4, 5], "fps": 3 }
+          }
+        },
+        "back": {
+          "frames": {
+            "grid": {
+              "file": "char-jumper-sheet-back.png",
+              "cols": 3,
+              "rows": 2,
+              "order": [
+                "char-jumper-sheet-back-r0c0.png",
+                "char-jumper-sheet-back-r0c1.png",
+                "char-jumper-sheet-back-r0c2.png",
+                "char-jumper-sheet-back-r1c0.png",
+                "char-jumper-sheet-back-r1c1.png",
+                "char-jumper-sheet-back-r1c2.png"
+              ]
+            }
+          },
+          "clips": {
+            "idle": { "frames": [2], "fps": 1 },
+            "walk": { "frames": [0, 1], "fps": 4 },
+            "flee": { "frames": [3, 4], "fps": 5 },
+            "hit": { "frames": [5], "fps": 1 }
+          }
+        }
+      }
+    },
+    {
+      "slot": "char.town.tavernkeeper",
+      "fallback": { "file": "townsfolk-tavernkeeper.png" },
+      "walk8": {
+        "version": 1,
+        "status": "ACTIVE",
+        "enabled": true,
+        "frameCount": 8,
+        "fps": 8,
+        "cadenceReferenceFrames": 8,
+        "grid": { "file": "char-tavernkeeper-sheet-walk8.png", "cols": 8, "rows": 4, "rowDirections": ["s", "w", "e", "n"] },
+        "directions": {
+          "s":  { "frames": { "files": ["char-tavernkeeper-sheet-walk8-r0c0.png", "char-tavernkeeper-sheet-walk8-r0c1.png", "char-tavernkeeper-sheet-walk8-r0c2.png", "char-tavernkeeper-sheet-walk8-r0c3.png", "char-tavernkeeper-sheet-walk8-r0c4.png", "char-tavernkeeper-sheet-walk8-r0c5.png", "char-tavernkeeper-sheet-walk8-r0c6.png", "char-tavernkeeper-sheet-walk8-r0c7.png"] } },
+          "se": { "frames": { "files": ["char-tavernkeeper-sheet-walk8-r2c0.png", "char-tavernkeeper-sheet-walk8-r2c1.png", "char-tavernkeeper-sheet-walk8-r2c2.png", "char-tavernkeeper-sheet-walk8-r2c3.png", "char-tavernkeeper-sheet-walk8-r2c4.png", "char-tavernkeeper-sheet-walk8-r2c5.png", "char-tavernkeeper-sheet-walk8-r2c6.png", "char-tavernkeeper-sheet-walk8-r2c7.png"] } },
+          "e":  { "frames": { "files": ["char-tavernkeeper-sheet-walk8-r2c0.png", "char-tavernkeeper-sheet-walk8-r2c1.png", "char-tavernkeeper-sheet-walk8-r2c2.png", "char-tavernkeeper-sheet-walk8-r2c3.png", "char-tavernkeeper-sheet-walk8-r2c4.png", "char-tavernkeeper-sheet-walk8-r2c5.png", "char-tavernkeeper-sheet-walk8-r2c6.png", "char-tavernkeeper-sheet-walk8-r2c7.png"] } },
+          "ne": { "frames": { "files": ["char-tavernkeeper-sheet-walk8-r2c0.png", "char-tavernkeeper-sheet-walk8-r2c1.png", "char-tavernkeeper-sheet-walk8-r2c2.png", "char-tavernkeeper-sheet-walk8-r2c3.png", "char-tavernkeeper-sheet-walk8-r2c4.png", "char-tavernkeeper-sheet-walk8-r2c5.png", "char-tavernkeeper-sheet-walk8-r2c6.png", "char-tavernkeeper-sheet-walk8-r2c7.png"] } },
+          "n":  { "frames": { "files": ["char-tavernkeeper-sheet-walk8-r3c0.png", "char-tavernkeeper-sheet-walk8-r3c1.png", "char-tavernkeeper-sheet-walk8-r3c2.png", "char-tavernkeeper-sheet-walk8-r3c3.png", "char-tavernkeeper-sheet-walk8-r3c4.png", "char-tavernkeeper-sheet-walk8-r3c5.png", "char-tavernkeeper-sheet-walk8-r3c6.png", "char-tavernkeeper-sheet-walk8-r3c7.png"] } },
+          "nw": { "frames": { "files": ["char-tavernkeeper-sheet-walk8-r1c0.png", "char-tavernkeeper-sheet-walk8-r1c1.png", "char-tavernkeeper-sheet-walk8-r1c2.png", "char-tavernkeeper-sheet-walk8-r1c3.png", "char-tavernkeeper-sheet-walk8-r1c4.png", "char-tavernkeeper-sheet-walk8-r1c5.png", "char-tavernkeeper-sheet-walk8-r1c6.png", "char-tavernkeeper-sheet-walk8-r1c7.png"] } },
+          "w":  { "frames": { "files": ["char-tavernkeeper-sheet-walk8-r1c0.png", "char-tavernkeeper-sheet-walk8-r1c1.png", "char-tavernkeeper-sheet-walk8-r1c2.png", "char-tavernkeeper-sheet-walk8-r1c3.png", "char-tavernkeeper-sheet-walk8-r1c4.png", "char-tavernkeeper-sheet-walk8-r1c5.png", "char-tavernkeeper-sheet-walk8-r1c6.png", "char-tavernkeeper-sheet-walk8-r1c7.png"] } },
+          "sw": { "frames": { "files": ["char-tavernkeeper-sheet-walk8-r1c0.png", "char-tavernkeeper-sheet-walk8-r1c1.png", "char-tavernkeeper-sheet-walk8-r1c2.png", "char-tavernkeeper-sheet-walk8-r1c3.png", "char-tavernkeeper-sheet-walk8-r1c4.png", "char-tavernkeeper-sheet-walk8-r1c5.png", "char-tavernkeeper-sheet-walk8-r1c6.png", "char-tavernkeeper-sheet-walk8-r1c7.png"] } }
+        },
+        "aliases": {},
+        "notes": "Town cast wiring: processed 4x8 cardinal sheet, with diagonals explicit through the matching side row. TownScene anchors every displayed cell from its frames.json bbox footline."
+      }
+    },
+    {
+      "slot": "char.town.storekeeper",
+      "fallback": { "file": "townsfolk-storekeeper.png" },
+      "walk8": {
+        "version": 1,
+        "status": "ACTIVE",
+        "enabled": true,
+        "frameCount": 8,
+        "fps": 8,
+        "cadenceReferenceFrames": 8,
+        "grid": { "file": "char-storekeeper-sheet-walk8.png", "cols": 8, "rows": 4, "rowDirections": ["s", "w", "e", "n"] },
+        "directions": {
+          "s":  { "frames": { "files": ["char-storekeeper-sheet-walk8-r0c0.png", "char-storekeeper-sheet-walk8-r0c1.png", "char-storekeeper-sheet-walk8-r0c2.png", "char-storekeeper-sheet-walk8-r0c3.png", "char-storekeeper-sheet-walk8-r0c4.png", "char-storekeeper-sheet-walk8-r0c5.png", "char-storekeeper-sheet-walk8-r0c6.png", "char-storekeeper-sheet-walk8-r0c7.png"] } },
+          "se": { "frames": { "files": ["char-storekeeper-sheet-walk8-r2c0.png", "char-storekeeper-sheet-walk8-r2c1.png", "char-storekeeper-sheet-walk8-r2c2.png", "char-storekeeper-sheet-walk8-r2c3.png", "char-storekeeper-sheet-walk8-r2c4.png", "char-storekeeper-sheet-walk8-r2c5.png", "char-storekeeper-sheet-walk8-r2c6.png", "char-storekeeper-sheet-walk8-r2c7.png"] } },
+          "e":  { "frames": { "files": ["char-storekeeper-sheet-walk8-r2c0.png", "char-storekeeper-sheet-walk8-r2c1.png", "char-storekeeper-sheet-walk8-r2c2.png", "char-storekeeper-sheet-walk8-r2c3.png", "char-storekeeper-sheet-walk8-r2c4.png", "char-storekeeper-sheet-walk8-r2c5.png", "char-storekeeper-sheet-walk8-r2c6.png", "char-storekeeper-sheet-walk8-r2c7.png"] } },
+          "ne": { "frames": { "files": ["char-storekeeper-sheet-walk8-r2c0.png", "char-storekeeper-sheet-walk8-r2c1.png", "char-storekeeper-sheet-walk8-r2c2.png", "char-storekeeper-sheet-walk8-r2c3.png", "char-storekeeper-sheet-walk8-r2c4.png", "char-storekeeper-sheet-walk8-r2c5.png", "char-storekeeper-sheet-walk8-r2c6.png", "char-storekeeper-sheet-walk8-r2c7.png"] } },
+          "n":  { "frames": { "files": ["char-storekeeper-sheet-walk8-r3c0.png", "char-storekeeper-sheet-walk8-r3c1.png", "char-storekeeper-sheet-walk8-r3c2.png", "char-storekeeper-sheet-walk8-r3c3.png", "char-storekeeper-sheet-walk8-r3c4.png", "char-storekeeper-sheet-walk8-r3c5.png", "char-storekeeper-sheet-walk8-r3c6.png", "char-storekeeper-sheet-walk8-r3c7.png"] } },
+          "nw": { "frames": { "files": ["char-storekeeper-sheet-walk8-r1c0.png", "char-storekeeper-sheet-walk8-r1c1.png", "char-storekeeper-sheet-walk8-r1c2.png", "char-storekeeper-sheet-walk8-r1c3.png", "char-storekeeper-sheet-walk8-r1c4.png", "char-storekeeper-sheet-walk8-r1c5.png", "char-storekeeper-sheet-walk8-r1c6.png", "char-storekeeper-sheet-walk8-r1c7.png"] } },
+          "w":  { "frames": { "files": ["char-storekeeper-sheet-walk8-r1c0.png", "char-storekeeper-sheet-walk8-r1c1.png", "char-storekeeper-sheet-walk8-r1c2.png", "char-storekeeper-sheet-walk8-r1c3.png", "char-storekeeper-sheet-walk8-r1c4.png", "char-storekeeper-sheet-walk8-r1c5.png", "char-storekeeper-sheet-walk8-r1c6.png", "char-storekeeper-sheet-walk8-r1c7.png"] } },
+          "sw": { "frames": { "files": ["char-storekeeper-sheet-walk8-r1c0.png", "char-storekeeper-sheet-walk8-r1c1.png", "char-storekeeper-sheet-walk8-r1c2.png", "char-storekeeper-sheet-walk8-r1c3.png", "char-storekeeper-sheet-walk8-r1c4.png", "char-storekeeper-sheet-walk8-r1c5.png", "char-storekeeper-sheet-walk8-r1c6.png", "char-storekeeper-sheet-walk8-r1c7.png"] } }
+        },
+        "aliases": {},
+        "notes": "Town cast wiring: processed 4x8 cardinal sheet, with diagonals explicit through the matching side row. TownScene anchors every displayed cell from its frames.json bbox footline."
+      }
+    },
+    {
+      "slot": "char.baron",
+      "fallback": {
+        "file": "char-baron-sheet-walk8-r0c0.png"
+      },
+      "walk4": {
+        "version": 1,
+        "status": "ACTIVE",
+        "notes": "baron-presence 2026-07-08: Claim-Jumper Baron walk4. Source rows are down/left/right/up; A supplies cardinal directions, B supplies banner-pose diagonals. Runtime scale stays on the e1-baron manifest.",
+        "mirrors": {},
+        "directions": {
+          "s":  { "frames": { "files": ["char-baron-sheet-walk4-a-r0c0.png", "char-baron-sheet-walk4-a-r0c1.png", "char-baron-sheet-walk4-a-r0c2.png", "char-baron-sheet-walk4-a-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "sw": { "frames": { "files": ["char-baron-sheet-walk4-b-r1c0.png", "char-baron-sheet-walk4-b-r1c1.png", "char-baron-sheet-walk4-b-r1c2.png", "char-baron-sheet-walk4-b-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "w":  { "frames": { "files": ["char-baron-sheet-walk4-a-r1c0.png", "char-baron-sheet-walk4-a-r1c1.png", "char-baron-sheet-walk4-a-r1c2.png", "char-baron-sheet-walk4-a-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "nw": { "frames": { "files": ["char-baron-sheet-walk4-b-r1c0.png", "char-baron-sheet-walk4-b-r1c1.png", "char-baron-sheet-walk4-b-r1c2.png", "char-baron-sheet-walk4-b-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "n":  { "frames": { "files": ["char-baron-sheet-walk4-a-r3c0.png", "char-baron-sheet-walk4-a-r3c1.png", "char-baron-sheet-walk4-a-r3c2.png", "char-baron-sheet-walk4-a-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "ne": { "frames": { "files": ["char-baron-sheet-walk4-b-r2c0.png", "char-baron-sheet-walk4-b-r2c1.png", "char-baron-sheet-walk4-b-r2c2.png", "char-baron-sheet-walk4-b-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "e":  { "frames": { "files": ["char-baron-sheet-walk4-a-r2c0.png", "char-baron-sheet-walk4-a-r2c1.png", "char-baron-sheet-walk4-a-r2c2.png", "char-baron-sheet-walk4-a-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } },
+          "se": { "frames": { "files": ["char-baron-sheet-walk4-b-r2c0.png", "char-baron-sheet-walk4-b-r2c1.png", "char-baron-sheet-walk4-b-r2c2.png", "char-baron-sheet-walk4-b-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 8 } } }
+        }
+      },
+      "walk8": {
+        "version": 1,
+        "status": "ACTIVE",
+        "enabled": true,
+        "frameCount": 8,
+        "fps": 16,
+        "cadenceReferenceFrames": 4,
+        "grid": { "file": "char-baron-sheet-walk8.png", "cols": 8, "rows": 4, "rowDirections": ["s", "w", "e", "n"] },
+        "directions": {
+          "sw": { "frames": { "files": ["char-baron-sheet-walkdiag8-r0c0.png", "char-baron-sheet-walkdiag8-r0c1.png", "char-baron-sheet-walkdiag8-r0c2.png", "char-baron-sheet-walkdiag8-r0c3.png", "char-baron-sheet-walkdiag8-r0c4.png", "char-baron-sheet-walkdiag8-r0c5.png", "char-baron-sheet-walkdiag8-r0c6.png", "char-baron-sheet-walkdiag8-r0c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "se": { "frames": { "files": ["char-baron-sheet-walkdiag8-r1c0.png", "char-baron-sheet-walkdiag8-r1c1.png", "char-baron-sheet-walkdiag8-r1c2.png", "char-baron-sheet-walkdiag8-r1c3.png", "char-baron-sheet-walkdiag8-r1c4.png", "char-baron-sheet-walkdiag8-r1c5.png", "char-baron-sheet-walkdiag8-r1c6.png", "char-baron-sheet-walkdiag8-r1c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "nw": { "frames": { "files": ["char-baron-sheet-walkdiag8-r2c0.png", "char-baron-sheet-walkdiag8-r2c1.png", "char-baron-sheet-walkdiag8-r2c2.png", "char-baron-sheet-walkdiag8-r2c3.png", "char-baron-sheet-walkdiag8-r2c4.png", "char-baron-sheet-walkdiag8-r2c5.png", "char-baron-sheet-walkdiag8-r2c6.png", "char-baron-sheet-walkdiag8-r2c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } },
+          "ne": { "frames": { "files": ["char-baron-sheet-walkdiag8-r3c0.png", "char-baron-sheet-walkdiag8-r3c1.png", "char-baron-sheet-walkdiag8-r3c2.png", "char-baron-sheet-walkdiag8-r3c3.png", "char-baron-sheet-walkdiag8-r3c4.png", "char-baron-sheet-walkdiag8-r3c5.png", "char-baron-sheet-walkdiag8-r3c6.png", "char-baron-sheet-walkdiag8-r3c7.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3, 4, 5, 6, 7], "fps": 16 } } }
+        },
+        "aliases": {},
+        "notes": "Activated 2026-07-12 after owner approval. Rows are down/left/right/up with 8 frames; diagonals alias to side rows."
+      }
+    },
+    {
+      "slot": "char.prospector_agent",
+      "status": "ACTIVE",
+      "walk4": {
+        "version": 1,
+        "status": "ACTIVE",
+        "notes": "batch-008 / codex-art-run-005 Prospector hover body. SpriteAnimator requires this block to be named walk4 and the locomotion clip to be named walk; the frames themselves are a 4-phase hover-bob cycle with no legs. Columns = low/rise/high/fall hover phases, fps 4 for a gentle float; sheet-a rows s/se/e/ne, sheet-b rows n/nw/w/sw. Extracted @scale=1; measured heights a-avg 215 / b-avg 203 (~6% A>B seam watch), with world sprite scale tuned in Balance.agent.spriteScale to the ~70%-hero buddy band.",
+        "mirrors": {},
+        "directions": {
+          "s":  { "frames": { "files": ["char-prospector-sheet-hover4-a-r0c0.png", "char-prospector-sheet-hover4-a-r0c1.png", "char-prospector-sheet-hover4-a-r0c2.png", "char-prospector-sheet-hover4-a-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 4 } } },
+          "se": { "frames": { "files": ["char-prospector-sheet-hover4-a-r1c0.png", "char-prospector-sheet-hover4-a-r1c1.png", "char-prospector-sheet-hover4-a-r1c2.png", "char-prospector-sheet-hover4-a-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 4 } } },
+          "e":  { "frames": { "files": ["char-prospector-sheet-hover4-a-r2c0.png", "char-prospector-sheet-hover4-a-r2c1.png", "char-prospector-sheet-hover4-a-r2c2.png", "char-prospector-sheet-hover4-a-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 4 } } },
+          "ne": { "frames": { "files": ["char-prospector-sheet-hover4-a-r3c0.png", "char-prospector-sheet-hover4-a-r3c1.png", "char-prospector-sheet-hover4-a-r3c2.png", "char-prospector-sheet-hover4-a-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 4 } } },
+          "n":  { "frames": { "files": ["char-prospector-sheet-hover4-b-r0c0.png", "char-prospector-sheet-hover4-b-r0c1.png", "char-prospector-sheet-hover4-b-r0c2.png", "char-prospector-sheet-hover4-b-r0c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 4 } } },
+          "nw": { "frames": { "files": ["char-prospector-sheet-hover4-b-r1c0.png", "char-prospector-sheet-hover4-b-r1c1.png", "char-prospector-sheet-hover4-b-r1c2.png", "char-prospector-sheet-hover4-b-r1c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 4 } } },
+          "w":  { "frames": { "files": ["char-prospector-sheet-hover4-b-r2c0.png", "char-prospector-sheet-hover4-b-r2c1.png", "char-prospector-sheet-hover4-b-r2c2.png", "char-prospector-sheet-hover4-b-r2c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 4 } } },
+          "sw": { "frames": { "files": ["char-prospector-sheet-hover4-b-r3c0.png", "char-prospector-sheet-hover4-b-r3c1.png", "char-prospector-sheet-hover4-b-r3c2.png", "char-prospector-sheet-hover4-b-r3c3.png"] }, "clips": { "walk": { "frames": [0, 1, 2, 3], "fps": 4 } } }
+        }
+      },
+      "walk8": {
+        "version": 1,
+        "status": "ACTIVE",
+        "enabled": true,
+        "frameCount": 8,
+        "fps": 8,
+        "cadenceReferenceFrames": 4,
+        "grid": { "file": "char-prospector-sheet-hover8.png", "cols": 8, "rows": 4, "rowDirections": ["s", "w", "e", "n"] },
+        "aliases": { "se": "e", "ne": "e", "sw": "w", "nw": "w" },
+        "notes": "066 walk8 engine: Prospector hover8 is active when processed cells exist, with hover4 fallback otherwise. Rows are down/left/right/up; diagonals alias to side rows. The 8-frame hover loop keeps the same cycle duration as hover4 through cadenceReferenceFrames=4."
+      },
+      "notes": "M4-07 activates the real illustrated Prospector companion body, replacing the M4-06 procedural canvas billboard. Canon guardrails: the agent is the Prospector, warm brass/copper machinefolk frontier-tech with teal agent glow, no realistic firearms, no gore, no text."
+    }
+  ]
+}

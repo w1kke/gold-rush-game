@@ -1,0 +1,83 @@
+{
+  "source": "char-hero-sheet-side-actions-f.png",
+  "grid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "cell": 512,
+  "scale": 0.7514,
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "file": "char-hero-sheet-side-actions-f-r0c0.png",
+      "empty": false,
+      "bbox": [
+        86,
+        67,
+        316,
+        538
+      ]
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "file": "char-hero-sheet-side-actions-f-r0c1.png",
+      "empty": false,
+      "bbox": [
+        73,
+        70,
+        359,
+        539
+      ]
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "file": "char-hero-sheet-side-actions-f-r0c2.png",
+      "empty": false,
+      "bbox": [
+        52,
+        41,
+        333,
+        535
+      ]
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "file": "char-hero-sheet-side-actions-f-r1c0.png",
+      "empty": false,
+      "bbox": [
+        85,
+        63,
+        376,
+        458
+      ]
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "file": "char-hero-sheet-side-actions-f-r1c1.png",
+      "empty": false,
+      "bbox": [
+        50,
+        1,
+        393,
+        453
+      ]
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "file": "char-hero-sheet-side-actions-f-r1c2.png",
+      "empty": false,
+      "bbox": [
+        58,
+        0,
+        281,
+        504
+      ]
+    }
+  ]
+}

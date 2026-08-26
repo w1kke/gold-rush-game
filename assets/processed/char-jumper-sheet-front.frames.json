@@ -1,0 +1,83 @@
+{
+  "source": "char-jumper-sheet-front.png",
+  "grid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "cell": 512,
+  "scale": 0.805,
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "file": "char-jumper-sheet-front-r0c0.png",
+      "empty": false,
+      "bbox": [
+        36,
+        54,
+        396,
+        503
+      ]
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "file": "char-jumper-sheet-front-r0c1.png",
+      "empty": false,
+      "bbox": [
+        45,
+        49,
+        377,
+        565
+      ]
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "file": "char-jumper-sheet-front-r0c2.png",
+      "empty": false,
+      "bbox": [
+        0,
+        61,
+        365,
+        566
+      ]
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "file": "char-jumper-sheet-front-r1c0.png",
+      "empty": false,
+      "bbox": [
+        69,
+        23,
+        386,
+        528
+      ]
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "file": "char-jumper-sheet-front-r1c1.png",
+      "empty": false,
+      "bbox": [
+        20,
+        112,
+        376,
+        488
+      ]
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "file": "char-jumper-sheet-front-r1c2.png",
+      "empty": false,
+      "bbox": [
+        0,
+        24,
+        332,
+        570
+      ]
+    }
+  ]
+}

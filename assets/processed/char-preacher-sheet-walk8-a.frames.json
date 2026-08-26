@@ -1,0 +1,203 @@
+{
+  "source": "char-preacher-sheet-walk8-a.png",
+  "grid": {
+    "cols": 4,
+    "rows": 4
+  },
+  "cell": 512,
+  "scale": 1,
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "file": "char-preacher-sheet-walk8-a-r0c0.png",
+      "empty": false,
+      "bbox": [
+        72,
+        25,
+        215,
+        327
+      ]
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "file": "char-preacher-sheet-walk8-a-r0c1.png",
+      "empty": false,
+      "bbox": [
+        65,
+        25,
+        203,
+        327
+      ]
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "file": "char-preacher-sheet-walk8-a-r0c2.png",
+      "empty": false,
+      "bbox": [
+        58,
+        25,
+        199,
+        327
+      ]
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "file": "char-preacher-sheet-walk8-a-r0c3.png",
+      "empty": false,
+      "bbox": [
+        53,
+        25,
+        197,
+        327
+      ]
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "file": "char-preacher-sheet-walk8-a-r1c0.png",
+      "empty": false,
+      "bbox": [
+        75,
+        24,
+        211,
+        323
+      ]
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "file": "char-preacher-sheet-walk8-a-r1c1.png",
+      "empty": false,
+      "bbox": [
+        61,
+        25,
+        198,
+        323
+      ]
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "file": "char-preacher-sheet-walk8-a-r1c2.png",
+      "empty": false,
+      "bbox": [
+        55,
+        25,
+        191,
+        323
+      ]
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "file": "char-preacher-sheet-walk8-a-r1c3.png",
+      "empty": false,
+      "bbox": [
+        51,
+        25,
+        186,
+        324
+      ]
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "file": "char-preacher-sheet-walk8-a-r2c0.png",
+      "empty": false,
+      "bbox": [
+        68,
+        13,
+        213,
+        301
+      ]
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "file": "char-preacher-sheet-walk8-a-r2c1.png",
+      "empty": false,
+      "bbox": [
+        57,
+        20,
+        199,
+        301
+      ]
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "file": "char-preacher-sheet-walk8-a-r2c2.png",
+      "empty": false,
+      "bbox": [
+        57,
+        20,
+        198,
+        301
+      ]
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "file": "char-preacher-sheet-walk8-a-r2c3.png",
+      "empty": false,
+      "bbox": [
+        48,
+        20,
+        190,
+        302
+      ]
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "file": "char-preacher-sheet-walk8-a-r3c0.png",
+      "empty": false,
+      "bbox": [
+        74,
+        1,
+        202,
+        295
+      ]
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "file": "char-preacher-sheet-walk8-a-r3c1.png",
+      "empty": false,
+      "bbox": [
+        64,
+        1,
+        194,
+        296
+      ]
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "file": "char-preacher-sheet-walk8-a-r3c2.png",
+      "empty": false,
+      "bbox": [
+        63,
+        1,
+        193,
+        296
+      ]
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "file": "char-preacher-sheet-walk8-a-r3c3.png",
+      "empty": false,
+      "bbox": [
+        58,
+        1,
+        181,
+        295
+      ]
+    }
+  ]
+}

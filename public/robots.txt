@@ -1,0 +1,3 @@
+# Gold Rush game client. AI crawlers are welcome; the benchmark's protocol is at /skill.md.
+User-agent: *
+Allow: /

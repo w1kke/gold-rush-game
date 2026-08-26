@@ -1,0 +1,519 @@
+{
+  "version": 1,
+  "epochId": "epoch-6-atomic",
+  "contracts": [
+    {
+      "id": "e6-glow-mesa",
+      "name": "The Glow Mesa",
+      "tileParams": {
+        "tileId": "e6-glow-mesa",
+        "biome": "atomic-glow-mesa",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "base-flat",
+            "bank": "south",
+            "minX": -52,
+            "maxX": 52,
+            "minZ": -54,
+            "maxZ": -10
+          },
+          {
+            "id": "decay-clock-site",
+            "bank": "south",
+            "minX": -46,
+            "maxX": -34,
+            "minZ": -48,
+            "maxZ": -38
+          },
+          {
+            "id": "warehouse-approach",
+            "bank": "north",
+            "minX": -50,
+            "maxX": -18,
+            "minZ": 40,
+            "maxZ": 54
+          },
+          {
+            "id": "calculating-house-site",
+            "bank": "north",
+            "minX": -16,
+            "maxX": -4,
+            "minZ": 12,
+            "maxZ": 22
+          },
+          {
+            "id": "reactor-dome-site",
+            "bank": "north",
+            "minX": 4,
+            "maxX": 16,
+            "minZ": 12,
+            "maxZ": 22
+          }
+        ],
+        "stakeMarkers": [
+          {
+            "id": "isotope-kitchen",
+            "x": 0,
+            "z": -32,
+            "heroStart": true
+          }
+        ],
+        "waterSources": [],
+        "harvestAnchors": [
+          {
+            "x": -24,
+            "z": 18
+          },
+          {
+            "x": -14,
+            "z": 34
+          },
+          {
+            "x": 4,
+            "z": 38
+          },
+          {
+            "x": 24,
+            "z": 30
+          },
+          {
+            "x": 26,
+            "z": 10
+          },
+          {
+            "x": 4,
+            "z": 2
+          }
+        ],
+        "heightfield": {
+          "id": "glow-mesa-two-level",
+          "mode": "visual"
+        },
+        "engineDependencies": [
+          { "dep": "glow-mesa-contract-consumers", "status": "missing", "description": "Needs the declared timed decay-field walkability, six-vein night harvest, epoch-wide appliance wrangle, and Homemaker boss consumers; the browser composes E6TileConsumerSystem, WrangleSystem, and HomemakerBossSystem while the headless sim composes none." }
+        ],
+        "lanes": {
+          "spawnEdges": [
+            "north",
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0
+        }
+      },
+      "twist": {
+        "secureWave": 12,
+        "enemyRoster": [
+          { "id": "feral_toaster", "label": "Feral Toaster" },
+          { "id": "lawn_shepherd", "label": "Lawn-Shepherd" },
+          { "id": "glowjack", "label": "Glowjack" }
+        ],
+        "baron": {
+          "wave": 8,
+          "bossKind": "railcar",
+          "variantId": "homemaker_9000",
+          "variantLabel": "The Homemaker-9000",
+          "hpScale": 1,
+          "speedScale": 1,
+          "scale": 1.5,
+          "contactDamageScale": 0,
+          "buildingDamageScale": 0,
+          "supportBuildingDamageScale": 0,
+          "pursuitRange": 0,
+          "escortCount": 0,
+          "tauntWaves": [],
+          "taunt": "Your stockpile is alphabetized incorrectly.",
+          "arrivalTitle": "THE HOMEMAKER-9000",
+          "defeatTitle": "DONE",
+          "defeatLine": "The machine makes one chair and sits.",
+          "ledgerLabel": "The Homemaker-9000",
+          "secureCallout": "THE CHORE IS DONE",
+          "awardMedal": false,
+          "defeatBeat": "A DONE pictogram glows over one chair. The Homemaker powers down on warm ground, and the town keeps it.",
+          "medalBlurb": "Broke the VAC and CORE without ever becoming its target.",
+          "sciencePayoutMult": 1,
+          "componentDegradeSpeedMult": 1,
+          "components": [
+            { "id": "vac", "label": "VAC", "hpScale": 1, "xOffset": -2.2, "zOffset": 0, "tint": "#83ded7" },
+            { "id": "rack", "label": "RACK", "hpScale": 1, "xOffset": 2.2, "zOffset": 0, "tint": "#c4883a" }
+          ]
+        }
+      },
+      "boardRow": {
+        "name": "The Glow Mesa",
+        "ledgerBlurb": "Hold the kitchen, run the night veins, and wrangle the Combine's tired machines before the dials close.",
+        "tags": [
+          "atomic",
+          "decay",
+          "wrangle"
+        ],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": [
+          "Defend the Isotope Kitchen.",
+          "Harvest the six-vein starstone ring after dark.",
+          "Wrangle appliances after they wind down."
+        ],
+        "rules": [
+          "Decay-puddle windows open and close on visible timers.",
+          "Lawn Shepherds drive appliance herds up the legal-grade scarp paths.",
+          "Feral appliances wind down when kited long enough and may then be captured alive."
+        ],
+        "geographyLine": "A two-level mesa: warehouse origin, legal-grade herd paths, a six-vein caprock ring, and a base flat broken by timed decay fields."
+      }
+    },
+    {
+      "id": "e6-showroom",
+      "name": "The Showroom",
+      "tileParams": {
+        "tileId": "e6-showroom",
+        "biome": "atomic-model-home-village",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "required"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "south-showroom-approach",
+            "bank": "south",
+            "minX": -44,
+            "maxX": 44,
+            "minZ": -54,
+            "maxZ": -28
+          },
+          {
+            "id": "model-home-village",
+            "bank": "north",
+            "minX": -50,
+            "maxX": 50,
+            "minZ": -24,
+            "maxZ": 32
+          },
+          {
+            "id": "catalog-goods-yard",
+            "bank": "north",
+            "minX": -28,
+            "maxX": 28,
+            "minZ": 36,
+            "maxZ": 54
+          }
+        ],
+        "stakeMarkers": [],
+        "waterSources": [],
+        "harvestAnchors": [
+          {
+            "x": -38,
+            "z": -8
+          },
+          {
+            "x": -18,
+            "z": 18
+          },
+          {
+            "x": 0,
+            "z": -4
+          },
+          {
+            "x": 18,
+            "z": 18
+          },
+          {
+            "x": 38,
+            "z": -8
+          },
+          {
+            "x": 0,
+            "z": 46
+          }
+        ],
+        "heightfield": {
+          "id": "showroom-village-grade",
+          "mode": "visual"
+        },
+        "engineDependencies": [
+          { "dep": "atomic-wrangle-consumer", "status": "missing", "description": "Needs the epoch-wide appliance wrangle consumer: feral machines wind down when kited long enough and may then be captured alive. The browser enables WrangleSystem for the whole Atomic epoch, while the headless sim has no wrangle consumer and the mechanics manifest exposes no capture operation." }
+        ],
+        "lanes": {
+          "spawnEdges": [
+            "north",
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0
+        }
+      },
+      "twist": {
+        "showroom": { "captureQuota": 6 },
+        "enemyRoster": [
+          { "id": "feral_toaster", "label": "Feral Toaster" },
+          { "id": "lawn_shepherd", "label": "Lawn-Shepherd" }
+        ]
+      },
+      "boardRow": {
+        "name": "The Showroom",
+        "ledgerBlurb": "An empty model-home village stands between the showroom approach and catalog yard.",
+        "tags": [
+          "atomic",
+          "sequencing",
+          "catalog"
+        ],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": [
+          "Cross the model-home village from the showroom approach to the catalog yard.",
+          "Work the six harvest grounds among the display houses."
+        ],
+        "rules": [
+          "Model homes surround the central village road.",
+          "Three build grounds divide the approach, village, and catalog yard.",
+          "Waves enter from the north, west, and east.",
+          "The display houses stand quiet; no household wakes another."
+        ],
+        "geographyLine": "A pristine, empty model-home village surrounds a catalog-goods yard and one broad showroom approach."
+      }
+    },
+    {
+      "id": "e6-half-life-hollow",
+      "name": "Half-Life Hollow",
+      "tileParams": {
+        "tileId": "e6-half-life-hollow",
+        "biome": "atomic-decay-hollow",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "required"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "south-launch-shelf",
+            "bank": "south",
+            "minX": -38,
+            "maxX": 38,
+            "minZ": -54,
+            "maxZ": -40
+          },
+          {
+            "id": "west-countdown-ground",
+            "bank": "south",
+            "minX": -42,
+            "maxX": -8,
+            "minZ": -22,
+            "maxZ": -6
+          },
+          {
+            "id": "east-countdown-ground",
+            "bank": "north",
+            "minX": 8,
+            "maxX": 42,
+            "minZ": 10,
+            "maxZ": 26
+          },
+          {
+            "id": "north-extraction-shelf",
+            "bank": "north",
+            "minX": -28,
+            "maxX": 28,
+            "minZ": 40,
+            "maxZ": 54
+          }
+        ],
+        "stakeMarkers": [
+          {
+            "id": "hollow-extraction",
+            "x": 0,
+            "z": 48,
+            "heroStart": false
+          }
+        ],
+        "hollowCrossing": {
+          "glowBridges": [
+            { "id": "west-glow-bridge", "minX": -34, "maxX": -22, "minZ": -34, "maxZ": 34 },
+            { "id": "east-glow-bridge", "minX": 22, "maxX": 34, "minZ": -34, "maxZ": 34 }
+          ],
+          "causeway": { "id": "central-causeway", "minX": -7, "maxX": 7, "minZ": -40, "maxZ": 40 },
+          "shelfIds": ["south-launch-shelf", "west-countdown-ground", "east-countdown-ground", "north-extraction-shelf"],
+          "extractionStakeId": "hollow-extraction"
+        },
+        "waterSources": [],
+        "harvestAnchors": [
+          { "x": -24, "z": -47 },
+          { "x": -25, "z": -14 },
+          { "x": 25, "z": 18 },
+          { "x": 24, "z": 47 }
+        ],
+        "heightfield": {
+          "id": "half-life-hollow-expiry-course",
+          "mode": "visual"
+        },
+        "lanes": {
+          "spawnEdges": [
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0
+        }
+      },
+      "twist": {
+        "enemyRoster": [
+          { "id": "feral_toaster", "label": "Feral Toaster" },
+          { "id": "glowjack", "label": "Glowjack" },
+          { "id": "lawn_shepherd", "label": "Lawn-Shepherd" }
+        ]
+      },
+      "boardRow": {
+        "name": "Half-Life Hollow",
+        "ledgerBlurb": "Two glow bridges and one central causeway cross the hollow between four shelves.",
+        "tags": [
+          "atomic",
+          "decay",
+          "extraction"
+        ],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": [
+          "Cross the hollow from the south launch shelf to the north extraction shelf."
+        ],
+        "rules": [
+          "Two glow bridges flank one central causeway.",
+          "West and east shelves divide the middle crossing.",
+          "Waves enter from both sides of the hollow.",
+          "The north extraction stake stands beyond the causeway."
+        ],
+        "geographyLine": "A south-to-north hollow of two glow bridges, one central causeway, and two middle shelves."
+      }
+    },
+    {
+      "id": "e6-picnic",
+      "name": "The Picnic",
+      "tileParams": {
+        "tileId": "e6-glow-mesa",
+        "biome": "atomic-glow-mesa",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "base-staging",
+            "bank": "south",
+            "minX": -40,
+            "maxX": 40,
+            "minZ": -52,
+            "maxZ": -14
+          },
+          {
+            "id": "mesa-meadow",
+            "bank": "north",
+            "minX": -28,
+            "maxX": 28,
+            "minZ": 2,
+            "maxZ": 38
+          }
+        ],
+        "stakeMarkers": [
+          {
+            "id": "sandwich-west",
+            "x": -16,
+            "z": 18,
+            "heroStart": false
+          },
+          {
+            "id": "sandwich-center",
+            "x": 0,
+            "z": 26,
+            "heroStart": false
+          },
+          {
+            "id": "sandwich-east",
+            "x": 16,
+            "z": 18,
+            "heroStart": false
+          }
+        ],
+        "waterSources": [],
+        "harvestAnchors": [
+          { "x": -22, "z": 8 },
+          { "x": 0, "z": 8 },
+          { "x": 22, "z": 8 },
+          { "x": -24, "z": -22 },
+          { "x": 24, "z": -22 }
+        ],
+        "heightfield": {
+          "id": "glow-mesa-two-level",
+          "mode": "visual"
+        },
+        "lanes": {
+          "spawnEdges": [
+            "north",
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0
+        }
+      },
+      "twist": {
+        "picnicHold": true,
+        "enemyRoster": [
+          { "id": "feral_toaster", "label": "Feral Toaster" },
+          { "id": "lawn_shepherd", "label": "Lawn-Shepherd" }
+        ]
+      },
+      "boardRow": {
+        "name": "The Picnic",
+        "ledgerBlurb": "Three sandwich stakes stand on the Glow Mesa's caprock meadow.",
+        "tags": [
+          "atomic",
+          "defend",
+          "picnic"
+        ],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": [
+          "Hold the caprock meadow against waves from three sides."
+        ],
+        "rules": [
+          "Glow Mesa ground returns beneath the caprock meadow.",
+          "Three sandwich stakes mark the meadow.",
+          "Waves enter from the north, west, and east.",
+          "The base staging ground lies south of the meadow."
+        ],
+        "geographyLine": "A Glow Mesa terrain variant with a base staging ground below one caprock meadow."
+      }
+    }
+  ]
+}

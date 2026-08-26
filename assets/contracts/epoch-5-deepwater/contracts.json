@@ -1,0 +1,554 @@
+{
+  "version": 1,
+  "epochId": "epoch-5-deepwater",
+  "contracts": [
+    {
+      "id": "e5-deepwater-claim",
+      "name": "The Deepwater Claim",
+      "tileParams": {
+        "tileId": "e5-deepwater-claim",
+        "biome": "deepwater-shelf-reefs",
+        "size": 128,
+        "dimensions": { "width": 128, "height": 128 },
+        "render": { "terrainMesh": "off" },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          { "id": "claim-boat-deck-mask", "bank": "north", "minX": -5, "maxX": 5, "minZ": 26, "maxZ": 34 }
+        ],
+        "stakeMarkers": [{ "id": "claim-boat", "x": 0, "z": 30, "heroStart": true }],
+        "waterSources": [{ "kind": "spring_pond", "x": 0, "z": 0, "radius": 64 }],
+        "harvestAnchors": [
+          { "x": -36, "z": -24 },
+          { "x": -18, "z": -30 },
+          { "x": 0, "z": -22 },
+          { "x": 20, "z": -34 },
+          { "x": 36, "z": -20 }
+        ],
+        "water": {
+          "id": "deepwater-surface-placeholder",
+          "depths": { "springPond": 0.2 },
+          "speedMul": { "springPond": 1 }
+        },
+        "engineDependencies": [
+          {
+            "dep": "deepwater-claim-consumer",
+            "status": "missing",
+            "description": "Needs a headless Deepwater consumer for claim-boat anchoring and re-anchoring, deck-pad building, the storm and corsair scheduler, the depth ladder, the E5 arsenal, and Dredge-Queen resolution; these run browser-only through DeepwaterClaimTile, DeepwaterArsenal, and DredgeQueenBossSystem."
+          }
+        ],
+        "deepwater": {
+          "waterTile": {
+            "id": "e5-deepwater-claim",
+            "size": 128,
+            "regions": [
+              { "id": "open-water", "minX": -64, "maxX": 64, "minZ": -64, "maxZ": 64, "depth": 0, "depthClass": "surface", "travel": ["swim", "boat"] },
+              { "id": "lagoon-shallows", "minX": -42, "maxX": 42, "minZ": 18, "maxZ": 44, "depth": -1, "depthClass": "shallows", "travel": ["swim", "boat"] },
+              { "id": "reef-ring", "minX": -48, "maxX": 48, "minZ": -8, "maxZ": 8, "depth": -2, "depthClass": "reef", "travel": ["depth"] },
+              { "id": "reef-gap", "minX": -5, "maxX": 5, "minZ": -8, "maxZ": 8, "depth": -2, "depthClass": "reef", "travel": ["boat", "depth"] },
+              { "id": "wreck-shelf", "minX": -48, "maxX": 48, "minZ": -42, "maxZ": -14, "depth": -4, "depthClass": "wreck", "travel": ["boat", "depth"] },
+              { "id": "trench-edge", "minX": -64, "maxX": 64, "minZ": -64, "maxZ": -50, "depth": -8, "depthClass": "trench", "travel": [] }
+            ]
+          },
+          "claimBoat": {
+            "id": "claim-boat",
+            "initialAnchorId": "lagoon",
+            "anchors": [
+              { "id": "lagoon", "x": 0, "z": 30 },
+              { "id": "open-water", "x": -24, "z": 12 }
+            ],
+            "pads": [
+              { "id": "bow", "x": 0, "z": -3 },
+              { "id": "port", "x": -3, "z": 1 },
+              { "id": "starboard", "x": 3, "z": 1 }
+            ]
+          },
+          "stormTrack": { "regionId": "open-water", "westX": -64, "eastX": 64 },
+          "corsairWaveSize": 3,
+          "wrecks": [
+            { "id": "w1-supply-barge", "era": "E1", "x": -36, "z": -24, "depthClass": "wreck" },
+            { "id": "w2-locomotive", "era": "E2", "x": -18, "z": -30, "depthClass": "wreck" },
+            { "id": "w3-pylon-barge", "era": "E3", "x": 0, "z": -22, "depthClass": "wreck" },
+            { "id": "w4-land-yacht-sister", "era": "E4", "x": 20, "z": -34, "depthClass": "wreck" },
+            { "id": "w5-mystery-hull", "era": "mystery", "x": 36, "z": -20, "depthClass": "wreck" }
+          ]
+        },
+        "lanes": { "spawnEdges": ["west"], "territoryRingBiasWaves": 0, "territoryRingLaneBias": 0 }
+      },
+      "twist": {
+        "secureWave": 12,
+        "weather": {
+          "cycleSeconds": 24,
+          "clearSeconds": 5,
+          "telegraphSeconds": 3,
+          "stormSeconds": 10,
+          "stormMovementMultiplier": 0.72,
+          "stormVisibilityMultiplier": 0.58,
+          "hazeColor": "#335f64",
+          "hazeStrength": 0.28
+        },
+        "baron": {
+          "wave": 1,
+          "bossKind": "railcar",
+          "variantId": "dredge_queen",
+          "variantLabel": "The Dredge-Queen",
+          "hpScale": 1,
+          "speedScale": 1,
+          "scale": 1.5,
+          "contactDamageScale": 0,
+          "buildingDamageScale": 0,
+          "supportBuildingDamageScale": 0,
+          "pursuitRange": 0,
+          "escortCount": 0,
+          "tauntWaves": [],
+          "taunt": "A corsair flag rides inside the storm wall.",
+          "arrivalTitle": "THE DREDGE-QUEEN",
+          "defeatTitle": "THE CREW QUITS WARM",
+          "defeatLine": "The sea keeps the hulk and returns the hold.",
+          "ledgerLabel": "The Dredge-Queen",
+          "secureCallout": "THE HULK SETTLES",
+          "awardMedal": false,
+          "defeatBeat": "The crew rows clear while the cracked hold scatters every salvaged piece back across the wreck site.",
+          "medalBlurb": "Broke both paddles, cracked the hold, and made the Dredge-Queen another map.",
+          "sciencePayoutMult": 1,
+          "componentDegradeSpeedMult": 1,
+          "components": [
+            { "id": "claw", "label": "CLAW", "hpScale": 1, "xOffset": -3.2, "zOffset": 0, "tint": "#5b8a8a" },
+            { "id": "paddle_port", "label": "PORT PADDLE", "hpScale": 1, "xOffset": -0.3, "zOffset": -2.4, "tint": "#c4883a" },
+            { "id": "paddle_starboard", "label": "STARBOARD PADDLE", "hpScale": 1, "xOffset": -0.3, "zOffset": 2.4, "tint": "#c4883a" },
+            { "id": "hold", "label": "HOLD", "hpScale": 1, "xOffset": 1.8, "zOffset": 0, "tint": "#7f2633" }
+          ]
+        },
+        "enemyRoster": [
+          {
+            "id": "corsair_skiff",
+            "label": "Corsair Skiff",
+            "waveMin": 1,
+            "hpScale": 1,
+            "speedMult": 1,
+            "visualScale": 1.25,
+            "tint": "#8f4f32",
+            "spawnEdges": ["west"],
+            "spawnGates": [{ "edge": "west", "x": -62, "z": 0 }],
+            "unitClass": "vehicle",
+            "vehicleChassis": "e4-hauler",
+            "travelClass": "boat",
+            "waterRegions": ["open-water", "lagoon-shallows", "reef-gap", "wreck-shelf"],
+            "art": "placeholder"
+          }
+        ]
+      },
+      "boardRow": {
+        "name": "The Deepwater Claim",
+        "ledgerBlurb": "Anchor the floating claim, read the storm glass, and keep the drowned eras below on the chart.",
+        "tags": ["deepwater", "claim-boat", "storm"],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": ["Hold the Claim-Boat through wave 12.", "Keep every workshop fastened to a numbered deck anchor."],
+        "rules": [
+          "Buildings fasten to Claim-Boat pads; the water itself takes no foundations.",
+          "Storm fronts carry corsair skiffs west to east.",
+          "The reef gap admits boats; the wreck shelf and trench obey the depth ladder."
+        ],
+        "geographyLine": "A 128 by 128 water claim: lagoon anchorage, reef ring, five drowned-era wrecks, and the sealed trench edge."
+      }
+    },
+    {
+      "id": "e5-regatta",
+      "name": "The Regatta",
+      "tileParams": {
+        "tileId": "e5-regatta",
+        "biome": "deepwater-storm-regatta",
+        "size": 128,
+        "dimensions": { "width": 128, "height": 128 },
+        "render": { "terrainMesh": "off" },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          { "id": "claim-boat-deck-mask", "bank": "north", "minX": -54, "maxX": -44, "minZ": -5, "maxZ": 5 }
+        ],
+        "stakeMarkers": [{ "id": "claim-boat", "x": -49, "z": 0, "heroStart": true }],
+        "waterSources": [{ "kind": "spring_pond", "x": 0, "z": 0, "radius": 64 }],
+        "harvestAnchors": [
+          { "x": -52, "z": -4 },
+          { "x": -49, "z": -4 },
+          { "x": -46, "z": -4 },
+          { "x": -52, "z": 4 },
+          { "x": -46, "z": 4 }
+        ],
+        "water": {
+          "id": "deepwater-surface-placeholder",
+          "depths": { "springPond": 0.2 },
+          "speedMul": { "springPond": 1 }
+        },
+        "description": "A storm-race between beacons while the Claim-Boat remains under attack; the fastest water runs nearest the front. Engine dependency: checkpoint racing and competing-racer loot still need a consumer.",
+        "objectives": [
+          { "id": "finish-beacon-course", "description": "Sail the full beacon course before the corsair racers loot its checkpoints." },
+          { "id": "defend-claim-boat", "description": "Keep the Claim-Boat intact while racing." }
+        ],
+        "teachingIntent": {
+          "description": "Teaches storm-reading as a skill the player can feel improving by rewarding daring lines near the weather front."
+        },
+        "engineDependencies": [
+          { "dep": "regatta-race-consumer", "status": "missing", "description": "Needs a checkpoint race and competing-racer loot consumer; storm scheduling and Claim-Boat movement already exist." }
+        ],
+        "deepwater": {
+          "waterTile": {
+            "id": "e5-regatta",
+            "size": 128,
+            "regions": [
+              { "id": "open-water", "minX": -64, "maxX": 64, "minZ": -64, "maxZ": 64, "depth": 0, "depthClass": "surface", "travel": ["swim", "boat"] },
+              { "id": "storm-front-fast-water", "minX": -64, "maxX": 64, "minZ": 34, "maxZ": 54, "depth": 0, "depthClass": "surface", "travel": ["boat"] }
+            ]
+          },
+          "claimBoat": {
+            "id": "claim-boat",
+            "initialAnchorId": "start-line",
+            "anchors": [
+              { "id": "start-line", "x": -49, "z": 0 },
+              { "id": "finish-line", "x": 49, "z": 0 }
+            ],
+            "pads": [
+              { "id": "bow", "x": 0, "z": -3 },
+              { "id": "port", "x": -3, "z": 1 },
+              { "id": "starboard", "x": 3, "z": 1 }
+            ]
+          },
+          "stormTrack": { "regionId": "storm-front-fast-water", "westX": -64, "eastX": 64 },
+          "corsairWaveSize": 3,
+          "wrecks": []
+        },
+        "raceCourse": {
+          "fastWaterZone": { "id": "storm-front-fast-water", "minX": -54, "maxX": 54, "minZ": 34, "maxZ": 54 },
+          "beacons": [
+            { "id": "start-beacon", "x": -49, "z": 0, "radius": 3 },
+            { "id": "northwest-checkpoint", "x": -28, "z": 38, "radius": 3 },
+            { "id": "midcourse-checkpoint", "x": 0, "z": 18, "radius": 3 },
+            { "id": "northeast-checkpoint", "x": 28, "z": 38, "radius": 3 },
+            { "id": "finish-beacon", "x": 49, "z": 0, "radius": 3 }
+          ]
+        },
+        "lanes": { "spawnEdges": ["west"], "territoryRingBiasWaves": 0, "territoryRingLaneBias": 0 }
+      },
+      "twist": {
+        "secureWave": 12,
+        "weather": {
+          "cycleSeconds": 24,
+          "clearSeconds": 5,
+          "telegraphSeconds": 3,
+          "stormSeconds": 10,
+          "stormMovementMultiplier": 0.72,
+          "stormVisibilityMultiplier": 0.58,
+          "hazeColor": "#335f64",
+          "hazeStrength": 0.28
+        },
+        "enemyRoster": [
+          {
+            "id": "corsair_racer",
+            "label": "Corsair Racer",
+            "waveMin": 1,
+            "hpScale": 1,
+            "speedMult": 1.15,
+            "visualScale": 1.2,
+            "tint": "#8f4f32",
+            "spawnEdges": ["west"],
+            "spawnGates": [{ "edge": "west", "x": -62, "z": 0 }],
+            "unitClass": "vehicle",
+            "vehicleChassis": "e4-hauler",
+            "travelClass": "boat",
+            "waterRegions": ["open-water", "storm-front-fast-water"],
+            "art": "placeholder"
+          }
+        ]
+      },
+      "boardRow": {
+        "name": "The Regatta",
+        "ledgerBlurb": "An open-water beacon course bends north from the Claim-Boat and returns.",
+        "tags": ["deepwater", "race", "storm-reading"],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": ["Cross the north-bending beacon course.", "Build from the Claim-Boat deck while watching the western water."],
+        "rules": [
+          "Five beacon gates mark the out-and-back course.",
+          "The Claim-Boat deck is the only surveyed build ground.",
+          "Waves enter from the west."
+        ],
+        "geographyLine": "An open-water beacon course bends north toward the fast storm-front water before returning to the finish."
+      }
+    },
+    {
+      "id": "e5-stillwater",
+      "name": "Stillwater",
+      "tileParams": {
+        "tileId": "e5-deepwater-claim",
+        "biome": "deepwater-stillwater",
+        "size": 128,
+        "dimensions": { "width": 128, "height": 128 },
+        "render": { "terrainMesh": "off" },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          { "id": "claim-boat-deck-mask", "bank": "north", "minX": -5, "maxX": 5, "minZ": 26, "maxZ": 34 }
+        ],
+        "stakeMarkers": [{ "id": "claim-boat", "x": 0, "z": 30, "heroStart": true }],
+        "waterSources": [{ "kind": "spring_pond", "x": 0, "z": 0, "radius": 64 }],
+        "harvestAnchors": [
+          { "x": -36, "z": -24 },
+          { "x": -18, "z": -30 },
+          { "x": 0, "z": -22 },
+          { "x": 20, "z": -34 },
+          { "x": 36, "z": -20 }
+        ],
+        "water": {
+          "id": "deepwater-surface-placeholder",
+          "depths": { "springPond": 0.2 },
+          "speedMul": { "springPond": 1 }
+        },
+        "description": "A fog-bound, stormless variant of the Shelf Reefs where the leviathan hunts every loud machine. Engine dependency: permanent fog, storm suppression, and noise-driven hunting still need a consumer.",
+        "objectives": [
+          { "id": "quiet-run", "description": "Pan by hand, drift on sail trim, and fight only when the fog shivers." },
+          { "id": "survive-leviathan", "description": "Keep the Claim-Boat quiet enough that the leviathan cannot hold its trail." }
+        ],
+        "teachingIntent": {
+          "description": "Teaches subtraction as mastery and establishes quiet as a place before the Quiet becomes a threat in E10."
+        },
+        "engineDependencies": [
+          { "dep": "noise-hunt-consumer", "status": "missing", "description": "Needs permanent fog and storm suppression plus noise emission and leviathan attraction for pumps, engines, and harpoon reloads." }
+        ],
+        "deepwater": {
+          "waterTile": {
+            "id": "e5-deepwater-claim",
+            "size": 128,
+            "regions": [
+              { "id": "open-water", "minX": -64, "maxX": 64, "minZ": -64, "maxZ": 64, "depth": 0, "depthClass": "surface", "travel": ["swim", "boat"] },
+              { "id": "lagoon-shallows", "minX": -42, "maxX": 42, "minZ": 18, "maxZ": 44, "depth": -1, "depthClass": "shallows", "travel": ["swim", "boat"] },
+              { "id": "reef-ring", "minX": -48, "maxX": 48, "minZ": -8, "maxZ": 8, "depth": -2, "depthClass": "reef", "travel": ["depth"] },
+              { "id": "reef-gap", "minX": -5, "maxX": 5, "minZ": -8, "maxZ": 8, "depth": -2, "depthClass": "reef", "travel": ["boat", "depth"] },
+              { "id": "wreck-shelf", "minX": -48, "maxX": 48, "minZ": -42, "maxZ": -14, "depth": -4, "depthClass": "wreck", "travel": ["boat", "depth"] },
+              { "id": "trench-edge", "minX": -64, "maxX": 64, "minZ": -64, "maxZ": -50, "depth": -8, "depthClass": "trench", "travel": [] }
+            ]
+          },
+          "claimBoat": {
+            "id": "claim-boat",
+            "initialAnchorId": "lagoon",
+            "anchors": [
+              { "id": "lagoon", "x": 0, "z": 30 },
+              { "id": "open-water", "x": -24, "z": 12 },
+              { "id": "shelf-watch", "x": 36, "z": 30 }
+            ],
+            "pads": [
+              { "id": "bow", "x": 0, "z": -3 },
+              { "id": "port", "x": -3, "z": 1 },
+              { "id": "starboard", "x": 3, "z": 1 }
+            ]
+          },
+          "stormTrack": { "regionId": "open-water", "westX": -64, "eastX": 64 },
+          "corsairWaveSize": 0,
+          "wrecks": [
+            { "id": "w1-supply-barge", "era": "E1", "x": -36, "z": -24, "depthClass": "wreck" },
+            { "id": "w2-locomotive", "era": "E2", "x": -18, "z": -30, "depthClass": "wreck" },
+            { "id": "w3-pylon-barge", "era": "E3", "x": 0, "z": -22, "depthClass": "wreck" },
+            { "id": "w4-land-yacht-sister", "era": "E4", "x": 20, "z": -34, "depthClass": "wreck" },
+            { "id": "w5-mystery-hull", "era": "mystery", "x": 36, "z": -20, "depthClass": "wreck" }
+          ]
+        },
+        "stillwater": {
+          "fogZone": { "id": "stillwater-fog", "minX": -60, "maxX": 60, "minZ": -60, "maxZ": 60 },
+          "quietZones": [
+            { "id": "hand-pan-drift", "minX": -42, "maxX": -18, "minZ": 8, "maxZ": 24 },
+            { "id": "sail-trim-drift", "minX": 18, "maxX": 42, "minZ": 8, "maxZ": 24 }
+          ],
+          "noiseSources": [
+            { "id": "air-pump", "x": -3, "z": 29, "radius": 18 },
+            { "id": "engine", "x": 3, "z": 29, "radius": 24 },
+            { "id": "harpoon-reload", "x": 0, "z": 26, "radius": 14 }
+          ]
+        },
+        "lanes": { "spawnEdges": ["north", "south"], "territoryRingBiasWaves": 0, "territoryRingLaneBias": 0 }
+      },
+      "twist": {
+        "secureWave": 12,
+        "weather": {
+          "cycleSeconds": 3600,
+          "clearSeconds": 3599,
+          "telegraphSeconds": 0.25,
+          "stormSeconds": 0.25,
+          "stormMovementMultiplier": 1,
+          "stormVisibilityMultiplier": 1,
+          "hazeColor": "#6f8f8a",
+          "hazeStrength": 0
+        },
+        "enemyRoster": [
+          {
+            "id": "machine_leviathan",
+            "label": "Machine Leviathan",
+            "waveMin": 1,
+            "hpScale": 1,
+            "speedMult": 1,
+            "visualScale": 1.5,
+            "tint": "#8b7d3c",
+            "spawnEdges": ["north", "south"],
+            "spawnGates": [
+              { "edge": "north", "x": 0, "z": 62 },
+              { "edge": "south", "x": 0, "z": -62 }
+            ],
+            "unitClass": "vehicle",
+            "travelClass": "depth",
+            "waterRegions": ["open-water", "lagoon-shallows", "reef-ring", "reef-gap", "wreck-shelf"],
+            "art": "placeholder"
+          }
+        ]
+      },
+      "boardRow": {
+        "name": "Stillwater",
+        "ledgerBlurb": "The Shelf Reefs lie under still water around one anchored Claim-Boat.",
+        "tags": ["deepwater", "fog", "quiet"],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": ["Build from the Claim-Boat deck among the Shelf Reefs.", "Work the five harvest grounds around the anchorage."],
+        "rules": [
+          "Stillwater reuses the Deepwater Claim reef terrain.",
+          "Five harvest grounds ring the Claim-Boat.",
+          "Waves enter from the north and south."
+        ],
+        "geographyLine": "The Shelf Reefs lie under glass-still water and unbroken fog; this contract reuses the Deepwater Claim tile."
+      }
+    },
+    {
+      "id": "e5-flotilla",
+      "name": "The Flotilla",
+      "tileParams": {
+        "tileId": "e5-deepwater-claim",
+        "biome": "deepwater-flotilla",
+        "size": 128,
+        "dimensions": { "width": 128, "height": 128 },
+        "render": { "terrainMesh": "off" },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          { "id": "kitchen-scow-deck", "bank": "north", "minX": -31, "maxX": -21, "minZ": 17, "maxZ": 25 },
+          { "id": "turret-raft-deck", "bank": "north", "minX": -5, "maxX": 5, "minZ": 23, "maxZ": 31 },
+          { "id": "still-room-barge-deck", "bank": "north", "minX": 21, "maxX": 31, "minZ": 17, "maxZ": 25 }
+        ],
+        "stakeMarkers": [
+          { "id": "kitchen-scow", "x": -26, "z": 21, "heroStart": false },
+          { "id": "turret-raft", "x": 0, "z": 27, "heroStart": false },
+          { "id": "still-room-barge", "x": 26, "z": 21, "heroStart": false }
+        ],
+        "waterSources": [{ "kind": "spring_pond", "x": 0, "z": 0, "radius": 64 }],
+        "harvestAnchors": [
+          { "id": "kitchen-scow-nets", "x": -26, "z": 15 },
+          { "id": "turret-raft-dredge", "x": 0, "z": 20 },
+          { "id": "still-room-traps", "x": 26, "z": 15 }
+        ],
+        "water": {
+          "id": "deepwater-surface-placeholder",
+          "depths": { "springPond": 0.2 },
+          "speedMul": { "springPond": 1 }
+        },
+        "description": "A fleet variant of the Shelf Reefs: the base is disaggregated into district hulls and formation is the wall. Engine dependency: distributed hull ownership, straggler targeting, nonfatal loss, and formation reshaping still need a consumer.",
+        "objectives": [
+          { "id": "hold-formation", "description": "Keep the district hulls close enough to cover one another while waves target stragglers." },
+          { "id": "reshape-after-loss", "description": "If a hull is lost, close the gap and continue instead of ending the run." }
+        ],
+        "teachingIntent": {
+          "description": "Teaches redundancy and convoy empathy; in co-op, each rider owns one hull."
+        },
+        "engineDependencies": [
+          { "dep": "distributed-base-consumer", "status": "missing", "description": "Needs multi-hull base ownership, straggler targeting, nonfatal hull loss, formation reshaping, and one-hull-per-rider co-op assignment." }
+        ],
+        "deepwater": {
+          "waterTile": {
+            "id": "e5-deepwater-claim",
+            "size": 128,
+            "regions": [
+              { "id": "open-water", "minX": -64, "maxX": 64, "minZ": -64, "maxZ": 64, "depth": 0, "depthClass": "surface", "travel": ["swim", "boat"] },
+              { "id": "lagoon-shallows", "minX": -42, "maxX": 42, "minZ": 18, "maxZ": 44, "depth": -1, "depthClass": "shallows", "travel": ["swim", "boat"] },
+              { "id": "reef-ring", "minX": -48, "maxX": 48, "minZ": -8, "maxZ": 8, "depth": -2, "depthClass": "reef", "travel": ["depth"] },
+              { "id": "reef-gap", "minX": -5, "maxX": 5, "minZ": -8, "maxZ": 8, "depth": -2, "depthClass": "reef", "travel": ["boat", "depth"] },
+              { "id": "wreck-shelf", "minX": -48, "maxX": 48, "minZ": -42, "maxZ": -14, "depth": -4, "depthClass": "wreck", "travel": ["boat", "depth"] },
+              { "id": "trench-edge", "minX": -64, "maxX": 64, "minZ": -64, "maxZ": -50, "depth": -8, "depthClass": "trench", "travel": [] }
+            ]
+          },
+          "claimBoat": {
+            "id": "flotilla-formation",
+            "initialAnchorId": "lagoon",
+            "anchors": [
+              { "id": "lagoon", "x": 0, "z": 24 },
+              { "id": "open-water", "x": -24, "z": 12 }
+            ],
+            "pads": [
+              { "id": "kitchen-scow", "x": -26, "z": -3 },
+              { "id": "turret-raft", "x": 0, "z": 3 },
+              { "id": "still-room-barge", "x": 26, "z": -3 }
+            ]
+          },
+          "stormTrack": { "regionId": "open-water", "westX": -64, "eastX": 64 },
+          "corsairWaveSize": 3,
+          "wrecks": []
+        },
+        "flotilla": {
+          "formationZone": { "id": "district-hull-formation", "minX": -38, "maxX": 38, "minZ": 10, "maxZ": 38 },
+          "hulls": [
+            { "id": "kitchen-scow", "district": "kitchen", "x": -26, "z": 21, "radius": 5 },
+            { "id": "turret-raft", "district": "turret", "x": 0, "z": 27, "radius": 5 },
+            { "id": "still-room-barge", "district": "still-room", "x": 26, "z": 21, "radius": 5 }
+          ]
+        },
+        "lanes": { "spawnEdges": ["west", "east"], "territoryRingBiasWaves": 0, "territoryRingLaneBias": 0 }
+      },
+      "twist": {
+        "secureWave": 12,
+        "weather": {
+          "cycleSeconds": 24,
+          "clearSeconds": 5,
+          "telegraphSeconds": 3,
+          "stormSeconds": 10,
+          "stormMovementMultiplier": 0.72,
+          "stormVisibilityMultiplier": 0.58,
+          "hazeColor": "#335f64",
+          "hazeStrength": 0.28
+        },
+        "enemyRoster": [
+          {
+            "id": "corsair_skiff",
+            "label": "Corsair Skiff",
+            "waveMin": 1,
+            "hpScale": 1,
+            "speedMult": 1,
+            "visualScale": 1.25,
+            "tint": "#8f4f32",
+            "spawnEdges": ["west", "east"],
+            "spawnGates": [
+              { "edge": "west", "x": -62, "z": 21 },
+              { "edge": "east", "x": 62, "z": 21 }
+            ],
+            "unitClass": "vehicle",
+            "vehicleChassis": "e4-hauler",
+            "travelClass": "boat",
+            "waterRegions": ["open-water", "lagoon-shallows", "reef-gap", "wreck-shelf"],
+            "art": "placeholder"
+          }
+        ]
+      },
+      "boardRow": {
+        "name": "The Flotilla",
+        "ledgerBlurb": "A kitchen scow, turret raft, and still-room barge share the Shelf Reefs.",
+        "tags": ["deepwater", "fleet", "co-op"],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": ["Build across the kitchen scow, turret raft, and still-room barge decks.", "Watch both water approaches around the three hulls."],
+        "rules": [
+          "Each hull carries one surveyed build deck.",
+          "Three stake markers identify the hull centers.",
+          "Waves enter from the west and east."
+        ],
+        "geographyLine": "Three district hulls share the Shelf Reefs water tile in a broad defensive formation."
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "the-claim": [
+    "e1-the-claim-01",
+    "e1-the-claim-02",
+    "e1-the-claim-03",
+    "e1-the-claim-04",
+    "e1-the-claim-05"
+  ],
+  "e1-dry-gulch": [
+    "e1-dry-gulch-01",
+    "e1-dry-gulch-02",
+    "e1-dry-gulch-03"
+  ],
+  "e1-night-shift": [
+    "e1-night-shift-01",
+    "e1-night-shift-02",
+    "e1-night-shift-03"
+  ],
+  "e1-twin-banks": [
+    "e1-twin-banks-01",
+    "e1-twin-banks-02",
+    "e1-twin-banks-03",
+    "e1-twin-banks-04",
+    "e1-twin-banks-05"
+  ],
+  "e1-baron": [
+    "e1-baron-01",
+    "e1-baron-02",
+    "e1-baron-03",
+    "e1-baron-04",
+    "e1-baron-05"
+  ],
+  "e2-hill-mine": [
+    "e2-hill-mine-01",
+    "e2-hill-mine-02"
+  ],
+  "e2-trestle": [
+    "e2-trestle-01",
+    "e2-trestle-02"
+  ],
+  "e2-pressure-garden": [
+    "e2-pressure-garden-01",
+    "e2-pressure-garden-02"
+  ],
+  "e2-incline": [
+    "e2-incline-01",
+    "e2-incline-02"
+  ],
+  "e3-blackout-ridge": [
+    "e3-blackout-ridge-01",
+    "e3-blackout-ridge-02"
+  ],
+  "e3-moth-season": [
+    "e3-moth-season-01",
+    "e3-moth-season-02"
+  ],
+  "e3-canyon-works": [
+    "e3-canyon-works-01",
+    "e3-canyon-works-02"
+  ],
+  "e3-fairground": [
+    "e3-fairground-01",
+    "e3-fairground-02"
+  ],
+  "e5-deepwater-claim": [
+    "e5-deepwater-claim-01",
+    "e5-deepwater-claim-02"
+  ],
+  "e5-regatta": [
+    "e5-regatta-01",
+    "e5-regatta-02"
+  ],
+  "e5-flotilla": [
+    "e5-flotilla-01",
+    "e5-flotilla-02"
+  ],
+  "e5-stillwater": [
+    "e5-stillwater-01",
+    "e5-stillwater-02"
+  ],
+  "e6-glow-mesa": [
+    "e6-glow-mesa-01",
+    "e6-glow-mesa-02"
+  ],
+  "e6-showroom": [
+    "e6-showroom-01",
+    "e6-showroom-02"
+  ],
+  "e6-half-life-hollow": [
+    "e6-half-life-hollow-01",
+    "e6-half-life-hollow-02"
+  ],
+  "e6-picnic": [
+    "e6-picnic-01",
+    "e6-picnic-02"
+  ],
+  "e4-dust-flats": [
+    "e4-dust-flats-01",
+    "e4-dust-flats-02"
+  ],
+  "e4-boneyard": [
+    "e4-boneyard-01",
+    "e4-boneyard-02"
+  ],
+  "e4-long-road": [
+    "e4-long-road-01",
+    "e4-long-road-02"
+  ],
+  "e4-gusher-county": [
+    "e4-gusher-county-01",
+    "e4-gusher-county-02"
+  ],
+  "e7-relay-valley": [
+    "e7-relay-valley-01",
+    "e7-relay-valley-02"
+  ],
+  "e7-dead-band": [
+    "e7-dead-band-01",
+    "e7-dead-band-02"
+  ],
+  "e7-echo-canyon": [
+    "e7-echo-canyon-01",
+    "e7-echo-canyon-02"
+  ],
+  "e7-relay-rush": [
+    "e7-relay-rush-01",
+    "e7-relay-rush-02"
+  ],
+  "e8-mare-claim": [
+    "e8-mare-claim-01",
+    "e8-mare-claim-02"
+  ],
+  "e8-eclipse": [
+    "e8-eclipse-01",
+    "e8-eclipse-02"
+  ],
+  "e8-far-side": [
+    "e8-far-side-01",
+    "e8-far-side-02"
+  ],
+  "e8-low-orbit": [
+    "e8-low-orbit-01",
+    "e8-low-orbit-02"
+  ],
+  "e9-devils-alley": [
+    "e9-devils-alley-01",
+    "e9-devils-alley-02"
+  ],
+  "e9-dome-basin": [
+    "e9-dome-basin-01",
+    "e9-dome-basin-02"
+  ],
+  "e9-seed-run": [
+    "e9-seed-run-01",
+    "e9-seed-run-02"
+  ],
+  "e9-old-canal": [
+    "e9-old-canal-01",
+    "e9-old-canal-02"
+  ]
+}

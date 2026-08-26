@@ -1,0 +1,30 @@
+{
+  "name": "gold-rush-game",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "GR_RELEASE=e1 vite --host 127.0.0.1",
+    "build": "tsc && GR_RELEASE=e1 vite build && node scripts/asset-diet.mjs && GR_RELEASE=e1 node scripts/assert-release-build.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "npm run test:sim",
+    "test:sim": "node scripts/gr-sim.test.mjs && node --test scripts/assay-replay.test.mjs",
+    "test:verifiers": "bash scripts/verifiers-venv.sh"
+  },
+  "dependencies": {
+    "lil-gui": "^0.21.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.4.2",
+    "@gltf-transform/extensions": "^4.4.2",
+    "@gltf-transform/functions": "^4.4.2",
+    "@types/node": "^25.9.0",
+    "@types/three": "^0.184.1",
+    "meshoptimizer": "^1.2.0",
+    "sharp": "^0.35.3",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16"
+  }
+}

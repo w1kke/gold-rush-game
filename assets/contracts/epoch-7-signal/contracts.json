@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "epochId": "epoch-7-signal",
+  "contracts": [
+    {
+      "id": "e7-relay-valley",
+      "name": "The Relay Valley",
+      "tileParams": {
+        "tileId": "e7-relay-valley",
+        "biome": "signal-relay-valley",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "relay-site-r1",
+            "bank": "north",
+            "minX": -50,
+            "maxX": -40,
+            "minZ": 36,
+            "maxZ": 46
+          },
+          {
+            "id": "relay-site-r2",
+            "bank": "north",
+            "minX": -30,
+            "maxX": -20,
+            "minZ": 36,
+            "maxZ": 46
+          },
+          {
+            "id": "relay-site-r3",
+            "bank": "north",
+            "minX": 20,
+            "maxX": 30,
+            "minZ": 36,
+            "maxZ": 46
+          },
+          {
+            "id": "relay-site-r4",
+            "bank": "north",
+            "minX": 40,
+            "maxX": 50,
+            "minZ": 36,
+            "maxZ": 46
+          }
+        ],
+        "stakeMarkers": [],
+        "waterSources": [],
+        "harvestAnchors": [
+          { "x": -36, "z": -20 },
+          { "x": -12, "z": 18 },
+          { "x": 12, "z": 18 },
+          { "x": 36, "z": -20 }
+        ],
+        "heightfield": {
+          "id": "relay-valley-ridgelines",
+          "mode": "visual"
+        },
+        "lanes": {
+          "spawnEdges": [
+            "north",
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0,
+          "patrolRoutes": [
+            {
+              "id": "teaching-patrol",
+              "points": [
+                {
+                  "x": -24,
+                  "z": -20
+                },
+                {
+                  "x": 24,
+                  "z": -20
+                },
+                {
+                  "x": 24,
+                  "z": 8
+                },
+                {
+                  "x": -24,
+                  "z": 8
+                },
+                {
+                  "x": -24,
+                  "z": -20
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "twist": {
+        "enemyRoster": [
+          { "id": "rogue_automaton", "label": "Rogue Automaton" },
+          { "id": "data_rustler", "label": "Data-Rustler" }
+        ]
+      },
+      "boardRow": {
+        "name": "The Relay Valley",
+        "ledgerBlurb": "Set the ridge chain, chart the quiet pockets, and keep recorded patrols inside its reach.",
+        "tags": [
+          "signal",
+          "relay",
+          "playbook"
+        ],
+        "unlock": "default"
+      },
+      "briefing": {
+        "goals": [
+          "Link the four ridge relays by line of sight.",
+          "Record one patrol and hand it to a drone.",
+          "Keep the replay inside linked relay coverage."
+        ],
+        "rules": [
+          "Relays connect only when they can see one another.",
+          "Recorded patrols stop when they enter a dead zone.",
+          "Four relay sites span the two exposed ridges."
+        ],
+        "geographyLine": "Two exposed relay ridges stand at height five above a thick valley floor, split by a dead gap and line-of-sight fog pockets."
+      }
+    },
+    {
+      "id": "e7-echo-canyon",
+      "name": "Echo Canyon",
+      "description": "Board-launch-only until its broadcast-mirror playbook consumer lands. Teaching intent: vary your own patterns because every recorded habit returns as a corrupted copy on the next wave.",
+      "tileParams": {
+        "tileId": "e7-echo-canyon",
+        "biome": "signal-echo-canyon",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "canyon-floor-yard",
+            "bank": "south",
+            "minX": -30,
+            "maxX": 30,
+            "minZ": -42,
+            "maxZ": 10
+          },
+          {
+            "id": "west-echo-shelf",
+            "bank": "north",
+            "minX": -52,
+            "maxX": -34,
+            "minZ": -14,
+            "maxZ": 32
+          },
+          {
+            "id": "east-echo-shelf",
+            "bank": "north",
+            "minX": 34,
+            "maxX": 52,
+            "minZ": -14,
+            "maxZ": 32
+          }
+        ],
+        "stakeMarkers": [],
+        "waterSources": [],
+        "harvestAnchors": [
+          { "x": -14, "z": -6 },
+          { "x": 14, "z": -6 },
+          { "x": -42, "z": 8 },
+          { "x": 42, "z": 8 }
+        ],
+        "heightfield": {
+          "id": "echo-canyon-walls",
+          "mode": "visual"
+        },
+        "objectiveMetadata": {
+          "description": "Use a playbook, then counter the corrupted copy fielded on the next wave.",
+          "teachingIntent": "Vary your own patterns; your habits have a shadow."
+        },
+        "echoCanyonBands": [
+          {
+            "id": "west-canyon-wall-h5",
+            "height": 5,
+            "minX": -54,
+            "maxX": -32,
+            "minZ": -54,
+            "maxZ": 54
+          },
+          {
+            "id": "echo-floor-h0",
+            "height": 0,
+            "minX": -32,
+            "maxX": 32,
+            "minZ": -54,
+            "maxZ": 54
+          },
+          {
+            "id": "east-canyon-wall-h5",
+            "height": 5,
+            "minX": 32,
+            "maxX": 54,
+            "minZ": -54,
+            "maxZ": 54
+          }
+        ],
+        "broadcastMirrorZones": [
+          {
+            "id": "echo-canyon-broadcast-field",
+            "description": "Everything recorded in this field is mirrored as a corrupted enemy playbook on the next wave.",
+            "minX": -54,
+            "maxX": 54,
+            "minZ": -54,
+            "maxZ": 54
+          }
+        ],
+        "engineDependencies": [
+          { "dep": "broadcast-mirror-consumer", "status": "missing", "description": "Needs the playbook broadcast-mirror, echo-band, and objective consumers declared by this contract." }
+        ],
+        "lanes": {
+          "spawnEdges": [
+            "north",
+            "south"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0,
+          "patrolRoutes": []
+        }
+      },
+      "twist": {
+        "enemyRoster": [
+          { "id": "rogue_automaton", "label": "Rogue Automaton" },
+          { "id": "data_rustler", "label": "Data-Rustler" }
+        ],
+        "broadcastMirror": {
+          "description": "Each playbook used this run returns as a corrupted enemy copy on the next wave.",
+          "delay": "next-wave"
+        }
+      },
+      "boardRow": {
+        "name": "Echo Canyon",
+        "ledgerBlurb": "A long canyon floor runs between two high echo shelves.",
+        "tags": [
+          "signal",
+          "playbook",
+          "mirror"
+        ],
+        "unlock": "secured:e7-relay-valley"
+      },
+      "briefing": {
+        "goals": [
+          "Build along the canyon floor and both echo shelves.",
+          "Watch the two open ends of the canyon."
+        ],
+        "rules": [
+          "The canyon floor lies between west and east shelf grounds.",
+          "Waves enter from the north and south.",
+          "Both shelves stand above the central floor."
+        ],
+        "geographyLine": "A long canyon floor between two high echo shelves, with enemy lanes entering from both ends."
+      }
+    },
+    {
+      "id": "e7-dead-band",
+      "name": "The Dead Band",
+      "description": "Board-launch-only until its contract-level signal-suppression consumer lands. Teaching intent: feel what agents contribute by losing drones, playbooks, and relay chains for one run.",
+      "tileParams": {
+        "tileId": "e7-relay-valley",
+        "biome": "signal-dead-band",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "dead-band-yard",
+            "bank": "south",
+            "minX": -30,
+            "maxX": 30,
+            "minZ": -42,
+            "maxZ": 12
+          },
+          {
+            "id": "west-old-tool-ground",
+            "bank": "north",
+            "minX": -50,
+            "maxX": -20,
+            "minZ": 26,
+            "maxZ": 48
+          },
+          {
+            "id": "east-old-tool-ground",
+            "bank": "north",
+            "minX": 20,
+            "maxX": 50,
+            "minZ": 26,
+            "maxZ": 48
+          }
+        ],
+        "stakeMarkers": [],
+        "waterSources": [],
+        "harvestAnchors": [
+          { "x": -14, "z": -6 },
+          { "x": 14, "z": -6 },
+          { "x": -34, "z": 37 },
+          { "x": 34, "z": 37 }
+        ],
+        "heightfield": {
+          "id": "relay-valley-ridgelines",
+          "mode": "visual"
+        },
+        "objectiveMetadata": {
+          "description": "Secure the valley using hands, boots, and the four oldest tools without signal systems.",
+          "teachingIntent": "Nostalgia by subtraction: missing the drones is the lesson."
+        },
+        "signalNullZones": [
+          {
+            "id": "dead-band-iron-shadow",
+            "description": "Signal does not propagate anywhere inside the iron-ore shadow.",
+            "minX": -54,
+            "maxX": 54,
+            "minZ": -54,
+            "maxZ": 54
+          }
+        ],
+        "engineDependencies": [
+          { "dep": "signal-suppression-consumer", "status": "missing", "description": "Needs the contract-level drone, playbook, and relay-chain suppression consumer declared by this contract." }
+        ],
+        "lanes": {
+          "spawnEdges": [
+            "north",
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0,
+          "patrolRoutes": []
+        }
+      },
+      "twist": {
+        "enemyRoster": [
+          { "id": "data_rustler", "label": "Data-Rustler" }
+        ],
+        "signalSuppression": {
+          "description": "No drones, no playbooks, and no relay chains operate in the Dead Band.",
+          "drones": false,
+          "playbooks": false,
+          "relayChains": false
+        }
+      },
+      "boardRow": {
+        "name": "The Dead Band",
+        "ledgerBlurb": "An iron valley holds one central yard between two old-tool grounds.",
+        "tags": [
+          "signal",
+          "manual",
+          "dead-zone"
+        ],
+        "unlock": "secured:e7-echo-canyon"
+      },
+      "briefing": {
+        "goals": [
+          "Build across the central yard and both old-tool grounds.",
+          "Watch the three open approaches to the valley."
+        ],
+        "rules": [
+          "The Dead Band reuses Relay Valley ground.",
+          "Three surveyed build grounds cross the iron valley.",
+          "Waves enter from the north, west, and east."
+        ],
+        "geographyLine": "Relay Valley ground with one central iron yard between west and east old-tool grounds."
+      }
+    },
+    {
+      "id": "e7-relay-rush",
+      "name": "Relay Rush",
+      "description": "Board-launch-only until its event-driven interference-front cycle and signal-muting consumer land. Teaching intent: expand under deadline and triage at speed.",
+      "tileParams": {
+        "tileId": "e7-relay-valley",
+        "biome": "signal-relay-rush",
+        "size": 128,
+        "dimensions": {
+          "width": 128,
+          "height": 128
+        },
+        "render": {
+          "terrainMesh": "preferred"
+        },
+        "river": false,
+        "ford": false,
+        "buildZones": [
+          {
+            "id": "relay-site-r1",
+            "bank": "north",
+            "minX": -50,
+            "maxX": -40,
+            "minZ": 36,
+            "maxZ": 46
+          },
+          {
+            "id": "relay-site-r2",
+            "bank": "north",
+            "minX": -30,
+            "maxX": -20,
+            "minZ": 36,
+            "maxZ": 46
+          },
+          {
+            "id": "relay-site-r3",
+            "bank": "north",
+            "minX": 20,
+            "maxX": 30,
+            "minZ": 36,
+            "maxZ": 46
+          },
+          {
+            "id": "relay-site-r4",
+            "bank": "north",
+            "minX": 40,
+            "maxX": 50,
+            "minZ": 36,
+            "maxZ": 46
+          }
+        ],
+        "stakeMarkers": [
+          { "id": "relay-ridge-command-stake", "x": -25, "z": 41, "heroStart": true }
+        ],
+        "waterSources": [],
+        "harvestAnchors": [
+          { "x": -45, "z": 32 },
+          { "x": -25, "z": 32 },
+          { "x": 25, "z": 32 },
+          { "x": 45, "z": 32 }
+        ],
+        "heightfield": {
+          "id": "relay-valley-ridgelines",
+          "mode": "visual"
+        },
+        "objectiveMetadata": {
+          "description": "Light N relays before the interference front arrives.",
+          "teachingIntent": "Expansion under deadline; triage at speed."
+        },
+        "interferenceFrontZones": [
+          {
+            "id": "scheduled-static-corridor",
+            "description": "A wall of static crosses this corridor on a schedule and mutes everything it swallows.",
+            "minX": -54,
+            "maxX": 54,
+            "minZ": -54,
+            "maxZ": 54
+          }
+        ],
+        "engineDependencies": [
+          { "dep": "interference-front-consumer", "status": "missing", "description": "Needs the event-driven interference-front cycle and signal-muting consumer declared by this contract." }
+        ],
+        "lanes": {
+          "spawnEdges": [
+            "north",
+            "west",
+            "east"
+          ],
+          "territoryRingBiasWaves": 0,
+          "territoryRingLaneBias": 0,
+          "patrolRoutes": []
+        }
+      },
+      "twist": {
+        "enemyRoster": [
+          { "id": "data_rustler", "label": "Data-Rustler" },
+          { "id": "rogue_automaton", "label": "Rogue Automaton" }
+        ],
+        "interferenceFront": {
+          "description": "An event-driven wall of static crosses the map on a schedule and mutes everything it swallows.",
+          "relayTarget": "N",
+          "visual": "creeping-desaturation"
+        }
+      },
+      "boardRow": {
+        "name": "Relay Rush",
+        "ledgerBlurb": "Four relay sites stand along the familiar ridge chain.",
+        "tags": [
+          "signal",
+          "relay",
+          "timed"
+        ],
+        "unlock": "secured:e7-dead-band"
+      },
+      "briefing": {
+        "goals": [
+          "Build across the four relay sites on the ridge chain.",
+          "Watch the north, west, and east approaches."
+        ],
+        "rules": [
+          "Relay Rush reuses Relay Valley ground.",
+          "Four surveyed sites mark the ridge chain.",
+          "You stake the second relay ground; the other three want a walk.",
+          "Waves enter from the north, west, and east."
+        ],
+        "geographyLine": "The Relay Valley ridge chain with four surveyed relay grounds along its map-wide corridor; the claim is staked on the second ground, where the guns can stand with you."
+      }
+    }
+  ]
+}

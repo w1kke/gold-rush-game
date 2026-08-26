@@ -1,0 +1,203 @@
+{
+  "source": "char-hero-midlife-sheet-walk4-b.png",
+  "grid": {
+    "cols": 4,
+    "rows": 4
+  },
+  "cell": 512,
+  "scale": 1,
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "file": "char-hero-midlife-sheet-walk4-b-r0c0.png",
+      "empty": false,
+      "bbox": [
+        135,
+        29,
+        287,
+        390
+      ]
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "file": "char-hero-midlife-sheet-walk4-b-r0c1.png",
+      "empty": false,
+      "bbox": [
+        113,
+        31,
+        271,
+        393
+      ]
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "file": "char-hero-midlife-sheet-walk4-b-r0c2.png",
+      "empty": false,
+      "bbox": [
+        115,
+        31,
+        266,
+        393
+      ]
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "file": "char-hero-midlife-sheet-walk4-b-r0c3.png",
+      "empty": false,
+      "bbox": [
+        98,
+        31,
+        248,
+        392
+      ]
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "file": "char-hero-midlife-sheet-walk4-b-r1c0.png",
+      "empty": false,
+      "bbox": [
+        118,
+        24,
+        297,
+        377
+      ]
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "file": "char-hero-midlife-sheet-walk4-b-r1c1.png",
+      "empty": false,
+      "bbox": [
+        90,
+        25,
+        272,
+        377
+      ]
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "file": "char-hero-midlife-sheet-walk4-b-r1c2.png",
+      "empty": false,
+      "bbox": [
+        124,
+        25,
+        272,
+        374
+      ]
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "file": "char-hero-midlife-sheet-walk4-b-r1c3.png",
+      "empty": false,
+      "bbox": [
+        110,
+        26,
+        279,
+        374
+      ]
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "file": "char-hero-midlife-sheet-walk4-b-r2c0.png",
+      "empty": false,
+      "bbox": [
+        97,
+        12,
+        305,
+        352
+      ]
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "file": "char-hero-midlife-sheet-walk4-b-r2c1.png",
+      "empty": false,
+      "bbox": [
+        76,
+        12,
+        276,
+        352
+      ]
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "file": "char-hero-midlife-sheet-walk4-b-r2c2.png",
+      "empty": false,
+      "bbox": [
+        74,
+        12,
+        276,
+        352
+      ]
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "file": "char-hero-midlife-sheet-walk4-b-r2c3.png",
+      "empty": false,
+      "bbox": [
+        72,
+        12,
+        275,
+        352
+      ]
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "file": "char-hero-midlife-sheet-walk4-b-r3c0.png",
+      "empty": false,
+      "bbox": [
+        131,
+        0,
+        295,
+        357
+      ]
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "file": "char-hero-midlife-sheet-walk4-b-r3c1.png",
+      "empty": false,
+      "bbox": [
+        103,
+        0,
+        267,
+        357
+      ]
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "file": "char-hero-midlife-sheet-walk4-b-r3c2.png",
+      "empty": false,
+      "bbox": [
+        113,
+        0,
+        274,
+        357
+      ]
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "file": "char-hero-midlife-sheet-walk4-b-r3c3.png",
+      "empty": false,
+      "bbox": [
+        105,
+        0,
+        265,
+        357
+      ]
+    }
+  ]
+}

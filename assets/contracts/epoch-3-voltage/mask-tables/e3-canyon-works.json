@@ -1,0 +1,219 @@
+{
+  "maskTruth": {
+    "source": "assets/contracts/epoch-3-voltage/contracts.json",
+    "tileId": "e3-canyon-works",
+    "size": 112,
+    "dimensions": {
+      "width": 96,
+      "height": 112
+    },
+    "river": true,
+    "ford": true,
+    "fords": [
+      {
+        "id": "works-bridge",
+        "x": 0,
+        "halfWidth": 4
+      }
+    ],
+    "buildZones": [
+      {
+        "id": "sub-hall-yard",
+        "bank": "south",
+        "minX": -36,
+        "maxX": 36,
+        "minZ": -52,
+        "maxZ": -28
+      },
+      {
+        "id": "west-switchback",
+        "bank": "south",
+        "minX": -30,
+        "maxX": -8,
+        "minZ": -26,
+        "maxZ": -12
+      },
+      {
+        "id": "east-switchback",
+        "bank": "south",
+        "minX": 8,
+        "maxX": 30,
+        "minZ": -26,
+        "maxZ": -12
+      },
+      {
+        "id": "west-gallery",
+        "bank": "north",
+        "minX": -42,
+        "maxX": -16,
+        "minZ": 7,
+        "maxZ": 40
+      },
+      {
+        "id": "east-gallery",
+        "bank": "north",
+        "minX": 16,
+        "maxX": 42,
+        "minZ": 7,
+        "maxZ": 40
+      }
+    ],
+    "stakeMarkers": [
+      {
+        "id": "dynamo-sub-hall",
+        "x": 0,
+        "z": -44,
+        "heroStart": true
+      }
+    ],
+    "pylonSites": [
+      {
+        "id": "pylon-west-base",
+        "nodeId": "pylon-west-base",
+        "wireFrom": "sub-hall",
+        "x": -12,
+        "z": -36,
+        "radius": 2.5
+      },
+      {
+        "id": "pylon-west-switch",
+        "nodeId": "pylon-west-switch",
+        "wireFrom": "pylon-west-base",
+        "x": -24,
+        "z": -20,
+        "radius": 2.5
+      },
+      {
+        "id": "pylon-west-rim",
+        "nodeId": "pylon-west-rim",
+        "wireFrom": "pylon-west-switch",
+        "x": -28,
+        "z": 8,
+        "radius": 2.5
+      },
+      {
+        "id": "pylon-east-base",
+        "nodeId": "pylon-east-base",
+        "wireFrom": "sub-hall",
+        "x": 12,
+        "z": -36,
+        "radius": 2.5
+      },
+      {
+        "id": "pylon-east-switch",
+        "nodeId": "pylon-east-switch",
+        "wireFrom": "pylon-east-base",
+        "x": 24,
+        "z": -20,
+        "radius": 2.5
+      },
+      {
+        "id": "pylon-east-rim",
+        "nodeId": "pylon-east-rim",
+        "wireFrom": "pylon-east-switch",
+        "x": 28,
+        "z": 8,
+        "radius": 2.5
+      }
+    ],
+    "rails": [
+      {
+        "style": "steamworks",
+        "points": [
+          { "x": -42, "z": -30 },
+          { "x": -18, "z": -34 },
+          { "x": 18, "z": -34 },
+          { "x": 42, "z": -30 },
+          { "x": 18, "z": -34 },
+          { "x": -18, "z": -34 }
+        ]
+      },
+      {
+        "style": "steamworks",
+        "points": [
+          { "x": -46, "z": 44 },
+          { "x": -36, "z": 32 },
+          { "x": -28, "z": 8 },
+          { "x": -24, "z": -20 },
+          { "x": -12, "z": -36 }
+        ]
+      }
+    ],
+    "waterSources": [],
+    "harvestAnchors": [
+      { "x": -34, "z": 30 },
+      { "x": -22, "z": 34 },
+      { "x": 22, "z": 34 },
+      { "x": 34, "z": 30 }
+    ],
+    "prePlacedBuildables": [
+      { "id": "lantern_post", "x": -32, "z": 32 },
+      { "id": "lantern_post", "x": 32, "z": 32 },
+      { "id": "turret", "x": -18, "z": 22 },
+      { "id": "turret", "x": 18, "z": 22 }
+    ],
+    "elevation": {
+      "cellSize": 2,
+      "analytic": {
+        "hillMine": 1,
+        "creekHeight": 0.5,
+        "railHeight": -1,
+        "t1Height": 0.5,
+        "t2Height": 4.5,
+        "t3Height": 6,
+        "creekBlendStart": -8,
+        "creekBlendEnd": -6,
+        "t1RampStart": 6,
+        "t1RampEnd": 14,
+        "t2RampStart": 18,
+        "t2RampEnd": 28,
+        "t3RampStart": 40,
+        "t3RampEnd": 50,
+        "cliffMinX": -12,
+        "cliffMaxX": 12,
+        "cliffMinZ": 18,
+        "cliffMaxZ": 26,
+        "cliffAmp": 2.2,
+        "cliffFeather": 1,
+        "mineMouthX": 0,
+        "mineMouthZ": 50,
+        "mineMouthRadius": 1,
+        "mineMouthCrown": 0
+      }
+    },
+    "heightfield": {
+      "id": "canyon-switchback-terraces",
+      "mode": "visual"
+    },
+    "water": {
+      "id": "canyon-dam-channel",
+      "visualHalfWidth": 6.25,
+      "depths": {
+        "river": 1.5,
+        "ford": 0.3,
+        "shallows": 0.25
+      },
+      "speedMul": {
+        "river": 0.4,
+        "ford": 0.82,
+        "shallows": 0.7
+      }
+    },
+    "lanes": {
+      "spawnEdges": ["west", "east", "south"],
+      "territoryRingBiasWaves": 0,
+      "territoryRingLaneBias": 0
+    },
+    "spawnGates": [
+      { "edge": "west", "x": -46, "z": 38 },
+      { "edge": "east", "x": 46, "z": 38 }
+    ]
+  },
+  "waterAgreement": {
+    "deepBand": { "minZ": -5, "maxZ": 5 },
+    "shallowsEnd": { "minZ": -6.25, "maxZ": 6.25 },
+    "placeableBankStartsBeyondAbsZ": 6.25,
+    "factoryVisualHalfWidth": 6.25,
+    "ruling": "render bank seam follows the gameplay mask so placeable banks do not look submerged"
+  }
+}
