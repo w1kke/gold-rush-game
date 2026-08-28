@@ -790,7 +790,7 @@ function renderAssayStrip(cell: FieldBookCell, rowSlug: string): string {
   if (!strip) return `<p class="field-book__assay-absent" data-testid="field-book-assay-absent-${rowSlug}-${escapeHtml(cell.contractId)}">Assay awaits verification.</p>`;
   const economy = strip.economy.status === 'measured'
     ? `EFF ${strip.economy.efficiency.toFixed(2)} &middot; ${formatCount(strip.economy.decisions)} decisions`
-    : strip.economy.reason;
+    : escapeHtml(strip.economy.reason);
   const cost = [
     strip.cost.tokensIn === undefined ? undefined : `${formatCount(strip.cost.tokensIn)} in`,
     strip.cost.tokensOut === undefined ? undefined : `${formatCount(strip.cost.tokensOut)} out`,
